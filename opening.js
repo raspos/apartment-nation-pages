@@ -4,7 +4,12 @@ window.Opening=function(cover,queue,L){
   const cinema=Cinema(find('.plates'),queue),copy=find('.hero-copy'),shade=find('.vignette')
   const play=find('#film-play'),next=find('.scroll')
   const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
-  let height=1,still=false,auto=false,last=0,frame=0,cursor=0,glide=null,touched=false
+  let width=1,height=1,still=false,auto=false,last=0,frame=0,cursor=0,glide=null,touched=false
+  // The initial layout measures the cover before the chapter jump. On a
+  // deep link, wait for a visible cover *after* that first layout before
+  // attaching an MP4 or decoding an embedded stream in the offline edition.
+  let onFinish=()=>{}
+  let deferFilm=!!location.hash&&!window.captureFilm,layoutReady=false
   function describe(){
     const label=auto?L('오프닝 일시 정지','Pause opening'):
       cursor>=2.64?L('오프닝 다시 보기','Replay film'):L('오프닝 재생','Play opening')
@@ -31,7 +36,7 @@ window.Opening=function(cover,queue,L){
       const q=cinema.time()
       if(q===null){pause();return}
       cursor=q;step()
-      if(cursor>=cinema.end){pause();return}
+      if(cursor>=cinema.end){pause();onFinish();return}
     }
     frame=requestAnimationFrame(tick)
   }
@@ -60,12 +65,17 @@ window.Opening=function(cover,queue,L){
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
   function size(w,h,dpr,lite,reduce){
-    height=h;still=reduce||lite
-    cinema.size(w,h,still)
+    width=w;height=h;still=reduce||lite
+    if(!deferFilm)cinema.size(w,h,still)
     play.hidden=still
     describe()
   }
   function draw(q){
+    if(deferFilm){
+      if(!layoutReady)return
+      deferFilm=false
+      cinema.size(width,height,still)
+    }
     const title=still?1:smooth(2.535,2.637,q)*(1-smooth(2.76,3.075,q))
     const ink=still?0:smooth(2.94,3.32,q)
     cinema.draw(q,ink)
@@ -84,6 +94,7 @@ window.Opening=function(cover,queue,L){
     play.disabled=next.disabled=q>3.2
   }
   function ready(){
+    layoutReady=true
     queue()
     if(still||window.captureFilm||location.hash)return
     // Let the first decoded image reach the compositor before starting the
@@ -94,5 +105,5 @@ window.Opening=function(cover,queue,L){
     if(cinema.video.readyState>=3)begin()
     else cinema.video.addEventListener('canplay',begin,{once:true})
   }
-  return {size,draw,pause,ready,go,position:()=>auto?cursor:scrollY/height}
+  return {size,draw,pause,ready,go,start,playing:()=>auto,onEnd:fn=>{onFinish=fn},position:()=>auto?cursor:scrollY/height}
 }

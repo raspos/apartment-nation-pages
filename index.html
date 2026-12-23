@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="living.css">
 <link rel="stylesheet" href="renewal.css">
 <link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="playback.css">
 <script defer src="data/footprints.js"></script>
 <script defer src="data/city.js"></script>
 <script defer src="data/catalogue.js"></script>
@@ -55,6 +56,7 @@
 <script defer src="journal.js"></script>
 <script defer src="people-story.js"></script>
 <script defer src="prices-story.js"></script>
+<script defer src="playback.js"></script>
 <script defer src="story.js"></script>
 </head>
 <body class="filming">
@@ -72,6 +74,13 @@
     <button data-jump="divide"><i>06</i> <span data-en="Divide">격차</span></button>
     <button data-jump="age"><i>07</i> <span data-en="Aging">노화</span></button>
   </nav>
+  <div id="guide">
+    <button id="guide-toggle" type="button" aria-label="자동 재생" aria-pressed="false" aria-keyshortcuts="Space">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle id="guide-progress" cx="16" cy="16" r="14" pathLength="100"/><path d="M12 9.5v13l10-6.5z"/></svg>
+      <span>자동 재생</span>
+    </button>
+    <button type="button" id="guide-rate" aria-label="재생 속도">1×</button>
+  </div>
   <button id="lang" aria-label="English">EN</button>
   <button class="source" id="source" aria-label="자료와 방법"><svg viewBox="0 0 24 24"><path d="M3 5h6q2 0 3 2 1-2 3-2h6v14h-6q-2 0-3 1-1-1-3-1H3zM12 7v13"/></svg><span data-en="Method">자료와 방법</span></button>
   <div id="progress"></div>
@@ -453,6 +462,7 @@
 <dialog id="method" aria-labelledby="method-title">
   <div class="dialog-line"><h2 id="method-title" data-en="Sources and methods">자료와 방법</h2><button id="close" aria-label="닫기">×</button></div>
   <div class="prefs">
+    <label><input type="checkbox" id="guided-wheel" checked> <span data-en="Move by scene">한 번에 한 장면씩 이동</span></label>
     <label><input type="checkbox" id="reduce"> <span data-en="Reduce motion">모션 줄이기</span></label>
     <label><input type="checkbox" id="lite"> <span data-en="Lightweight map">가벼운 평면 지도</span></label>
   </div>

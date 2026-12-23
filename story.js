@@ -21,7 +21,7 @@
   const physical=q=>base(q)+(q>15.71?3.8:0)
   const heroY=y=>y<=9.57?Math.min(8.57,y):y<9.93+stretch?9.57:Math.max(10.93,y-stretch)
   const topOf=node=>node.getBoundingClientRect().top+scrollY
-  const locate=key=>{
+  const locate=(key,preview=false)=>{
     switch(key){
       case 'birth':case 'living':return topOf(el(key))
       case 'centers':return (base(15.71)+.47)*height
@@ -29,7 +29,7 @@
       case 'people':return topOf(outlook)+.36*height
       case 'overlap':return topOf(outlook)+2.81*height
     }
-    return money.target(key)??later.target(key)
+    return money.target(key,preview)??later.target(key)
   }
   const compass=Journal.compass(centers,i=>scrollTo({top:(base(15.71)+.47+i*.7125)*height,behavior:'instant'}),jumpTo)
   function fitTrack(){
@@ -91,6 +91,7 @@
     if(b&&!b.onclick)jumpTo(b.dataset.jump,b)
   })
   function jumpTo(name,b){
+    guide.stop()
     if(name==='home'&&location.hash)history.replaceState(null,'',location.href.split('#')[0])
     pause()
     film.pause()
@@ -130,6 +131,7 @@
   if(window.captureFilm)window.renderFrame=renderPosition
   function renderPosition(q){
     position=q
+    guide.cover(q)
     // The register and retrospective occupy 3.8 viewports before 1976.
     const raw=q
     q=heroY(q)
@@ -249,6 +251,7 @@
     scene()
   }
   function translate(){
+    guide.translate()
     document.documentElement.lang=en?'en':'ko'
     document.title=L('아파트의 나라','The Apartment Nation')+' · databrew'
     translations.forEach(([e,k,eng])=>{e.innerHTML=L(k,eng)})
@@ -303,6 +306,7 @@
   el('reduce').checked=reduce;el('lite').checked=lite
   pref.addEventListener('change',()=>{el('reduce').checked=pref.matches;updatePrefs()})
   function updatePrefs(){
+    guide.stop()
     reduce=el('reduce').checked;lite=el('lite').checked
     pause();film.pause();models.render(en,!reduce);size()
   }
@@ -324,6 +328,7 @@
   addEventListener('resize',size)
   addEventListener('scroll',queue,{passive:true})
   function atlasLink(){
+    guide.stop()
     const scope=({'#mokdong':'mok','#jgc':'jgc','#atlas':'all'})[location.hash]
     if(!scope){
       const key=location.hash.slice(1)
@@ -343,6 +348,10 @@
     map.choose(scope);lastState='';queue()
   }
   addEventListener('hashchange',atlasLink)
+  const guide=GuidedReading({
+    stage,film,L,pause,queue,still:()=>reduce||lite,
+    seek:key=>Object.hasOwn(jump,key)?physical(jump[key])*stage.clientHeight:locate(key,true)
+  })
   translate();film.ready();atlasLink();const initialScroll=scrollY;document.fonts.ready.then(()=>{
     fitTrack()
     const id=location.hash.slice(1)

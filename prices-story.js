@@ -20,6 +20,14 @@ window.PriceStory=function(go){
   const sorted=P.reps.slice().sort((a,b)=>site(a)[1].localeCompare(site(b)[1],'ko'))
   const bundle=P.cohort.slice().sort((a,b)=>a[3]-b[3])
   const bands=LENSES.groups.map(([ko,eng,ids])=>[ko,eng,new Set(ids)])
+  // Fit the projected base of every geocoded site, including eastern Gyeonggi.
+  const F=Math.sin(-.28),G=Math.cos(-.28)
+  const footprint=panels.map(r=>{
+    const b=site(r),x=(b[6]-126.99)*88.32,y=(37.49-b[7])*110.99
+    return [x*G-y*F,(y*G+x*F)*.56]
+  })
+  const east=Math.max(...footprint.map(r=>r[0])),west=Math.min(...footprint.map(r=>r[0]))
+  const topKm=Math.min(...footprint.map(r=>r[1])),bottomKm=Math.max(...footprint.map(r=>r[1]))
   const peak=book.get('A13511004')
   const maximums=[0,1,2,3,4,5,6].map(k=>Math.max(...panels.map(r=>k<2?Math.max(r[2],r[3]):Math.abs([100*(r[3]/r[2]-1),r[3]-r[2],100*(r[3]/r[2]/infl-1),r[2]/r[1],r[3]/r[1]][k-2]))))
   maximums[5]=maximums[6]=Math.max(maximums[5],maximums[6])
@@ -40,7 +48,10 @@ window.PriceStory=function(go){
     select('metric',L(['2016년 가격','2026년 가격','명목 상승률','명목 상승액','실질 상승률','2016년 ㎡당 가격','2026년 ㎡당 가격'],
       ['2016 price','2026 price','Nominal change %','Change in won','Real change %','2016 per m²','2026 per m²']),L('높이 기준','Height metric'))
     select('where',L(['수도권','서울','강남구','선택한 단지'],['Capital region','Seoul','Gangnam-gu','Selected site']),L('카메라','Camera'))
-    select('building',[L('단지 찾기 · 가나다순','Find a site · Korean'),...sorted.map(r=>site(r)[1]+' · '+site(r)[8]+' '+r[1]+'㎡')],L('단지 찾기','Complex'))
+    const field=$('building')
+    if(!field.options.length)select('building',['',...sorted.map(r=>site(r)[1]+' · '+site(r)[8]+' '+r[1]+'㎡')],'')
+    field.options[0].text=L('단지 찾기 · 가나다순','Find a site · Korean')
+    field.setAttribute('aria-label',L('단지 찾기','Complex'))
     select('area',[L('모든 면적','All sizes'),'59㎡','84㎡'],L('전용면적','Net area'))
     select('district',LENSES.byPlace.map((r,i)=>r[+en]+(i>=29?L(' 일대',' area'):'')),L('지역','Area'))
     select('cohort-group',[L('401개 단지 전체','All 401 sites'),...bands.map((g,i)=>g[+en]+(i>=5&&i<10?L(' 일대',' area'):'')+' · '+g[2].size)],L('비교 집단','Group'))
@@ -93,15 +104,16 @@ window.PriceStory=function(go){
     const t=still?+(q>=1):smooth((q-.39)/1.19)
     const k=override??(t<.5?0:1)
     const point=book.get(focus),a=point&&site(point)
-    const seoul=scope===null?(still?+(q>=2.09):smooth((q-1.78)/.61)):+(scope>0)
-    const gang=scope===null?(still?+(q>=2.74):smooth((q-2.44)/.66)):+(scope>=2)
     const selection=scope===3&&a
+    const missing=selection&&a[6]==null
+    const seoul=missing?0:scope===null?(still?+(q>=2.09):smooth((q-1.78)/.61)):+(scope>0)
+    const gang=missing?0:scope===null?(still?+(q>=2.74):smooth((q-2.44)/.66)):+(scope>=2)
     const z=selection&&a[6]?7.6:1+seoul*1.24+gang*2.13
     const lon=selection&&a[6]?a[6]:126.99+.022*seoul+.050*gang
     const lat=selection&&a[6]?a[7]:37.49+.054*seoul-.049*gang
-    const scale=Math.min(w/102,h/84)*z
-    const u=Math.min(w,h),unit=Math.max(.58,u/580),cx=w*.50,cy=h*.594
-    const F=Math.sin(-.28),G=Math.cos(-.28)
+    const fitted=Math.min(w*.94/(east-west),h*.445/-topKm,h*.37/bottomKm)
+    const scale=diff(fitted,Math.min(w/102,h/84),seoul)*z
+    const u=Math.min(w,h),unit=Math.max(.58,u/580),cx=w*.50-(east+west)*.5*fitted*(1-seoul),cy=h*.594
     const proj=(x,y)=>[cx+(x*G-y*F)*scale,cy+(y*G+x*F)*scale*.56]
     c.save()
     c.beginPath();c.rect(0,0,w,h);c.clip()
@@ -151,7 +163,7 @@ window.PriceStory=function(go){
     c.fillStyle=fade;c.fillRect(0,0,w,h)
     const stamp=between?'2016 → 2026':k===0||k===5?'2016':k===1||k===6?'2026':'Δ 10Y'
     label(stamp,w*.035,h*.078,Math.max(19,u*(between?.062:.084)),'#ffdaaf','left',360)
-    const where=selection?a[1]:gang>.65?L('서울 강남구','Gangnam-gu'):seoul>.5?L('서울','Seoul'):L('수도권','Capital region')
+    const where=missing?L('수도권','Capital region'):selection?a[1]:gang>.65?L('서울 강남구','Gangnam-gu'):seoul>.5?L('서울','Seoul'):L('수도권','Capital region')
     const small=Math.max(11,u*.023)
     label(where,w*.97,h*.076,Math.min(small*1.17,w*(between?.35:.54)/Math.max(where.length,1)),'#dbedf4','right')
     if(!selection&&k<2&&seoul<.45&&peak&&h>=238){
@@ -184,13 +196,13 @@ window.PriceStory=function(go){
       line(cx,yy,cx+w*.2,yy-h*.08,'#ffeecc',unit)
     }
     $('metric').selectedIndex=k
-    $('where').selectedIndex=selection?3:gang>.65?2:seoul>.5?1:0
+    $('where').selectedIndex=missing?0:selection?3:gang>.65?2:seoul>.5?1:0
     $('building').selectedIndex=point?sorted.indexOf(point)+1:0
     title(L('같은 집, <br>다른 세상','The same home, <br>a different world'))
     text('money-lede',point?site(point)[1]+' · '+point[1]+'㎡. '+won(point[2])+' → '+won(point[3])+L('원. 두 기간 각각 ',' · ')+point[4]+L('건, ',' / ')+point[5]+L('건의 중앙값이다.',' contracts.'):
       L('2016년과 2026년, 같은 단지 안에서 같은 전용면적의 집값을 견줬다. 5,499곳의 상승률 중앙값은 68.6%다. 서울은 132.6%, 인천은 27.0%였다.',
       'Matching the same floor area within each of 5,499 sites, the median gain was 68.6%. In Seoul it was 132.6%, in Incheon 27.0%.'))
-    $('money-extra').textContent=point&&between?L('두 관측값 사이의 전환','Transition between observations'):point?(a[6]?$('metric').selectedOptions[0].text+'　'+val(measure(point),k):L('위치 미확인 · 가격만 표시','Location missing · price only')):
+    $('money-extra').textContent=missing?L('위치 미확인 · 수도권 지도를 유지합니다','No coordinates · showing the full region'):point&&between?L('두 관측값 사이의 전환','Transition between observations'):point?$('metric').selectedOptions[0].text+'　'+val(measure(point),k):
      L('한 단지에 한 면적 · 두 해 각각 3건 이상','One size per site · 3+ sales in each period')
     text('money-legend',L('높이 = ','Height = ')+(between?L('2016년 → 2026년 가격 전환','2016 → 2026 price transition'):$('metric').selectedOptions[0].text)+L('　·　건물 층수와 무관',' · not floors')+([2,3,4].includes(k)?L('　하락은 파란색',' · Blue = fall'):''))
     text('money-source',L('국토부 · 두 해 1~10월 계약. 위치 확인 5,391곳. 기둥을 누르면 단지로 이동한다.','MOLIT · Jan–Oct of each year. 5,391 located. Select a column for details.'))
@@ -366,10 +378,10 @@ window.PriceStory=function(go){
     $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('가계금융복지조사 · 소득 5분위별 평균 순자산. 소득은 전년 기준. 배경은 AI 재구성.','Household Finance and Welfare Survey. Quintiles use prior-year income. AI illustration.')+'</p>'
   }
   const positions={price:[0,.18],today:[0,1.65],seoul:[0,2.4],gangnam:[0,3.2],budget:[1,.20],divide:[2,.18],startline:[2,.18],finishline:[2,1.80]}
-  function target(k){
+  function target(k,preview=false){
     if(Object.hasOwn(positions,k)){
       const [i,y]=positions[k]
-      if(!i){scope=override=null;focus='';memo[0]=''}
+      if(!i&&!preview){scope=override=null;focus='';memo[0]=''}
       return paths[i].offsetTop+y*frames[i].clientHeight
     }
     const e={twins:'report',regional:'regional-pay',income:'race-page',outrun:'outrun-page',wealth:'wealth-page','old-price':'age-price'}[k]

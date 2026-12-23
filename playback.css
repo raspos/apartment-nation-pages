@@ -1,0 +1,50 @@
+/* Keep the cover unobstructed until the film reaches the title. */
+#guide[hidden]{display:none}
+#guide{display:flex;align-items:center;gap:.45vw;margin-left:2.1vw;white-space:nowrap}
+#guide button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:clamp(12px,.9vw,28px);gap:.55em;color:#e2ecf0}
+#guide-toggle svg{width:clamp(23px,1.78vw,54px);height:auto;overflow:visible;flex:none}
+#guide-toggle circle{fill:none;stroke:#b5d6de70;stroke-width:1.65}
+#guide-toggle path{fill:currentColor}
+#guide #guide-progress{stroke:var(--accent);stroke-width:2.1;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%}
+#guide button:hover,#guide button:focus-visible{color:var(--accent)}
+#guide #guide-rate{min-width:3em;font-size:clamp(12px,.83vw,28px);font-variant-numeric:tabular-nums;color:#f0c59e}
+body:not(.filming) #lang{margin-left:1.05vw;padding-left:1.7vw}
+.filming #guide{margin-left:1.5vw}
+@media (max-width:1370px){
+ #guide-toggle span{display:none}
+ #guide{gap:0;margin-left:1.65vw}
+ #guide button{width:34px}
+ body:not(.filming) #lang{margin:0 1.3vw 0 .45vw;padding-left:1.1vw}
+}
+@media (max-width:1190px){
+ nav{gap:1.6vw}
+}
+@media (max-width:940px){
+ #guide-toggle svg{width:22px}
+ #guide #guide-rate{min-width:30px;font-size:11px}
+ #guide button{width:30px}
+}
+@media (max-width:760px),(max-aspect-ratio:94/100){
+ body:not(.filming) header{padding-inline:2.8vw}
+ body:not(.filming) nav{gap:0}
+ body:not(.filming) nav button{width:clamp(22px,6.05vw,47px)}
+ body:not(.filming) #lang{margin:0;padding:0;width:27px;min-width:27px}
+ #guide{margin-left:1vw}
+ #guide button{width:30px}
+ .filming #guide{margin-left:2vw}
+ .filming #lang{margin-inline:1.5vw}
+}
+@media (max-width:415px){
+ body:not(.filming) header{padding-inline:2vw}
+ body:not(.filming) nav button{width:5.95vw}
+ body:not(.filming) #guide{margin-left:.65vw}
+ #guide #guide-rate{min-width:26px;width:26px}
+ #guide-toggle svg{width:20px}
+ body:not(.filming) .brand{font-size:4.5vw}
+}
+@media (max-width:359px){
+ body:not(.filming) nav button{width:5.65vw}
+ #guide button{width:26px}
+ body:not(.filming) #lang{width:24px;min-width:24px}
+ body:not(.filming) #source{width:18px}
+}
