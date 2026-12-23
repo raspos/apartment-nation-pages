@@ -12,6 +12,16 @@ window.GuidedReading=function(options){
   const cssTop=e=>scrollY+e.getBoundingClientRect().top
   const modal=()=>!!$('dialog[open]')
   const inside=target=>target instanceof Element&&bar.contains(target)
+  // Controls are rebuilt on language changes. Delegate events so newly
+  // rendered charts and their keyboard controls inherit the same idle timer.
+  const chartSelector=[
+    'main canvas:not(#etch,#towers)', 'main select','main input[type=range]',
+    '#atlas .tools','.map-filters','#timeline','.size-steps','.pp-switch',
+    '.geo-years','.geo-mode','#views','#eras','.lv-toolbar','.money-tools',
+    '.paper-chart','#age-threshold','#age-steps'
+  ].join(',')
+  const chartTarget=target=>target instanceof Element&&!!target.closest(chartSelector)
+  const canCheckPicker=window.CSS?.supports?.('selector(select:open)')
   const title=2.66
   const idleMs=4000
   let waiting=false,idleFrame=0,lastInput=0,seconds=0,holding=false,expectedY=null
@@ -103,10 +113,18 @@ window.GuidedReading=function(options){
     activity();translate();cover(scrollY/fixed())
     idleFrame=requestAnimationFrame(idle)
   }
+  function chartInput(e){
+    if(!chartTarget(e.target))return
+    suspend()
+    // Cancel any remaining glide from a manual step before a range input
+    // moves the document. Otherwise it would overwrite the selected year.
+    if(phase)halt()
+    if(e.type==='change'&&e.target.matches('select'))holding=false
+  }
   function idle(now){
     if(!waiting)return
     if(still()||modal()||document.hidden){stop();return}
-    if(holding||phase)lastInput=now
+    if(holding||phase||(canCheckPicker&&$('main select:open')))lastInput=now
     const left=Math.min(1,1-(now-lastInput)/idleMs)
     if(!holding&&!phase&&limit()-scrollY<=6){stop();return}
     if(left<=0){
@@ -231,7 +249,7 @@ window.GuidedReading=function(options){
   function touched(e){
     swipe=null
     if(!inside(e.target)){
-      holding=true
+      holding=!e.target.closest('select')
       suspend()
     }
     if(e.touches.length!==1||!wheelPref.checked||modal()||e.target.closest('button,a,select,input,summary,details,[contenteditable=true]'))return
@@ -249,6 +267,12 @@ window.GuidedReading=function(options){
   }
   function interrupt(e){
     if(inside(e.target)){activity();return}
+    if(chartTarget(e.target)){
+      chartInput(e)
+      // Native dropdowns may consume pointerup. Track the picker itself.
+      holding=!e.target.closest('select')
+      return
+    }
     if(e.pointerType==='touch'||e.target===document.documentElement){
       holding=true;suspend();return
     }
@@ -272,9 +296,16 @@ window.GuidedReading=function(options){
   addEventListener('pointerdown',interrupt,{passive:true,capture:true})
   addEventListener('pointerup',e=>{if(e.pointerType!=='touch')release()},{capture:true})
   addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')release()},{capture:true})
+  for(const type of ['input','change'])addEventListener(type,chartInput,true)
   addEventListener('click',e=>{
+    if(chartTarget(e.target)){chartInput(e);return}
     if(waiting&&!inside(e.target)&&e.target.closest('button,a,summary,input,select,textarea'))stop()
   },true)
+  // Hover inspection is intentional only when the pointer moved and the
+  // atlas found a site. Auto-scrolling underneath a still cursor must not pause.
+  $('#map').addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&(e.movementX||e.movementY)&&!$('#tooltip').hidden)suspend()
+  },{passive:true})
   addEventListener('scroll',e=>{
     if(waiting){activity();return}
     if(e.target!==document||document.hidden)return
@@ -283,14 +314,19 @@ window.GuidedReading=function(options){
     if(expected!=null&&Math.abs(scrollY-expected)>2)suspend()
   },{passive:true,capture:true})
   addEventListener('keydown',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&chartTarget(e.target)){
+      if(e.key!=='Tab')chartInput(e)
+      return
+    }
     if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&['PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key)
        &&!e.target.closest('input,textarea,select,[contenteditable=true],[role=slider],canvas'))suspend()
     else activity()
   },true)
   addEventListener('keydown',e=>{
     if(e.defaultPrevented||modal()||e.metaKey||e.altKey||e.ctrlKey)return
+    if(e.key==='Tab'){suspend();return}
+    if(chartTarget(e.target))return
     if(e.key==='Escape'){stop();return}
-    if(e.key==='Tab'){stop();return}
     if(e.target.closest('input,textarea,select,[contenteditable=true],button,a,summary,[role=slider],canvas,[tabindex="0"]'))return
     if(e.code==='Space'){e.preventDefault();if(!e.repeat)play();return}
     if(['PageDown','PageUp','ArrowDown','ArrowUp'].includes(e.key)&&wheelPref.checked){
@@ -305,5 +341,5 @@ window.GuidedReading=function(options){
     if(still()){stop();return}
     next()
   })
-  return {stop,translate,cover}
+  return {stop,translate,cover,chartTarget}
 }

@@ -91,7 +91,8 @@
     if(b&&!b.onclick)jumpTo(b.dataset.jump,b)
   })
   function jumpTo(name,b){
-    guide.stop()
+    // Year and cohort buttons move within a chart, preserving resume intent.
+    if(!guide.chartTarget(b))guide.stop()
     if(name==='home'&&location.hash)history.replaceState(null,'',location.href.split('#')[0])
     pause()
     film.pause()
