@@ -1,0 +1,81 @@
+/* 01 / The historical record */
+#birth{position:relative;background:#09131c;isolation:isolate;--brwarm:#ffd09d;--brmist:#a6c8d8;--brbody:clamp(16px,min(1.24vw,2.26svh),42px);font-size:var(--brbody)}
+#birth article{position:relative;min-height:var(--vh);padding:calc(var(--head) + 4svh) var(--side) 4svh}
+#birth .br-chapter{display:grid;grid-template-columns:minmax(0,38%) minmax(0,55%);grid-template-rows:1fr auto;gap:4svh 7%;align-items:center;background:radial-gradient(ellipse at 72% 44%,#223c4a 0%,#0e202d 43%,#07121b 86%)}
+#birth .br-copy h2{font:500 clamp(34px,min(3.95vw,7.3svh),140px)/1.26 var(--serif);letter-spacing:-.055em;margin:.33em 0 .65em;text-wrap:balance}
+#birth .br-copy p:not(.br-kicker){font-size:var(--brbody);color:#dfe8ec;line-height:1.78;margin-top:1.02em;text-wrap:pretty;letter-spacing:-.021em}
+#birth strong{font-weight:560;color:var(--brwarm)}
+#birth .br-kicker{color:var(--brwarm);font-size:clamp(11px,.94vw,28px);letter-spacing:.16em}
+#birth a{color:inherit;text-decoration-color:#8fa8b566;text-underline-offset:.24em;text-decoration-thickness:1px}
+#birth a:hover,#birth summary,#birth .br-next{color:var(--brwarm)}
+#birth .br-next{white-space:nowrap;text-decoration:none;font-size:1.18em;line-height:2.1}
+#birth .br-foot{display:flex;align-items:baseline;justify-content:space-between;gap:1.2em;grid-column:1/-1;font-size:clamp(12px,.95vw,30px);border-top:1px solid #b8d9eb40;color:#b7c9d6;line-height:1.8;padding-top:1.22em}
+#birth .br-foot a{display:inline-block}
+#birth .br-foot details{max-width:54%}
+#birth .br-foot summary{text-align:right}
+#birth .br-foot details[open] p{padding-top:.7em;text-align:left;font-size:1.05em}
+#birth .br-small{font-size:.85em;line-height:1.58;color:#c3d4de;letter-spacing:-.02em}
+#birth summary{cursor:pointer}
+#birth figure summary{margin-top:.68em;font-size:.84em}
+#birth .br-overflow{overflow:auto}
+#birth table{font-size:.85em;margin:.75em 0 1em}
+#birth td,#birth th{padding:.48em 0 .48em .65em;white-space:nowrap}
+#birth th:first-child{padding-left:0}
+#birth figcaption{font-size:1.06em;font-weight:480;color:#e7eef2;letter-spacing:-.01em;border-bottom:1px solid #b5c9d343;padding-bottom:.8em}
+#birth .br-decade{margin:1.2em 0 1.8em}
+#birth .br-year{font-size:1.33em;font-weight:390;color:#f5f2ea;letter-spacing:-.04em}
+#birth .br-run{margin-top:.45em;font-size:.93em;line-height:1.4;display:grid;grid-template-columns:3em 1fr 5.15em;gap:.55em;align-items:center;color:var(--brwarm)}
+html[lang="en"] #birth .br-run{grid-template-columns:6em 1fr 5.1em}
+#birth .br-run+.br-run{color:var(--brmist)}
+#birth .br-run b{text-align:right;font-weight:510}
+#birth .br-run i{height:.76em;box-shadow:inset 0 0 0 1px #d9eaff16;background:#aacce10b}
+#birth .br-run i::before{content:"";display:block;width:var(--n);height:100%;background:currentColor;transform-origin:left}
+#birth .br-record{isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:3em}
+#birth .br-archive{position:absolute;inset:0;z-index:-2;background:url(art/birth-yeouido.jpg) center 66% / cover no-repeat}
+#birth .br-record::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050d17ed 0%,#07141fa6 35%,#07121b0d 66%),linear-gradient(0deg,#08121be8,#0c162404 24%,#0313240a 78%,#04132170)}
+#birth .br-record .br-copy{width:min(39vw,34em);text-shadow:0 2px 12px #07131bdd;margin:auto 0}
+#birth .br-record .br-copy p:not(.br-kicker){color:#fff}
+#birth .br-record .br-copy a{color:#ffe1be}
+#birth .br-record .br-foot{color:#e2e9ec;border-color:#fdf9f554}
+#birth .br-record .br-foot span:last-child{white-space:nowrap}
+#birth .br-rise{background:linear-gradient(180deg,#0b1825,#0e2331 38%,#09131c)}
+#birth .br-legend{display:flex;gap:1.2em;align-items:center;margin-top:.8em;font-size:.95em}
+#birth .br-legend span{color:#ffbf7b}
+#birth .br-legend span+span{color:#9dc5d7}
+#birth .br-legend span::before{content:"";display:inline-block;width:1em;height:.15em;vertical-align:middle;background:currentColor;margin-right:.48em}
+#birth .br-stock svg{width:100%;height:auto;max-height:51svh;font:450 19px Pretendard,sans-serif;stroke:none;fill:#c3d4df}
+#birth .br-stock .br-small{border-top:1px solid #b5c9d333;padding-top:.76em}
+@media(max-aspect-ratio:1/1),(max-width:800px){
+ #birth{--brbody:clamp(15px,3.82vw,24px)}
+ #birth .br-chapter{grid-template-columns:100%;grid-template-rows:auto 1fr auto;gap:3.4svh}
+ #birth article{padding-block:calc(var(--head) + 2.5svh) 3.2svh}
+ #birth .br-copy h2{font-size:clamp(30px,7.7vw,56px);line-height:1.3;margin:.33em 0 .5em}
+ #birth .br-copy h2 br{display:none}
+ #birth .br-copy p:not(.br-kicker){line-height:1.59;margin-top:.7em}
+ #birth .br-decade{margin:.77em 0 1em}
+ #birth .br-year{font-size:1.14em}
+ #birth .br-run{margin-top:.26em}
+ #birth .br-small{font-size:.86em}
+ #birth .br-foot{gap:.5em;font-size:clamp(11px,2.9vw,17px);padding-top:.8em;align-items:baseline}
+ #birth .br-gap .br-foot,#birth .br-record .br-foot{align-items:stretch;flex-direction:column}
+ #birth .br-foot summary{text-align:left}
+ #birth .br-foot details{max-width:none}
+ #birth .br-record .br-copy{width:100%;margin:1em 0 auto}
+ #birth .br-record::before{background:linear-gradient(#03101bef 4%,#071520bf 43%,transparent 66%,#07152022 72%,#071520e8 92%)}
+ #birth .br-archive{background-position:48% 60%}
+ #birth .br-record{gap:25svh}
+ #birth .br-record .br-foot span:last-child{white-space:normal}
+ #birth .br-stock svg{max-height:unset}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #birth{--brbody:13px}
+ #birth .br-copy h2{font-size:28px}
+ #birth .br-record .br-copy{width:60%}
+ #birth .br-record::before{background:linear-gradient(90deg,#071521eb,#07152195 56%,transparent),linear-gradient(0deg,#07121bd9,transparent 40%)}
+}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  #birth .br-run i::before,#birth .br-stock svg{animation:birth-ink linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  @keyframes birth-ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ }
+}

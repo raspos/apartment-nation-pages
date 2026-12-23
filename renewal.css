@@ -1,0 +1,54 @@
+/* An estate seen twice. Separate net stock from gross construction. */
+#renewal{background:#071521;isolation:isolate;position:relative}
+#renewal article{display:grid;align-items:center;gap:5svh 7%;grid-template-columns:37% minmax(0,56%);min-height:var(--vh);padding:calc(var(--head) + 5svh) var(--side) 6svh;border-top:1px solid #afc4d628;font:420 clamp(15px,min(1.23vw,2.52svh),40px)/1.8 Pretendard,sans-serif;color:#e4e8e8;letter-spacing:-.02em}
+#renewal .rn-garak{background:radial-gradient(ellipse at 73% 42%,#193141,transparent 58%),#071420}
+#renewal .rn-incheon{background:linear-gradient(158deg,#132634,#07131f)}
+#renewal h2{font:510 clamp(30px,min(3.38vw,7.2svh),116px)/1.28 var(--serif);letter-spacing:-.06em;color:var(--paper);margin:.45em 0 .68em;text-wrap:balance}
+#renewal .rn-copy>p+p,#renewal .rn-copy h2+p{margin-top:1.1em;text-wrap:pretty}
+#renewal b,#renewal button,#renewal summary{font-weight:530;color:#ffca94}
+#renewal figure{margin:0;min-width:0}
+#renewal .rn-meta{color:#b2c6ce;font-size:.82em;line-height:1.58;margin:.85em 0 0}
+#renewal a{color:inherit;text-decoration-color:#c3e3ed59;text-underline-offset:.32em}
+#renewal a:hover,#renewal summary:hover{color:#fff}
+.rn-site canvas{width:100%;height:min(43svh,34vw);display:block;mask-image:radial-gradient(ellipse 64% 74%,black 54%,transparent 100%)}
+#renewal figcaption{font:490 1em/1.6 Pretendard,sans-serif;color:#f2f5f5}
+.rn-units{height:.86em;display:flex;gap:0;margin:1em 0 .63em;background:#081420}
+.rn-units i{display:block;background:#7bafbf}
+.rn-units i+i{flex:1;background:#f7b36d;box-shadow:0 0 1.4em #ffb26433}
+.rn-key{display:flex;justify-content:space-between;color:#c8d9e3;line-height:1.45;font-size:1.03em}
+#renewal details{margin-top:1.3em;padding-top:1em;border-top:1px solid var(--line);font-size:.92em}
+#renewal summary{cursor:pointer}
+#renewal details p{margin:1em 0}
+#renewal table{width:100%;margin-top:1em;font-size:1em;text-align:right}
+#renewal th,#renewal td{font-weight:440;text-align:right;border-bottom:1px solid var(--line);padding:.28em 0}
+#renewal th:first-child{text-align:left}
+.rn-far{margin-top:1em}
+.rn-far div{display:grid;grid-template-columns:30% 51% 19%;align-items:center;border-top:1px solid var(--line);padding:.66em 0}
+.rn-far small{font-size:.82em;color:#b3cad4}
+.rn-far i{height:.76em;background:#98c2cb}
+.rn-far div:nth-last-child(-n+2) i{background:#eab27b}
+.rn-far b{text-align:right;font-size:1.16em}
+#renewal .rn-far div:nth-child(-n+3) b{color:#bddce3}
+#renewal .rn-aside{margin-top:1.5em;padding-top:1.2em;border-top:1px solid var(--line);font-size:.975em}
+#renewal footer{grid-column:1/-1;padding-top:1.5svh;margin:0;border-top:1px solid var(--line);display:flex;gap:1em;align-items:center;justify-content:space-between;width:100%;max-width:none;font:440 .93em/1.45 Pretendard,sans-serif;color:#cedfe7}
+#renewal footer button{font:inherit;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .rn-far i,.rn-units{animation:rn-fill linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
+  @keyframes rn-fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ }
+}
+@media(max-aspect-ratio:1/1),(max-width:740px){
+ #renewal article{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4svh;font-size:clamp(14px,3.82vw,23px);line-height:1.64;padding-block:calc(var(--head) + 3svh) 6svh}
+ #renewal h2{font-size:clamp(25px,7.2vw,60px);margin:.4em 0}
+ #renewal h2 br{display:none}
+ #renewal .rn-copy>p+p,#renewal .rn-copy h2+p{margin-top:.77em}
+ .rn-site canvas{height:min(31svh,63vw);margin-top:-2svh}
+ .rn-key,.rn-far,.rn-site{font-size:.947em}
+ .rn-far div{grid-template-columns:36% 43% 21%}
+ #renewal .rn-meta{font-size:max(11px,.82em)}
+ #renewal footer{font-size:.87em}
+}
+@media(max-height:615px) and (orientation:landscape){
+ #renewal article{font-size:13px}
+}

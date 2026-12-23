@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09131c">
+<meta name="description" content="대한민국은 어떻게 아파트의 나라가 되었나. 수도권 9,634개 단지와 10년의 실거래 기록으로 읽는 도시와 집의 역사.">
+<link rel="canonical" href="https://raspos.github.io/apartment-nation-pages/">
+<meta property="og:title" content="아파트의 나라 · databrew">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://raspos.github.io/apartment-nation-pages/">
+<meta property="og:description" content="대한민국은 어떻게 아파트의 나라가 되었나. 수도권 9,634개 단지와 10년의 실거래 기록으로 읽는 도시와 집의 역사.">
+<meta property="og:image" content="https://raspos.github.io/apartment-nation-pages/art/print-civilization.webp">
+<title>아파트의 나라 · databrew</title>
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="later.css">
+<link rel="stylesheet" href="documentary.css">
+<link rel="stylesheet" href="prices-story.css">
+<link rel="stylesheet" href="people-story.css">
+<link rel="stylesheet" href="birth.css">
+<link rel="stylesheet" href="living.css">
+<link rel="stylesheet" href="renewal.css">
+<link rel="stylesheet" href="journal.css">
+<script defer src="data/footprints.js"></script>
+<script defer src="data/city.js"></script>
+<script defer src="data/catalogue.js"></script>
+<script defer src="architecture.js"></script>
+<script defer src="metro.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="density.js"></script>
+<script defer src="survey.js"></script>
+<script defer src="cinema.js"></script>
+<script defer src="pull.js"></script>
+<script defer src="opening.js"></script>
+<script defer src="sizes.js"></script>
+<script defer src="later.js"></script>
+<script defer src="documentary.js"></script>
+<script defer src="data/prices.js"></script>
+<script defer src="data/lenses.js"></script>
+<script defer src="data/economy.js"></script>
+<script defer src="data/checks.js"></script>
+<script defer src="data/likeyear.js"></script>
+<script defer src="data/twins.js"></script>
+<script defer src="data/people.js"></script>
+<script defer src="data/geography.js"></script>
+<script defer src="data/birth.js"></script>
+<script defer src="birth.js"></script>
+<script defer src="data/living.js"></script>
+<script defer src="living.js"></script>
+<script defer src="data/renewal.js"></script>
+<script defer src="renewal.js"></script>
+<script defer src="journal.js"></script>
+<script defer src="people-story.js"></script>
+<script defer src="prices-story.js"></script>
+<script defer src="story.js"></script>
+</head>
+<body class="filming">
+<a href="#comparison" class="skip" data-en="Skip to site comparison">단지 비교로 건너뛰기</a>
+<header>
+  <button class="brand" data-jump="home" aria-label="databrew">databrew</button>
+  <span class="edition">PROJECT SNOWFALL</span>
+  <button class="skip-film" data-jump="outline"><span data-en="Skip to map">지도 보기</span><svg viewBox="0 0 24 24"><path d="M5 7l13 12M7 19h11V8"/></svg></button>
+  <nav aria-label="Chapters">
+    <button data-jump="birth"><i>01</i> <span data-en="Birth">탄생</span></button>
+    <button data-jump="time"><i>02</i> <span data-en="Expansion">팽창</span></button>
+    <button data-jump="compare"><i>03</i> <span data-en="Density">밀도</span></button>
+    <button data-jump="living"><i>04</i> <span data-en="Life">변화</span></button>
+    <button data-jump="price"><i>05</i> <span data-en="Price">가격</span></button>
+    <button data-jump="divide"><i>06</i> <span data-en="Divide">격차</span></button>
+    <button data-jump="age"><i>07</i> <span data-en="Aging">노화</span></button>
+  </nav>
+  <button id="lang" aria-label="English">EN</button>
+  <button class="source" id="source" aria-label="자료와 방법"><svg viewBox="0 0 24 24"><path d="M3 5h6q2 0 3 2 1-2 3-2h6v14h-6q-2 0-3 1-1-1-3-1H3zM12 7v13"/></svg><span data-en="Method">자료와 방법</span></button>
+  <div id="progress"></div>
+</header>
+<main>
+<div id="track">
+<div id="stage">
+  <div id="cover">
+    <div class="plates" role="img" aria-label="옥상을 수직으로 내려다보다 시선을 들며 산자락까지 이어진 아파트 단지 위를 직진하는 흑백 비행 영상. AI로 재구성한 풍경이다.">
+      <picture class="active">
+        <source media="(max-aspect-ratio: 94/100)" srcset="art/take-portrait-1.webp">
+        <img src="art/take-1.webp" fetchpriority="high" alt="">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 94/100)" srcset="art/take-portrait-2.webp">
+        <img src="art/take-2.webp" alt="">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 94/100)" srcset="art/take-portrait-3.webp">
+        <img src="art/take-3.webp" alt="">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 94/100)" srcset="art/take-portrait-4.webp">
+        <img src="art/take-4.webp" alt="">
+      </picture>
+      <video id="flight" playsinline muted preload="none" aria-hidden="true" data-wide="art/forward.mp4" data-tall="art/forward-portrait.mp4"></video>
+      <canvas id="etch" hidden></canvas>
+    </div>
+    <div class="vignette"></div>
+    <div class="hero-copy">
+      <b id="alt-title" lang="en" data-en="아파트의 나라">THE APARTMENT NATION</b>
+      <h1 data-en="The Apartment Nation">아파트의 나라</h1>
+      <p class="subtitle" data-en="How did a solution to a housing shortage become a measure of wealth?">주택난을 풀기 위해 지은 집은 어떻게 부의 격차를 가르는 자산이 됐을까.</p>
+    </div>
+    <button id="film-play" aria-label="오프닝 재생"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
+    <button class="scroll" data-film-pos="4" aria-label="데이터로 이동"><svg viewBox="0 0 24 48"><path d="M12 2v43m-6-7 6 7 6-7"/></svg></button>
+  </div>
+  <div id="hero" inert>
+    <picture class="doc-plate site-haze" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-civilization-portrait.webp"><img alt="" decoding="async" src="art/print-civilization.webp"></picture>
+    <canvas id="towers" role="img" aria-label="송파 헬리오시티 84개 주거동의 실제 지도 윤곽을 이용한 모형"></canvas>
+    <div class="site-copy">
+      <p class="kicker" data-en="SONGPA, SEOUL  /  2018">서울 송파구　 /　 2018</p>
+      <h2 data-en="84 buildings. 9,510 homes.">84개 동, <br>9,510가구</h2>
+      <p class="deck" data-en="From the westernmost wall to the easternmost, Helio City spans about 920 metres. All 84 buildings belong to a single complex.">서쪽 끝 동에서 동쪽 끝 동까지 약 920m. 서울 송파구 헬리오시티의 이 건물들은 지도에서 점 하나가 된다.</p>
+      <button class="next" data-jump="outline"><span data-en="Explore the wider region">수도권 전체 보기</span> ↓</button>
+    </div>
+    <div class="pin">
+      <div class="location"><svg viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Helio City, Songpa, Seoul">서울 송파구 헬리오시티</span></div>
+      <div class="meta" data-en="AI-generated film · Map from OSM<br>Building 316 shown in outline only">영상은 AI 재구성 · 지도는 OSM 자료<br>높이 미상인 316동은 윤곽만 표시</div>
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    </div>
+  </div>
+  <div class="rescale" aria-hidden="true">
+    <b data-en="HELIO CITY">헬리오시티</b>
+    <p data-en="84 buildings.<br> One mark on the map.">84개 동이 <br>한 점으로.</p>
+  </div>
+  <div id="atlas" inert>
+    <canvas id="map" tabindex="0" role="img" aria-label="수도권 아파트 단지 지도"></canvas>
+    <div id="map-shade"></div>
+    <div id="out-copy" class="narrative">
+      <p class="kicker" data-en="PROLOGUE　 /　 CAPITAL REGION">프롤로그　 /　 수도권</p>
+      <h2 data-en="A city drawn in apartments">아파트만 남긴 <br>수도권</h2>
+      <p class="deck" data-en="Remove roads, shops and schools. You can still trace the Han River. In Seoul, Gyeonggi and Incheon, 9,634 registered complexes contain 6,060,758 homes.">도로와 상가를 지워도 한강이 흐르는 자리가 보인다. 서울·경기·인천에서 관리 명단에 오른 아파트와 주상복합은 9,634개 단지, 606만 758가구다.</p>
+      <div class="map-filters" role="group" aria-label="Map filter">
+        <button data-filter="all" data-en="All">전체</button>
+        <button data-filter="jgc" data-en="Reconstruction">재건축</button>
+        <button data-filter="mok" data-en="Mokdong">목동신시가지</button>
+      </div>
+      <p id="scope-info" class="minor" aria-live="polite"></p>
+      <button class="next" data-jump="scale"><span data-en="How big is one dot?">한 점에 몇 가구일까</span> ↓</button>
+    </div>
+    <div id="time-copy" class="narrative" inert>
+      <p class="kicker" data-en="02   /   GROWTH">02　 /　 팽창</p>
+      <h2 data-en="Fifty years of growth">50년 동안 자라난 도시</h2>
+      <div id="year"></div>
+      <p id="sums"></p><p id="insight" class="deck"></p>
+      <p id="coverage" class="minor"></p>
+    </div>
+    <div class="tools">
+      <button id="projection"></button><button id="plus" aria-label="확대">＋</button><button id="minus" aria-label="축소">−</button>
+      <button id="reset" aria-label="시점 초기화"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+    <div class="legend"><div data-en="Approval / completion">승인·준공 연도</div><div class="spectrum"></div><div class="range-label"><span>1965</span><span>2026</span></div><span id="legend-desc"></span></div>
+    <div id="tooltip" hidden></div>
+    <div id="timeline" inert>
+      <button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+      <div class="rail">
+        <div id="histogram"></div>
+        <input id="scrub" type="range" min="1976" max="2026" step="1" value="1976" aria-label="사용승인 연도">
+        <div id="ticks"></div>
+      </div>
+      <button id="density-next" data-jump="centers"><span data-en="Find the centre">도시의 중심</span> ↓</button>
+      <p class="rail-note" data-en="Bars count annual approvals in the 2026 K-apt register.">막대는 2026년 K-apt 명단의 연도별 승인 단지 수</p>
+    </div>
+  </div>
+  <section id="sizes" inert aria-labelledby="size-title">
+    <picture class="doc-plate window-lights" aria-hidden="true"><img alt="" decoding="async" src="art/print-lights.webp"></picture>
+    <div class="size-lede">
+      <p class="kicker" data-en="PROLOGUE　 /　 COMPLEX SIZE">프롤로그　 /　 단지의 크기</p>
+      <h2 id="size-title"></h2>
+      <p class="deck" id="size-story"></p>
+      <div class="size-steps" role="group" aria-label="비교 기준">
+        <button data-jump="scale" data-en="Complexes">단지 수</button>
+        <button data-jump="homes" data-en="Homes">가구 수</button>
+      </div>
+    </div>
+    <div class="size-figure">
+      <div class="size-key"><span data-en="1,000 homes or more">1,000가구 이상</span><span data-en="Under 1,000">1,000가구 미만</span></div>
+      <div class="size-wall">
+        <canvas id="size-glass" role="img"></canvas>
+        <div class="size-rule" aria-hidden="true"><strong></strong></div>
+      </div>
+      <p id="size-note"></p>
+    </div>
+    <div class="size-foot">
+      <p data-en="K-apt · Seoul, Gyeonggi and Incheon · Dec 2026<br>Four complexes without unit counts excluded">K-apt · 서울·경기·인천 · 2026년 12월<br>가구 수 미확인 4개 단지 제외</p>
+      <button class="next" id="size-go"></button>
+    </div>
+  </section>
+  <section id="choice-page" class="insert" inert></section>
+  <section id="centers-plate" class="insert" inert></section>
+  <canvas id="commute" aria-hidden="true"></canvas>
+  <section id="reverse" class="insert" aria-label="1976" inert>
+    <picture class="doc-plate history" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-repetition-portrait.webp"><img alt="" decoding="async" src="art/print-repetition.webp"></picture>
+    <div class="reverse-wash"></div>
+    <div class="reverse-copy">
+      <p class="kicker" data-en="02　 /　 GROWTH">02　 /　 팽창</p>
+      <div class="countback">1976</div>
+      <p class="oldline" data-en="Of the complexes registered today, just 24 had been approved by 1976. All were in Seoul.">현재 등록된 단지 가운데<br>1976년까지 사용승인을 받은 곳은 단 24곳.<br>모두 서울에 있었다.</p>
+    </div>
+    <small class="dramatisation" data-en="AI illustration">AI로 재구성한 풍경</small>
+  </section>
+  <section id="metre" class="insert" inert aria-label="1 ha">
+    <picture class="doc-plate parcel" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-geometry-portrait.webp"><img alt="" decoding="async" src="art/print-geometry.webp"></picture>
+    <canvas id="area-drawing"></canvas>
+    <div class="metre-copy">
+      <p class="kicker" data-en="03　 /　 DENSITY">03　 /　 밀도</p>
+      <h2 data-en="A hectare <br>of city">가로세로 <br>100미터</h2>
+      <p data-en="On this much land, how many homes can fit?">같은 넓이의 땅에 <br>얼마나 많은 집이 들어설까.</p>
+    </div>
+    <small class="dramatisation" data-en="AI illustration · Equal-area diagram">배경은 AI 재구성 · 면적 비교를 위한 모식도</small>
+  </section>
+</div>
+<section id="birth"></section>
+</div>
+<section id="comparison" tabindex="-1">
+  <div class="section-title">
+    <p class="kicker" data-en="03   /   DENSITY">03　 /　 밀도</p>
+    <h2 data-en="Same land, different apartments">같은 땅, 다른 아파트</h2>
+    <p class="deck" data-en="Helio City has nearly twice as many homes per hectare as Sibeom Hyundai. Yet its buildings cover less of the ground.">같은 1만㎡에 시범현대는 139가구, 헬리오시티는 274가구가 들어선다. 가구당 대지면적은 72.1㎡에서 36.4㎡로 줄지만 건물이 땅을 덮는 비율은 오히려 낮다.</p>
+  </div>
+  <div id="views" role="group" aria-label="비교 방식">
+    <button data-mode="volume" aria-pressed="true" data-en="Floor area">용적률</button>
+    <button data-mode="ground" aria-pressed="false" data-en="Coverage">건폐율</button>
+    <button data-mode="plan" aria-pressed="false" data-en="Site plans">실제 배치</button>
+  </div>
+  <div id="model-type"></div>
+  <div class="models" id="models"></div>
+  <p id="model-note"></p>
+  <div id="table-wrap"></div>
+  <div class="notes">
+    <p data-en="Three case studies. The sites differ in location and scale, and cannot stand for entire decades. Open space also includes roads and parking. Green space has not been measured.">단지 전체 대지면적을 가구 수로 나눈 값은 개인의 등기상 대지지분과 다르다. 땅이 더 많이 비어 있어도 녹지가 더 넓다고 단정할 수 없다. 그 안에는 차도와 주차장도 있다. 이 세 사례로 시대 전체의 효율을 판단할 수는 없다.</p>
+    <p><span data-en="Sources   K-apt, CCEJ, building register excerpts and ">자료　K-apt · 경실련 · 건축물대장 재게시 자료 · </span><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+  </div>
+  <footer><button class="source" data-en="Sources and methods">자료와 방법</button><button class="trail" data-jump="rise" data-en="How high? ↓">얼마나 높아졌을까 ↓</button></footer>
+</section>
+<div id="vertical-sequence">
+<div id="vertical-stage">
+<section id="high-rise" class="later" aria-labelledby="rise-heading">
+  <picture class="doc-plate height-sky" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-sea-portrait.webp"><img alt="" decoding="async" src="art/print-sea.webp"></picture>
+  <div class="shade-high" aria-hidden="true"></div>
+  <div class="rise-intro">
+    <p class="kicker" data-en="03　 /　 HEIGHT">03　 /　 높이</p>
+    <h2 id="rise-heading" data-en="Eleven floors <br>higher">열한 층 더 <br>높아졌다</h2>
+    <p class="deck" data-en="The median maximum rose from 14 floors to 25. Is life better up there? A register tells us nothing about sunlight or how residents feel.">단지 최고층의 중앙값은 1980년대 14층에서 2020년대 25층이 됐다. 더 높이 살면 삶이 나아질까. 이 기록에는 집의 층수만 있고 그 안에 드는 햇빛과 거주자의 만족도는 없다.</p>
+    <p id="floor-detail" aria-live="polite"></p>
+  </div>
+  <figure id="facades">
+    <figcaption data-en="Median of maximum floors by approval decade">사용승인 시기별 단지 최고층 중앙값</figcaption>
+    <div id="elevation"><canvas id="storeys" role="img"></canvas></div>
+    <div id="eras"></div>
+  </figure>
+  <div class="later-foot">
+    <p data-en="K-apt · Current register, 1980–Nov 2026 approvals with verified floor counts. The façades illustrate floor counts only.">K-apt · 현 등록 단지 중 1980~2026년 11월 승인, 최고층 확인분. 층수만 반영한 모형이다.</p>
+        <button class="trail" data-jump="living" data-en="04　The Way We Live ↓">04　집 안의 변화 ↓</button>
+  </div>
+</section>
+  <section id="fifteen" class="insert" inert>
+    <picture class="doc-plate slab-bw" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-elevation-portrait.webp"><img alt="" decoding="async" src="art/print-elevation.webp"></picture>
+    <picture class="doc-plate street" aria-hidden="true"><img alt="" decoding="async" src="art/print-forest.webp"></picture>
+    <div class="height-copy">
+      <p class="kicker" data-en="03　 /　 HEIGHT">03　 /　 높이</p>
+      <h2><span>15</span><em data-en=" floors">층</em></h2>
+      <p data-en="In the 1980s, 97% of the complexes we could check topped out here or lower. Since 2020, just 11% do.">1980년대 승인 단지의 97%가<br>이 높이를 넘지 않았다.<br>2020년대엔 11%뿐이다.</p>
+    </div>
+    <small class="dramatisation" data-en="Current register, verified maximum floors · AI illustration">현 등록 단지 중 사용승인 시기별 최고층 확인분 · 배경은 AI 재구성</small>
+  </section>
+</div>
+</div>
+<section id="living"></section>
+<section id="money-track" aria-label="05">
+  <div id="money-stage" class="later money-box">
+    <div class="money-copy">
+      <p class="kicker" data-en="05　 /　 PRICE">05　 /　 가격</p>
+      <h2 id="money-title"></h2>
+      <p class="deck" id="money-lede"></p>
+      <div id="landform-tools" class="money-tools">
+        <select id="metric" aria-label="가격 비교 기준"></select>
+        <select id="where" aria-label="지도 범위"></select>
+        <select id="building" aria-label="단지 선택"></select>
+      </div>
+      <div id="money-extra"></div>
+    </div>
+    <div class="money-art">
+      <canvas id="ridge" role="img" tabindex="0"></canvas>
+      <p id="money-legend"></p>
+    </div>
+    <div class="later-foot">
+      <p id="money-source"></p>
+      <button class="trail" id="next-money"></button>
+    </div>
+  </div>
+</section>
+<section id="account" class="evidence">
+  <div class="chapter-spread" id="regional-pay">
+    <div class="narrate">
+      <p class="kicker" data-en="05　 /　 PRICE PER SQUARE METRE">05　 /　 같은 넓이의 값</p>
+      <h2 data-en="What did one square metre cost?">같은 넓이에도<br>다른 가격표</h2>
+      <p id="region-gain"></p>
+      <p data-en="Compare the price per square metre of interior space. The size of each site's home stays fixed over time. Neighbourhoods still differ in age, location and the mix of sizes.">집 크기가 다른 곳끼리 비교하려고 매매가를 전용면적으로 나눴다. 각 단지 안에서 면적을 고정해도 지역마다 입지와 연식, 거래되는 평형은 다르다.</p>
+    </div>
+    <div id="regional-prices" class="paper-chart"></div>
+        <div class="bottom-trail"><a href="Price-Methods.html" target="_blank" data-en="Sources and sample ↗">집계 방법과 출처 ↗</a><button class="trail" data-jump="income" data-en="Prices and incomes ↓">집값과 소득의 경주 ↓</button></div>
+  </div>
+  <div class="chapter-spread race" id="race-page">
+    <div class="narrate">
+      <p class="kicker" data-en="05　 /　 PRICES AND PAY">05　 /　 집값과 소득의 경주</p>
+      <h2 data-en="The price of catching up">가구소득은 집값을 따라갔을까</h2>
+      <p id="race-note"></p>
+      <p id="pir-note"></p>
+    </div>
+    <div id="race-plot" class="paper-chart"></div>
+  </div>
+  <div class="chapter-spread" id="outrun-page">
+    <div class="narrate">
+      <p class="kicker" data-en="05　 /　 2016 TO 2025">05　 /　 2016년부터 2025년까지</p>
+      <h2 data-en="The same income, a different race">서울 100곳 중 98곳,<br>인천 100곳 중 33곳</h2>
+      <p id="outrun-copy"></p>
+      <p id="outrun-note"></p>
+    </div>
+    <div class="paper-chart" id="outrun-plot"></div>
+    <div class="bottom-trail"><a href="Price-Methods.html" target="_blank" data-en="Sources and sample ↗">집계 방법과 출처 ↗</a><button class="trail" data-jump="divide" data-en="06　401 similar starts ↓">06　비슷한 집값에서 출발한 401곳 ↓</button></div>
+  </div>
+</section>
+<section id="cohort-track" aria-label="06">
+  <div id="cohort-stage" class="later money-box">
+    <div class="money-copy">
+      <p class="kicker" data-en="06　 /　 THE DIVIDE">06　 /　 격차</p>
+      <h2 id="cohort-title"></h2>
+      <p class="deck" id="cohort-lede"></p>
+      <div id="cohort-tools" class="money-tools">
+        <select id="cohort-group" aria-label="비교 그룹"></select>
+        <div class="controls-row"><button data-jump="startline">2016</button><button data-jump="finishline">2026</button></div>
+      </div>
+      <div id="cohort-extra"></div>
+    </div>
+    <div class="money-art">
+      <canvas id="ridge-cohort" role="img"></canvas>
+      <p id="cohort-legend"></p>
+    </div>
+    <div class="later-foot">
+      <p id="cohort-source"></p>
+      <button class="trail" id="next-cohort"></button>
+    </div>
+  </div>
+</section>
+<section id="report" class="evidence">
+  <div class="chapter-spread two-cities">
+    <div class="narrate">
+      <p class="kicker" data-en="06　 /　 TWO ADDRESSES">06　 /　 두 주소</p>
+      <h2 data-en="A gap that grew<br>twentyfold">7,700만 원이<br>15억 7천만 원으로</h2>
+      <p data-en="In 2016 a home in Seongsu, Seoul, cost ₩77 million more than a similarly sized home in Siksa, Goyang. Ten years later the gap reached ₩1.57 billion.">2016년 서울 성수동 쌍용의 84.78㎡는 경기 고양시 위시티일산자이1단지 84.8793㎡보다 7,700만 원 비쌌다. 열 해 뒤 두 집값의 차이는 15억 7천만 원이 됐다.</p>
+      <p data-en="These are the two ends of our 401-site sample. Even in the same complex, different floors and different homes changed hands.">401곳 가운데 2026년 가격이 가장 낮은 단지와 가장 높은 단지다. 각 단지 안에서 전용면적을 고정했다. 거래된 층과 집의 상태까지 같지는 않다.</p>
+    </div>
+    <div id="two-lines" class="paper-chart"></div>
+    <div class="bottom-trail"><a href="Price-Methods.html" target="_blank" data-en="Sources and sample ↗">집계 방법과 출처 ↗</a><button class="trail" data-jump="budget" data-en="A ₩500m budget ↓">5억 원으로 살 수 있던 집 ↓</button></div>
+  </div>
+</section>
+<section id="budget-track" aria-label="06">
+  <div id="budget-stage" class="later money-box">
+    <div class="money-copy">
+      <p class="kicker" data-en="06　 /　 THE DIVIDE">06　 /　 격차</p>
+      <h2 id="budget-title"></h2>
+      <p class="deck" id="budget-lede"></p>
+      <div id="budget-tools" class="money-tools">
+        <div id="limits"></div>
+        <div class="controls-row"><select id="area" aria-label="전용면적"></select><select id="district" aria-label="지역"></select></div>
+      </div>
+      <div id="budget-extra"></div>
+    </div>
+    <div class="money-art">
+      <canvas id="ridge-budget" role="img"></canvas>
+      <p id="budget-legend"></p>
+    </div>
+    <div class="later-foot">
+      <p id="budget-source"></p>
+      <button class="trail" id="next-budget"></button>
+    </div>
+  </div>
+</section>
+<section class="evidence" id="balances">
+  <div class="chapter-spread wealth" id="wealth-page">
+    <picture class="doc-plate" aria-hidden="true"><img src="art/print-wall.webp" alt=""></picture>
+    <div class="narrate">
+      <p class="kicker" data-en="06　 /　 WEALTH">06　 /　 격차</p>
+      <h2 data-en="Whose wealth grew?">누구의 자산이<br>더 불어났을까</h2>
+      <p id="wealth-story"></p>
+      <p data-en="Selling prices tell us nothing about who owns each home or how much debt they owe. This survey counts all net wealth by income group. It cannot tell us how much of the gap was caused by apartments.">집값을 알아도 누가 집을 소유했고 빚은 얼마나 남았는지는 모른다. 이 조사는 소득계층별 순자산 전체를 센다. 아파트가 이 격차의 얼마를 만들었는지는 분리할 수 없다.</p>
+    </div>
+    <div id="wealth-plot" class="paper-chart"></div>
+    <div class="bottom-trail"><a href="Price-Methods.html" target="_blank" data-en="Sources and sample ↗">집계 방법과 출처 ↗</a><button class="trail" data-jump="old-price" data-en="Age and price ↓">집은 낡아도 값은 오를까 ↓</button></div>
+  </div>
+  <div class="chapter-spread aging-money" id="age-price">
+    <div class="narrate">
+      <p class="kicker" data-en="06　 /　 AGE AND PRICE">06　 /　 연식과 가격</p>
+      <h2 data-en="Does age pay?">오래된 집이<br>더 많이 올랐을까</h2>
+      <p id="age-compare"></p>
+      <p data-en="Even among 84 m² homes in the same district, location, land shares and the timing of improvements vary. These comparisons cannot isolate a redevelopment premium.">같은 지역의 84㎡대끼리 견줘도 입지와 대지지분, 수리 이력은 다르다. 오래된 단지의 상승분 중 얼마가 재건축 기대 때문인지는 이 자료로 가려낼 수 없다.</p>
+    </div>
+    <div id="age-split" class="paper-chart"></div>
+    <div class="bottom-trail"><a href="Price-Methods.html" target="_blank" data-en="Sources and sample ↗">집계 방법과 출처 ↗</a><button class="trail" data-jump="age" data-en="07　The aging city ↓">07　도시가 늙는다면 ↓</button></div>
+  </div>
+</section>
+<div id="regions">
+  <div id="regional-stage" class="later">
+    <div class="region-layers" aria-hidden="true"><picture class="doc-plate night-picture" aria-hidden="true"><img alt="" decoding="async" src="art/print-nocturne.webp"></picture></div>
+    <div class="region-copy">
+      <section id="age-copy" aria-labelledby="age-heading">
+        <p class="kicker" data-en="07　 /　 AGING">07　 /　 노화</p>
+        <h2 id="age-heading" data-en="When a city ages">도시가 한꺼번에 늙는다면</h2>
+        <p class="deck" id="age-narrative"></p>
+        <div id="age-threshold"></div>
+        <div class="age-stat"><output for="age-year" id="age-stamp"></output><strong id="age-share"></strong></div>
+        <p id="age-total"></p>
+        <input type="range" id="age-year" min="2026" max="2046" step="1" value="2026" aria-label="기준 연도">
+        <div id="age-steps"><button data-jump="age">2026</button><button data-jump="half">2036</button><button data-jump="future">2046</button></div>
+      </section>
+    </div>
+    <figure id="region-figure">
+      <canvas id="dots" role="img"></canvas>
+      <figcaption id="region-key"></figcaption>
+    </figure>
+    <div class="later-foot">
+      <p id="region-note"></p>
+      <button id="continue" class="trail"></button>
+    </div>
+  </div>
+</div>
+<section id="renewal"></section>
+<div id="outlook-track"><div id="outlook-stage"><section id="paradox-page" class="insert" inert></section></div></div>
+<section id="closing" class="later" aria-labelledby="end-heading">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="art/afterglow-portrait.webp">
+    <img src="art/afterglow.webp" loading="eager" decoding="async" alt="">
+  </picture>
+  <div>
+    <p class="kicker">EPILOGUE</p>
+    <h2 id="end-heading" data-en="The next city">다음 세대의 도시</h2>
+    <p class="deck" data-en="Extra height leaves less room to add homes where existing floor area is already high, given the same planning limit. The cost of repairs, rebuilding and the value of new sales differ by site.">허용 용적률이 같다면 이미 용적률이 높은 단지일수록 더 지을 여지가 작다. 어디서 배관을 바꿔 더 오래 쓰고, 어디서 다시 지을까. 수선비와 공사비, 추가 분양 수입은 단지마다 다르다.</p>
+    <p class="deck closing-question" data-en="South Korea learned to build apartments en masse. Can it renew them on the same scale?">아파트를 대량으로 건설하는 데 성공한 대한민국은 그 아파트들을 대량으로 갱신하는 데에도 성공할 수 있을까.</p>
+  </div>
+  <footer>
+    <button class="source" data-en="Sources and methods">자료와 방법</button>
+    <span data-en="AI illustration">AI로 재구성한 풍경</span>
+    <button data-jump="home" data-en="Back to top ↑">맨 위로 ↑</button>
+  </footer>
+</section>
+</main>
+<dialog id="method" aria-labelledby="method-title">
+  <div class="dialog-line"><h2 id="method-title" data-en="Sources and methods">자료와 방법</h2><button id="close" aria-label="닫기">×</button></div>
+  <div class="prefs">
+    <label><input type="checkbox" id="reduce"> <span data-en="Reduce motion">모션 줄이기</span></label>
+    <label><input type="checkbox" id="lite"> <span data-en="Lightweight map">가벼운 평면 지도</span></label>
+  </div>
+  <p><a href="Price-Methods.html" target="_blank" data-en="Price panel and source notes (Korean) ↗">실거래 원표와 분석 방법 보기 ↗</a></p>
+  <div id="methods"></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="detail-title">
+  <div class="dialog-line"><h2 id="detail-title"></h2><button aria-label="Close">×</button></div>
+  <canvas id="detail" role="img"></canvas>
+  <div class="viewer-tools"><label><span data-en="Rotate">회전</span><input type="range" min="-180" max="180" id="rotation" value="0"></label><button id="tilt"></button></div>
+  <p></p>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+</dialog>
+<noscript>이 시각화는 자바스크립트를 사용합니다. <a href="Price-Methods.html">전수조사 보고서</a></noscript>
+</body>
+</html>

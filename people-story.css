@@ -1,0 +1,46 @@
+/* Census plates. The 1970 and 1985 observations are 15 years apart. */
+#choice-page,#paradox-page{background:radial-gradient(ellipse at 78% 55%,#29414d 0,#132735 30%,#0a1620 68%,#07121a 100%);color:#f5f1e9}
+#paradox-page{background:radial-gradient(ellipse at 79% 45%,#243846 0,#102332 42%,#06111b 82%)}
+.pp-frame{position:absolute;inset:calc(var(--head) + 3svh) var(--side) 4.2svh;display:grid;grid-template-columns:35% 59%;grid-template-rows:1fr auto;align-items:center;gap:3svh 6%;text-shadow:0 2px 15px #03101b66}
+.pp-frame .pp-text h2{font:500 clamp(37px,min(4.45vw,8svh),140px)/1.27 var(--serif);letter-spacing:-.058em;margin:.34em 0 .51em;text-wrap:balance}
+.pp-frame .kicker{letter-spacing:.17em;color:#f9c894;font-size:clamp(11px,.93vw,28px)}
+.pp-text .pp-body,.pp-text .pp-after{font-size:clamp(15px,min(1.28vw,2.55vh),41px);font-weight:410;letter-spacing:-.024em;line-height:1.72;color:#dce5ea;text-wrap:pretty}
+.pp-text .pp-after{margin-top:1.18em;padding-top:1em;border-top:1px solid #ccdfe330;color:#c1d0da;font-size:clamp(14px,min(1.13vw,2.12vh),37px)}
+.pp-text b{font-weight:600;color:#ffd09e}
+.pp-art{position:relative;height:min(65svh,42vw);align-self:center}
+.pp-art canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.pp-source{grid-column:1/-1;display:flex;justify-content:space-between;gap:4vw;border-top:1px solid var(--line);padding-top:2svh;color:#b8c8d4;font-size:clamp(12px,.94vw,29px);line-height:1.45}
+.pp-source button{white-space:nowrap;color:#ffd09e;font:inherit;pointer-events:auto;align-self:center;min-height:2em}
+.pp-frame[inert] button,.insert[inert] .pp-source button{pointer-events:none}
+@media(max-aspect-ratio:1/1),(max-width:740px) and (orientation:portrait){
+ .pp-frame{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;inset:calc(var(--head) + 2.1svh) var(--side) 2.8svh;row-gap:2.8svh}
+ .pp-frame .pp-text h2{font-size:clamp(26px,min(7.8vw,4.4svh),72px);margin:.27em 0 .37em;text-align:left;text-wrap:pretty}
+ .pp-text h2 br{display:none}
+ .pp-text .pp-body,.pp-text .pp-after{font-size:clamp(14px,min(3.77vw,1.99svh),26px);line-height:1.52}
+ .pp-text .pp-after{margin-top:.53em;padding:0;border-top:0}
+ .pp-art{height:100%;min-height:0}
+ .pp-source{font-size:clamp(10.6px,2.95vw,19px);gap:2vw;padding-top:1.4svh}
+ .pp-frame .kicker{font-size:clamp(10px,2.8vw,20px)}
+}
+@media(max-height:660px) and (orientation:portrait){
+ .pp-frame{inset:var(--head) var(--side) 1.8svh;row-gap:1.4svh}
+ .pp-frame .pp-text h2{font-size:24px}
+ .pp-text .pp-body,.pp-text .pp-after{font-size:12.5px;line-height:1.38}
+ .pp-source{font-size:10px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ .pp-frame{inset:calc(var(--head) + 1svh) 5vw 2svh;grid-template-columns:40% 56%;gap:2svh 4%}
+ .pp-frame .pp-text h2{font-size:clamp(20px,5.6vh,30px);margin:.25em 0}
+ .pp-text h2 br{display:none}
+ .pp-text .pp-body,.pp-text .pp-after{font-size:clamp(11px,2.85vh,14px);line-height:1.38}
+ .pp-text .pp-after{margin-top:.4em;padding-top:.4em}
+ .pp-art{height:61svh}
+ .pp-source{padding-top:1.4svh;font-size:10px}
+ .pp-frame .kicker{font-size:10px}
+}
+
+.pp-art:has(.pp-switch) canvas{height:calc(100% - clamp(34px,5svh,80px))}
+.pp-switch{position:absolute;inset:auto 0 0;display:flex;gap:3%;justify-content:space-between}
+.pp-switch button{pointer-events:auto;color:#c1d7e2;border-bottom:1px solid #8097a7;min-height:clamp(30px,4.8svh,74px);flex:1;font-size:clamp(12px,min(1.15vw,2svh),32px)}
+.pp-switch button[aria-pressed=true]{color:#ffcc91;border-color:currentColor}
+#paradox-page[inert] .pp-switch button,.pp-frame[inert] .pp-switch button{pointer-events:none}
