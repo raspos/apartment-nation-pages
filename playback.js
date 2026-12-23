@@ -13,6 +13,8 @@ window.GuidedReading=function(options){
   const modal=()=>!!$('dialog[open]')
   const inside=target=>target instanceof Element&&bar.contains(target)
   const title=2.66
+  const idleMs=4000
+  let waiting=false,idleFrame=0,lastInput=0,seconds=0,holding=false,expectedY=null
   // Durations are in seconds. Evaluate layout at each cut so open notes, fonts
   // and translated copy cannot accumulate position errors between chapters.
   function sequence(){
@@ -58,9 +60,11 @@ window.GuidedReading=function(options){
     return plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4)
   }
   function translate(){
-    const name=running?L('일시정지','Pause'):L('자동 재생','Play')
-    toggle.querySelector('span').textContent=name
-    toggle.querySelector('path').setAttribute('d',running?'M11 10h3.5v12H11z M17.5 10H21v12h-3.5z':'M12 9.5v13l10-6.5z')
+    const name=waiting?L('자동 재개 취소','Cancel automatic resume'):running?L('일시정지','Pause'):L('자동 재생','Play')
+    toggle.querySelector('span').textContent=waiting?L(seconds+'초 후 재생','Resumes in '+seconds+'s'):name
+    if(waiting)toggle.dataset.waiting='true'
+    else delete toggle.dataset.waiting
+    toggle.querySelector('path').setAttribute('d',running||waiting?'M11 10h3.5v12H11z M17.5 10H21v12h-3.5z':'M12 9.5v13l10-6.5z')
     toggle.title=name+L(' · 스페이스바',' · Space')
     toggle.setAttribute('aria-label',name)
     toggle.setAttribute('aria-pressed',String(running))
@@ -70,17 +74,55 @@ window.GuidedReading=function(options){
     rate.setAttribute('aria-label',rate.title)
   }
   function cover(q){
-    const visible=q>=title-.006||still()
+    const visible=waiting||q>=title-.006||still()
     if(bar.hidden===visible)bar.hidden=!visible
   }
   function progress(t){ring.style.strokeDashoffset=String(100-100*t)}
-  function stop(){
+  function halt(){
     cancelAnimationFrame(raf);raf=0
+    phase=null;expectedY=null
     if(running){running=false;translate()}
-    phase=null;progress(0)
+  }
+  function stop(){
+    halt()
+    cancelAnimationFrame(idleFrame);idleFrame=0
+    if(waiting){waiting=false;translate();cover(scrollY/fixed())}
+    progress(0)
+  }
+  // Only a playing documentary can be interrupted. Repeated input and momentum
+  // move one deadline, independently of the chosen film speed.
+  function activity(){
+    if(waiting)lastInput=performance.now()
+  }
+  function suspend(){
+    if(waiting){activity();return}
+    if(!running&&!film.playing())return
+    if(still()||modal()||document.hidden){stop();return}
+    halt();film.pause()
+    waiting=true;seconds=idleMs/1000
+    activity();translate();cover(scrollY/fixed())
+    idleFrame=requestAnimationFrame(idle)
+  }
+  function idle(now){
+    if(!waiting)return
+    if(still()||modal()||document.hidden){stop();return}
+    if(holding||phase)lastInput=now
+    const left=Math.min(1,1-(now-lastInput)/idleMs)
+    if(!holding&&!phase&&limit()-scrollY<=6){stop();return}
+    if(left<=0){
+      stop()
+      if(scrollY/fixed()<title-.006)film.start(true)
+      else begin(false,true)
+      return
+    }
+    const count=Math.ceil(left*idleMs/1000)
+    if(count!==seconds){seconds=count;translate()}
+    progress(left)
+    idleFrame=requestAnimationFrame(idle)
   }
   function setPosition(y){
-    scrollTo({top:Math.round(y),behavior:'instant'})
+    expectedY=Math.round(y)
+    scrollTo({top:expectedY,behavior:'instant'})
     queue()
   }
   function next(){
@@ -103,7 +145,7 @@ window.GuidedReading=function(options){
     const {elapsed,hold,travel,from,to}=frame
     if(elapsed<hold){
       // Leave a reader who grabbed the scrollbar exactly where they stopped.
-      if(Math.abs(scrollY-from)>6){stop();return}
+      if(Math.abs(scrollY-from)>6){suspend();return}
       progress(elapsed/hold)
     }else{
       const t=travel?Math.min(1,(elapsed-hold)/travel):1
@@ -117,22 +159,23 @@ window.GuidedReading=function(options){
     }
     if(phase)raf=requestAnimationFrame(tick)
   }
-  function begin(fromFilm=false){
+  function begin(fromFilm=false,resuming=false){
     if(document.hidden||modal())return
     stop();pause();film.pause()
     if(limit()-scrollY<6){
       setPosition(0)
       if(!still()){film.start();return}
     }
-    running=true;translate()
+    expectedY=scrollY;running=true;translate()
     next()
     if(phase){
-      if(!fromFilm&&phase.hold)phase.hold=Math.min(phase.hold,1.15)
+      if(resuming)phase.hold=0
+      else if(!fromFilm&&phase.hold)phase.hold=Math.min(phase.hold,1.15)
       previous=performance.now();raf=requestAnimationFrame(tick)
     }
   }
   function play(){
-    if(running){stop();return}
+    if(running||waiting){stop();return}
     if(scrollY<fixed()*(title-.006)&&!still()){
       if(film.playing())film.pause()
       else film.start()
@@ -140,14 +183,14 @@ window.GuidedReading=function(options){
   }
   film.onEnd(()=>{if(!still()&&!window.captureFilm)begin(true)})
   toggle.onclick=play
-  rate.onclick=()=>{speed=(speed+1)%speeds.length;translate()}
+  rate.onclick=()=>{activity();speed=(speed+1)%speeds.length;translate()}
   // One intentional gesture crosses one visual beat. Native scrolling stays
   // available in overflowing copy, scrolling charts and all dialogs.
   function step(dir,origin=scrollY){
     const plan=sequence(),eps=Math.max(6,Math.min(96,fixed()*.105))
     const to=dir>0?plan.find(a=>a.y>origin+eps)||plan.find(a=>a.y>origin+5):plan.reverse().find(a=>a.y<origin-eps)||plan.find(a=>a.y<origin-5)
     if(!to)return false
-    stop();pause();film.pause()
+    suspend();halt();pause();film.pause()
     if(still()){setPosition(to.y);return true}
     phase={from:scrollY,to,elapsed:0,hold:0,travel:Math.min(.98,.47+.13*Math.abs(scrollY-to.y)/fixed())}
     previous=performance.now();raf=requestAnimationFrame(tick)
@@ -171,13 +214,13 @@ window.GuidedReading=function(options){
   let lastWheel=-Infinity,wheelDir=0,carry=0,captured=false
   function wheel(e){
     if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return
-    if(running)stop()
+    suspend()
     const dir=Math.sign(e.deltaY),now=performance.now()
     const newGesture=dir!==wheelDir||now-lastWheel>160
     lastWheel=now;wheelDir=dir
     if(newGesture){captured=false;carry=0}
     if(captured){if(e.cancelable)e.preventDefault();return}
-    if(free(e.target,dir)||!e.cancelable){if(phase)stop();return}
+    if(free(e.target,dir)||!e.cancelable){if(phase)halt();return}
     if(scrollY<2&&dir<0||limit()-scrollY<2&&dir>0)return
     e.preventDefault()
     carry+=Math.abs(e.deltaY)*(e.deltaMode?16:1)
@@ -187,7 +230,10 @@ window.GuidedReading=function(options){
   let swipe=null
   function touched(e){
     swipe=null
-    if(!inside(e.target))stop()
+    if(!inside(e.target)){
+      holding=true
+      suspend()
+    }
     if(e.touches.length!==1||!wheelPref.checked||modal()||e.target.closest('button,a,select,input,summary,details,[contenteditable=true]'))return
     const t=e.touches[0]
     swipe={x:t.clientX,y:t.clientY,dir:0,at:scrollY}
@@ -201,13 +247,46 @@ window.GuidedReading=function(options){
     e.preventDefault()
     swipe.dir=Math.abs(dy)>30?Math.sign(dy):0
   }
-  function interrupt(e){if(!inside(e.target))stop()}
-  addEventListener('wheel',wheel,{passive:false})
-  addEventListener('touchstart',touched,{passive:true})
+  function interrupt(e){
+    if(inside(e.target)){activity();return}
+    if(e.pointerType==='touch'||e.target===document.documentElement){
+      holding=true;suspend();return
+    }
+    if(waiting&&!e.target.closest('button,a,summary,input,select,textarea')){
+      holding=true;activity();return
+    }
+    stop()
+  }
+  function release(){holding=false;activity()}
+  // The opening also listens on window. Capture its playing state before
+  // its native controls pause the video in response to the same input.
+  addEventListener('wheel',wheel,{passive:false,capture:true})
+  addEventListener('touchstart',touched,{passive:true,capture:true})
   addEventListener('touchmove',dragged,{passive:false})
-  addEventListener('touchend',()=>{if(swipe?.dir)step(swipe.dir,swipe.at);swipe=null},{passive:true})
-  addEventListener('touchcancel',()=>swipe=null)
-  addEventListener('pointerdown',interrupt,{passive:true})
+  addEventListener('touchend',e=>{
+    if(!e.touches.length)release()
+    if(swipe?.dir)step(swipe.dir,swipe.at)
+    swipe=null
+  },{passive:true})
+  addEventListener('touchcancel',()=>{swipe=null;release()})
+  addEventListener('pointerdown',interrupt,{passive:true,capture:true})
+  addEventListener('pointerup',e=>{if(e.pointerType!=='touch')release()},{capture:true})
+  addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')release()},{capture:true})
+  addEventListener('click',e=>{
+    if(waiting&&!inside(e.target)&&e.target.closest('button,a,summary,input,select,textarea'))stop()
+  },true)
+  addEventListener('scroll',e=>{
+    if(waiting){activity();return}
+    if(e.target!==document||document.hidden)return
+    // Never count motion generated by our own two playheads as user input.
+    const expected=film.playing()?film.position()*fixed():running?expectedY:null
+    if(expected!=null&&Math.abs(scrollY-expected)>2)suspend()
+  },{passive:true,capture:true})
+  addEventListener('keydown',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&['PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key)
+       &&!e.target.closest('input,textarea,select,[contenteditable=true],[role=slider],canvas'))suspend()
+    else activity()
+  },true)
   addEventListener('keydown',e=>{
     if(e.defaultPrevented||modal()||e.metaKey||e.altKey||e.ctrlKey)return
     if(e.key==='Escape'){stop();return}
@@ -217,9 +296,9 @@ window.GuidedReading=function(options){
     if(['PageDown','PageUp','ArrowDown','ArrowUp'].includes(e.key)&&wheelPref.checked){
       e.preventDefault()
       if(!e.repeat)step(e.key.endsWith('Down')?1:-1)
-    }else if(['Home','End'].includes(e.key))stop()
+    }
   })
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){holding=false;stop()}})
   addEventListener('pagehide',stop)
   addEventListener('resize',()=>{
     if(!running)return

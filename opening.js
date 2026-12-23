@@ -47,10 +47,10 @@ window.Opening=function(cover,queue,L){
     glide={from:cursor,q,elapsed:0,duration:q===4?4900:q>4?3600:1500}
     last=performance.now();auto=true;describe();frame=requestAnimationFrame(tick)
   }
-  function start(){
+  function start(resuming=false){
     if(still||auto)return
     cursor=scrollY/height
-    if(cursor>=2.64){cursor=0;step()}
+    if(!resuming&&cursor>=2.64){cursor=0;step()}
     auto=cinema.start(cursor);describe()
     if(auto)frame=requestAnimationFrame(tick)
   }
