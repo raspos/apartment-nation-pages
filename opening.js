@@ -104,8 +104,7 @@ window.Opening=function(cover,queue,L,identity){
     const begin=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(!still&&!auto&&!document.hidden&&!touched&&!scrollY&&!location.hash)start()
     }))
-    if(cinema.video.readyState>=3)begin()
-    else cinema.video.addEventListener('canplay',begin,{once:true})
+    cinema.ready(begin)
   }
   return {size,draw,pause,ready,go,start,playing:()=>auto,onEnd:fn=>{onFinish=fn},position:()=>auto?cursor:scrollY/height}
 }

@@ -34,9 +34,9 @@
 <script defer src="viewer.js"></script>
 <script defer src="density.js"></script>
 <script defer src="survey.js"></script>
-<script defer src="cinema.js"></script>
+<script defer src="cinema.js?v=phone1"></script>
 <script defer src="pull.js"></script>
-<script defer src="opening.js"></script>
+<script defer src="opening.js?v=phone1"></script>
 <script defer src="sizes.js"></script>
 <script defer src="later.js"></script>
 <script defer src="documentary.js"></script>
@@ -124,7 +124,7 @@
         <source media="(max-aspect-ratio: 94/100)" srcset="art/take-portrait-4.webp">
         <img src="art/take-4.webp" alt="">
       </picture>
-      <video id="flight" playsinline muted preload="none" aria-hidden="true" data-wide="art/forward.mp4" data-tall="art/forward-portrait.mp4"></video>
+      <video id="flight" playsinline muted preload="none" aria-hidden="true" data-wide="art/forward.mp4" data-tall="art/forward-portrait.mp4" data-phone="art/forward-phone.mp4"></video>
       <canvas id="etch" hidden></canvas>
     </div>
     <div class="vignette"></div>
@@ -138,7 +138,7 @@
     <button class="scroll" data-film-pos="4" aria-label="데이터로 이동"><svg viewBox="0 0 24 48"><path d="M12 2v43m-6-7 6 7 6-7"/></svg></button>
   </div>
   <div id="hero" inert>
-    <picture class="doc-plate site-haze" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-civilization-portrait.webp"><img alt="" decoding="async" src="art/print-civilization.webp"></picture>
+    <picture class="doc-plate site-haze" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-civilization-portrait.webp"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-civilization.webp"></picture>
     <canvas id="towers" role="img" aria-label="송파 헬리오시티 84개 주거동의 실제 지도 윤곽을 이용한 모형"></canvas>
     <div class="site-copy">
       <p class="kicker" data-en="SONGPA, SEOUL  /  2018">서울 송파구　 /　 2018</p>
@@ -189,7 +189,7 @@
     </div>
   </div>
   <section id="sizes" inert aria-labelledby="size-title">
-    <picture class="doc-plate window-lights" aria-hidden="true"><img alt="" decoding="async" src="art/print-lights.webp"></picture>
+    <picture class="doc-plate window-lights" aria-hidden="true"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-lights.webp"></picture>
     <div class="size-lede">
       <p class="kicker" data-en="PROLOGUE　 /　 COMPLEX SIZE">프롤로그　 /　 단지의 크기</p>
       <h2 id="size-title"></h2>
@@ -216,7 +216,7 @@
   <section id="centers-plate" class="insert" inert></section>
   <canvas id="commute" aria-hidden="true"></canvas>
   <section id="reverse" class="insert" aria-label="1976" inert>
-    <picture class="doc-plate history" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-repetition-portrait.webp"><img alt="" decoding="async" src="art/print-repetition.webp"></picture>
+    <picture class="doc-plate history" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-repetition-portrait.webp"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-repetition.webp"></picture>
     <div class="reverse-wash"></div>
     <div class="reverse-copy">
       <p class="kicker" data-en="02　 /　 GROWTH">02　 /　 팽창</p>
@@ -226,7 +226,7 @@
     <small class="dramatisation" data-en="AI illustration">AI로 재구성한 풍경</small>
   </section>
   <section id="metre" class="insert" inert aria-label="1 ha">
-    <picture class="doc-plate parcel" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-geometry-portrait.webp"><img alt="" decoding="async" src="art/print-geometry.webp"></picture>
+    <picture class="doc-plate parcel" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-geometry-portrait.webp"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-geometry.webp"></picture>
     <canvas id="area-drawing"></canvas>
     <div class="metre-copy">
       <p class="kicker" data-en="03　 /　 DENSITY">03　 /　 밀도</p>
@@ -270,7 +270,7 @@
 <div id="vertical-sequence">
 <div id="vertical-stage">
 <section id="high-rise" class="later" aria-labelledby="rise-heading">
-  <picture class="doc-plate height-sky" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-sea-portrait.webp"><img alt="" decoding="async" src="art/print-sea.webp"></picture>
+  <picture class="doc-plate height-sky" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-sea-portrait.webp"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-sea.webp"></picture>
   <div class="shade-high" aria-hidden="true"></div>
   <div class="rise-intro">
     <p class="kicker" data-en="03　 /　 HEIGHT">03　 /　 높이</p>
@@ -289,8 +289,8 @@
   </div>
 </section>
   <section id="fifteen" class="insert" inert>
-    <picture class="doc-plate slab-bw" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-elevation-portrait.webp"><img alt="" decoding="async" src="art/print-elevation.webp"></picture>
-    <picture class="doc-plate street" aria-hidden="true"><img alt="" decoding="async" src="art/print-forest.webp"></picture>
+    <picture class="doc-plate slab-bw" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="art/print-elevation-portrait.webp"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-elevation.webp"></picture>
+    <picture class="doc-plate street" aria-hidden="true"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-forest.webp"></picture>
     <div class="height-copy">
       <p class="kicker" data-en="03　 /　 HEIGHT">03　 /　 높이</p>
       <h2><span>15</span><em data-en=" floors">층</em></h2>
@@ -412,7 +412,7 @@
 </section>
 <section class="evidence" id="balances">
   <div class="chapter-spread wealth" id="wealth-page">
-    <picture class="doc-plate" aria-hidden="true"><img src="art/print-wall.webp" alt=""></picture>
+    <picture class="doc-plate" aria-hidden="true"><img loading="lazy" fetchpriority="low" src="art/print-wall.webp" alt=""></picture>
     <div class="narrate">
       <p class="kicker" data-en="06　 /　 WEALTH">06　 /　 격차</p>
       <h2 data-en="Whose wealth grew?">누구의 자산이<br>더 불어났을까</h2>
@@ -434,7 +434,7 @@
 </section>
 <div id="regions">
   <div id="regional-stage" class="later">
-    <div class="region-layers" aria-hidden="true"><picture class="doc-plate night-picture" aria-hidden="true"><img alt="" decoding="async" src="art/print-nocturne.webp"></picture></div>
+    <div class="region-layers" aria-hidden="true"><picture class="doc-plate night-picture" aria-hidden="true"><img loading="lazy" fetchpriority="low" alt="" decoding="async" src="art/print-nocturne.webp"></picture></div>
     <div class="region-copy">
       <section id="age-copy" aria-labelledby="age-heading">
         <p class="kicker" data-en="07　 /　 AGING">07　 /　 노화</p>
@@ -464,7 +464,7 @@
   <div class="end-stage">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset="art/afterglow-portrait.webp">
-      <img src="art/afterglow.webp" loading="eager" decoding="async" alt="">
+      <img src="art/afterglow.webp" loading="lazy" fetchpriority="low" decoding="async" alt="">
     </picture>
     <div class="end-title">
       <p class="kicker">EPILOGUE</p>

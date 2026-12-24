@@ -15,7 +15,10 @@ window.Cinema=function(root,queue){
   let resource=''
   function stream(key){
     const data=document.getElementById('media-'+key)
-    if(!data)return video.dataset[key]
+    if(!data){
+      if(key==='tall'&&video.dataset.phone&&matchMedia('(max-width:600px)').matches)return video.dataset.phone
+      return video.dataset[key]
+    }
     const source=data.textContent
     const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(source):
       Uint8Array.from(atob(source),x=>x.charCodeAt(0))
@@ -64,6 +67,31 @@ window.Cinema=function(root,queue){
     if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:3000})
     else setTimeout(prepare,300)
   })
+  // canplay may fire with less than a quarter second available. Give the
+  // mobile stream a head start before music and video share the connection.
+  // Some WebViews restrict preload, so never wait indefinitely for progress.
+  function ready(begin){
+    function decoded(){
+      if(!video.dataset.phone||video.getAttribute('src')!==video.dataset.phone){begin();return}
+      const deadline=setTimeout(finish,6500)
+      function finish(){
+        clearTimeout(deadline)
+        video.removeEventListener('progress',check)
+        video.removeEventListener('suspend',check)
+        begin()
+      }
+      function check(){
+        const b=video.buffered
+        // Some mobile browsers suspend preloading at about 2.6 s on this cut.
+        if(b.length&&b.start(0)<=.1&&b.end(0)>=2.5)finish()
+      }
+      video.addEventListener('progress',check)
+      video.addEventListener('suspend',check)
+      check()
+    }
+    if(video.readyState>=3)decoded()
+    else video.addEventListener('canplay',decoded,{once:true})
+  }
   function stop(){movie=false;video.pause()}
   function start(q){
     if(failed||still)return false
@@ -121,6 +149,6 @@ window.Cinema=function(root,queue){
     etch.hidden=!(ink>0&&etched)
     etch.style.opacity=ink
   }
-  return {size,draw,stop,start,end,video,photos,unavailable:()=>failed,
+  return {size,draw,stop,start,ready,end,video,photos,unavailable:()=>failed,
     time:()=>movie?video.ended?end:video.currentTime*end/seconds:null}
 }
