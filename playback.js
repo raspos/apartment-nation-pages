@@ -11,7 +11,7 @@ window.GuidedReading=function(options){
   const fixed=()=>stage.clientHeight
   const cssTop=e=>scrollY+e.getBoundingClientRect().top
   const modal=()=>!!$('dialog[open]')
-  const inside=target=>target instanceof Element&&(bar.contains(target)||sound.contains(target))
+  const inside=target=>target instanceof Element&&(bar.contains(target)||sound.contains(target)||!!target.closest('#film-play'))
   // Controls are rebuilt on language changes. Delegate events so newly
   // rendered charts and their keyboard controls inherit the same idle timer.
   const chartSelector=[
@@ -27,10 +27,11 @@ window.GuidedReading=function(options){
   let waiting=false,idleFrame=0,lastInput=0,seconds=0,holding=false,expectedY=null
   const score=DocumentaryScore({
     L,film,still,active:()=>running,frame:()=>phase,rate:()=>speeds[speed],
-    resume:()=>scrollY<fixed()*(title-.006)?film.start(true):begin(false,false,true),
-    position:()=>{
-      const plan=sequence()
-      return plan.reduce((a,b)=>Math.abs(a.y-scrollY)<Math.abs(b.y-scrollY)?a:b).music
+    sequence,
+    resume:()=>{
+      if(waiting)return
+      if(scrollY<fixed()*(title-.006))film.start(true)
+      else begin(false,false,true)
     }
   })
   const sound=score.button
@@ -116,18 +117,19 @@ window.GuidedReading=function(options){
   }
   function cueEnd(){entered=false}
   function progress(t){ring.style.strokeDashoffset=String(100-100*t)}
-  function halt(keepScore=false){
-    if(!keepScore)score.pause()
+  // Navigation, scrubbing and the idle timer only own the visual playhead.
+  function halt(){
     cancelAnimationFrame(raf);raf=0
     phase=null;expectedY=null
     if(running){running=false;translate()}
   }
-  function stop(keepScore=false){
-    halt(keepScore===true)
+  function stop(){
+    halt()
     cancelAnimationFrame(idleFrame);idleFrame=0
     if(waiting){waiting=false;translate();cover(scrollY/fixed())}
     progress(0)
   }
+  function pauseAll(){stop();score.pause()}
   // Only a playing documentary can be interrupted. Repeated input and momentum
   // move one deadline, independently of the chosen film speed.
   function activity(){
@@ -136,8 +138,9 @@ window.GuidedReading=function(options){
   let interrupted=null
   function suspend(){
     if(waiting){activity();return}
-    if(!running&&!film.playing()){score.pause();return}
-    if(still()||modal()||document.hidden){stop();return}
+    if(!running&&!film.playing())return
+    if(modal()||document.hidden){pauseAll();return}
+    if(still()){stop();return}
     // When a chart was inspected without moving the page, resume the same
     // reading time, not the beginning or the end of the current paragraph.
     interrupted=running&&phase?{id:phase.to.id,y:scrollY,left:phase.hold-phase.elapsed}:null
@@ -156,7 +159,8 @@ window.GuidedReading=function(options){
   }
   function idle(now){
     if(!waiting)return
-    if(still()||modal()||document.hidden){stop();return}
+    if(modal()||document.hidden){pauseAll();return}
+    if(still()){stop();return}
     if(holding||phase||(canCheckPicker&&$('main select:open')))lastInput=now
     const left=Math.min(1,1-(now-lastInput)/idleMs)
     if(!holding&&!phase&&limit()-scrollY<=6){stop();return}
@@ -189,7 +193,7 @@ window.GuidedReading=function(options){
   }
   function tick(now){
     raf=0
-    if(document.hidden||modal()){stop();return}
+    if(document.hidden||modal()){pauseAll();return}
     if(!phase)return
     const frame=phase
     const dt=Math.max(0,Math.min(110,now-previous))/1000;previous=now
@@ -213,7 +217,7 @@ window.GuidedReading=function(options){
   }
   function begin(fromFilm=false,resuming=false,withSound=false){
     if(document.hidden||modal())return
-    stop(fromFilm);pause();film.pause()
+    stop();pause();film.pause()
     if(limit()-scrollY<6){
       setPosition(0)
       if(!still()){film.start();return}
@@ -231,9 +235,9 @@ window.GuidedReading=function(options){
     }
   }
   function play(){
-    if(running||waiting){stop();return}
+    if(running||waiting){pauseAll();return}
     if(scrollY<fixed()*(title-.006)&&!still()){
-      if(film.playing())film.pause()
+      if(film.playing()){film.pause();score.pause()}
       else film.start()
     }else begin()
   }
@@ -341,6 +345,11 @@ window.GuidedReading=function(options){
   addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')release()},{capture:true})
   for(const type of ['input','change'])addEventListener(type,chartInput,true)
   addEventListener('click',e=>{
+    if(e.target.closest('#film-play')){
+      if(film.playing())pauseAll()
+      else stop()
+      return
+    }
     if(chartTarget(e.target)){chartInput(e);return}
     if(waiting&&!inside(e.target)&&e.target.closest('button,a,summary,input,select,textarea'))stop()
   },true)
@@ -369,7 +378,7 @@ window.GuidedReading=function(options){
     if(e.defaultPrevented||modal()||e.metaKey||e.altKey||e.ctrlKey)return
     if(e.key==='Tab'){suspend();return}
     if(chartTarget(e.target))return
-    if(e.key==='Escape'){stop();return}
+    if(e.key==='Escape'){pauseAll();return}
     if(e.target.closest('input,textarea,select,[contenteditable=true],button,a,summary,[role=slider],canvas,[tabindex="0"]'))return
     if(e.code==='Space'){e.preventDefault();if(!e.repeat)play();return}
     if(['PageDown','PageUp','ArrowDown','ArrowUp'].includes(e.key)&&wheelPref.checked){
@@ -377,12 +386,12 @@ window.GuidedReading=function(options){
       if(!e.repeat)step(e.key.endsWith('Down')?1:-1)
     }
   })
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){holding=false;stop()}})
-  addEventListener('pagehide',stop)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){holding=false;pauseAll()}})
+  addEventListener('pagehide',pauseAll)
   addEventListener('resize',()=>{
     if(!running)return
-    if(still()){stop();return}
+    if(still()){pauseAll();return}
     next()
   })
-  return {stop,translate,cover,chartTarget,closingArrival,cueEnd}
+  return {stop,pauseAll,translate,cover,chartTarget,closingArrival,cueEnd}
 }

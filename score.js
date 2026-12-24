@@ -1,7 +1,7 @@
 // One continuously mixed recording. A mark is the moment the reader reaches a
 // scene, before its reading time. Media time between marks follows the actual
 // layout, including extra stops for translated text, small screens and tables.
-window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position}){
+window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence}){
   const audio=document.getElementById('documentary-music')
   const video=document.getElementById('flight')
   const button=document.getElementById('score-toggle')
@@ -9,6 +9,8 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
     home:0,title:21,birth:64.35,stock:93.55,time:110.25,compare:155.75,
     alley:191.4,living:244.65,price:280.7,divide:339.6,age:397.1,people:454.3,end:476.3
   }
+  const chapters=new Set(['home','birth','stock','compare','living','price','divide','age','people','end'])
+  let marks,sections
   function align(plan){
     let anchor=0
     plan.forEach((mark,i)=>{
@@ -25,11 +27,44 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
       }
       anchor=i
     })
+    marks=plan
+    sections=plan.filter(m=>chapters.has(m.id))
     return plan
   }
-  let enabled=true,request=0,stallTimer=0
+  // A native player per side of the dissolve. Both stream the same recording,
+  // including in the single-file edition. Never seek the audible player.
+  const other=document.createElement('audio')
+  other.preload='none'
+  audio.after(other)
+  let lead=audio,spare=other,enabled=true,chapter=null
+  let token=0,pending=null,settle=0,fade=0,mixing=false
+  const duration=2
+  let context
+  const gains=new Map()
+  function initMixer(){
+    // A separate file: MP3 is an opaque source for Web Audio in Chromium.
+    // Keep native volume control there and when the audio API is unavailable.
+    const Context=window.AudioContext||window.webkitAudioContext
+    if(context||!Context||audio.src.startsWith('file:'))return
+    try{
+      context=new Context()
+      if(context.state==='suspended')context.resume().catch(()=>{})
+      for(const deck of [audio,other]){
+        const output=context.createGain()
+        context.createMediaElementSource(deck).connect(output).connect(context.destination)
+        gains.set(deck,output.gain)
+        deck.volume=1
+      }
+    }catch{/* Native volume is sufficient on desktop browsers without a mixer. */}
+  }
+  function level(deck,value){
+    const param=gains.get(deck)
+    if(!param){deck.volume=value;return}
+    param.cancelScheduledValues(0)
+    param.value=value
+  }
   function label(){
-    const on=enabled&&!audio.paused
+    const on=enabled&&(!lead.paused||!spare.paused)
     const name=on?L('음악 끄기','Sound off'):L('음악 켜기','Sound on')
     button.setAttribute('aria-pressed',String(on))
     button.title=name
@@ -37,55 +72,153 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
     button.querySelector('span').textContent=name
   }
   function pause(){
-    clearTimeout(stallTimer)
-    request++
-    if(!audio.paused)audio.pause()
+    ++token
+    clearTimeout(settle);cancelAnimationFrame(fade)
+    mixing=false;pending=chapter=null
+    lead.pause();spare.pause()
+    level(lead,1);level(spare,0)
     label()
   }
-  function follow(t,speed){
-    if(!enabled||window.captureFilm||document.hidden||!Number.isFinite(t))return
-    const tempo=Math.max(.5,Math.min(2.1,+speed.toFixed(4)))
-    if(Math.abs(audio.playbackRate-tempo)>.001)audio.playbackRate=tempo
-    // Do not re-seek on every scroll event. Each transition is already
-    // printed into the recording. Only correct real drift and deliberate seeks.
-    if(audio.paused||Math.abs(audio.currentTime-t)>.75)audio.currentTime=Math.max(0,t)
-    if(!audio.paused)return
-    const token=++request
-    audio.play().catch(()=>{
-      if(token===request){enabled=false;label()}
+  function tempo(deck,speed){
+    const value=Math.max(.5,Math.min(2.1,+speed.toFixed(4)))
+    if(Math.abs(deck.playbackRate-value)>.001)deck.playbackRate=value
+  }
+  function section(){
+    if(!marks)sequence()
+    const y=scrollY+.28*innerHeight
+    let i=0
+    while(i+1<sections.length&&sections[i+1].y<=y)i++
+    return sections[i]
+  }
+  function position(){
+    if(film.playing()&&!video.paused)return {time:video.currentTime,speed:1}
+    const f=active()&&!still()&&frame()
+    if(f&&f.to.tempo)return {
+      time:f.to.music-(f.hold+f.travel-f.elapsed)*f.to.tempo,
+      speed:rate()*f.to.tempo
+    }
+    const nearest=marks.reduce((a,b)=>Math.abs(a.y-scrollY)<Math.abs(b.y-scrollY)?a:b)
+    return {time:nearest.music,speed:1}
+  }
+  function start(id,time,speed){
+    if(!enabled||window.captureFilm||document.hidden||!Number.isFinite(time))return
+    initMixer()
+    if(context?.state==='suspended')context.resume().catch(()=>{})
+    const request=++token
+    chapter=id
+    tempo(lead,speed)
+    // On a cold start the embedded MP3 can take a moment to open. Set the
+    // initial offset before decoding the first sample, never during a swipe.
+    if(id==='home'&&lead.readyState===0&&film.playing()){
+      lead.addEventListener('loadedmetadata',()=>{
+        if(request===token&&film.playing()&&!video.paused)lead.currentTime=video.currentTime
+      },{once:true})
+    }
+    lead.currentTime=Math.max(0,time)
+    lead.play().catch(()=>{
+      if(request===token){enabled=false;pause()}
     })
+  }
+  // Equal-power curves on the audio clock keep playing through expensive map
+  // frames. Only retire the outgoing stream once its replacement is audible.
+  function dissolve(){
+    const native=gains.size!==2
+    const now=()=>native?performance.now()/1000:context.currentTime
+    const begin=now()
+    if(!native){
+      for(const deck of [lead,spare]){
+        const param=gains.get(deck)
+        param.setValueAtTime(deck===lead?0:1,begin)
+        for(let i=1;i<=48;i++){
+          const t=i/48
+          param.linearRampToValueAtTime(Math.sin((deck===lead?t:1-t)*Math.PI/2),begin+duration*t)
+        }
+      }
+    }
+    function advance(){
+      const t=Math.min(1,(now()-begin)/duration)
+      if(native){level(lead,Math.sin(t*Math.PI/2));level(spare,Math.cos(t*Math.PI/2))}
+      if(t<1){fade=requestAnimationFrame(advance);return}
+      spare.pause();level(spare,0);level(lead,1)
+      mixing=false
+      observe()
+    }
+    advance()
+  }
+  async function transition(repeat=false){
+    pending=null
+    if(mixing||!enabled||document.hidden||!chapter)return
+    const {id}=section()
+    if(!repeat&&chapter===id)return
+    const {time,speed}=position()
+    // Normal playback already has studio crossfades in the master. Avoid
+    // doubling almost identical passages when the clocks are still aligned.
+    if(!lead.paused&&Math.abs(time-lead.currentTime)<1.5){chapter=id;return}
+    mixing=true
+    const request=++token
+    if(!other.hasAttribute('src'))other.src=audio.src
+    level(spare,0);tempo(spare,speed)
+    spare.currentTime=Math.max(0,time)
+    try{
+      await spare.play()
+    }catch{
+      if(request===token){mixing=false;spare.pause()}
+      return
+    }
+    if(request!==token)return
+    if(section().id!==id){
+      spare.pause();mixing=false;observe();return
+    }
+    const old=lead
+    lead=spare;spare=old;chapter=id
+    dissolve()
+  }
+  function observe(){
+    if(!chapter||mixing||document.hidden)return
+    const id=section().id
+    if(pending===id||(!pending&&chapter===id))return
+    clearTimeout(settle)
+    pending=id===chapter?null:id
+    // Ignore chapters passed through in a single flick or scrollbar drag.
+    if(pending)settle=setTimeout(()=>transition(),280)
   }
   function sync(){
     if(!active()||still())return
-    const f=frame()
-    if(!f||!f.to.tempo)return
-    follow(f.to.music-(f.hold+f.travel-f.elapsed)*f.to.tempo,rate()*f.to.tempo)
+    const {time,speed}=position()
+    if(!chapter)start(section().id,time,speed)
+    else{tempo(lead,speed);observe()}
   }
   function opening(){
-    if(film.playing()&&!video.paused&&!still())follow(video.currentTime,1)
+    if(!film.playing()||video.paused||still())return
+    if(!chapter)start('home',video.currentTime,1)
+    else{tempo(lead,1);observe()}
   }
-  for(const name of ['play','timeupdate'])video.addEventListener(name,opening)
-  video.addEventListener('playing',()=>{clearTimeout(stallTimer);opening()})
-  video.addEventListener('waiting',()=>{
-    // A short decoder underrun often resolves in the very same frame.
-    // Debounce buffering only. Intentional pauses and scrolls stay immediate.
-    clearTimeout(stallTimer)
-    stallTimer=setTimeout(()=>{
-      if(!video.ended&&!video.paused&&!active()&&film.playing()&&video.readyState<3)pause()
-    },500)
-  })
-  // At EOF Chrome can dispatch pause before the animation frame that starts
-  // the guide. In either order the recording must keep rolling.
-  video.addEventListener('pause',()=>{if(!video.ended&&!active()&&video.paused)pause()})
-  for(const name of ['play','pause','ended'])audio.addEventListener(name,label)
+  // Pausing or scrubbing the muted video does not pause the soundtrack.
+  video.addEventListener('play',opening)
+  video.addEventListener('playing',opening)
+  addEventListener('scroll',observe,{passive:true})
+  addEventListener('resize',()=>{marks=null;observe()})
+  for(const deck of [audio,other]){
+    for(const name of ['play','pause','ended'])deck.addEventListener(name,label)
+    deck.addEventListener('timeupdate',()=>{
+      if(deck!==lead||deck.paused||!chapter||mixing||pending)return
+      const here=section()
+      if(here.id!==chapter){observe();return}
+      // A long inspection must not run into the next movement or the credits.
+      const next=sections[sections.indexOf(here)+1]
+      if(next&&deck.currentTime>next.music+5)transition(true)
+      else if(!next&&deck.duration-deck.currentTime<5&&scrollY<marks.at(-1).y-innerHeight*.5)
+        transition(true)
+    })
+  }
   button.onclick=()=>{
-    if(!audio.paused){enabled=false;pause();return}
+    if(!lead.paused||!spare.paused){enabled=false;pause();return}
     enabled=true
-    if(still()){follow(position(),1);return}
-    if(!active()&&!film.playing())resume()
-    // Invoke play directly within the user gesture on browsers that block sound.
-    if(active())sync()
-    else if(film.playing())follow(video.currentTime,1)
+    if(!still()&&!active()&&!film.playing())resume()
+    if(!chapter||lead.ended){
+      const {id}=section(),{time,speed}=position()
+      start(id,time,speed)
+    }
   }
   return {button,align,sync,label,pause}
 }

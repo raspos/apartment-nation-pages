@@ -315,12 +315,12 @@
   el('reduce').checked=reduce;el('lite').checked=lite
   pref.addEventListener('change',()=>{el('reduce').checked=pref.matches;updatePrefs()})
   function updatePrefs(){
-    guide.stop()
+    guide.pauseAll()
     reduce=el('reduce').checked;lite=el('lite').checked
     pause();film.pause();models.render(en,!reduce);size()
   }
   el('reduce').onchange=el('lite').onchange=updatePrefs
-  all('.source').forEach(b=>b.onclick=()=>{pause();film.pause();el('method').showModal()})
+  all('.source').forEach(b=>b.onclick=()=>{guide.pauseAll();pause();film.pause();el('method').showModal()})
   el('close').onclick=()=>el('method').close()
   el('method').onclick=e=>{if(e.target===el('method')&&!(e.offsetX>0&&e.offsetX<el('method').clientWidth&&e.offsetY>0&&e.offsetY<el('method').scrollHeight))el('method').close()}
   el('lang').onclick=()=>{
