@@ -168,15 +168,15 @@ window.Density=function(){
   function render(english=en,allowMotion=motion,animate=false){
     en=english;motion=allowMotion
     const actual=mode==='plan',vol=mode==='volume'
-    el('model-type').textContent=actual?L('실제 주거동 외곽선 · 같은 축척 · 선택하면 확대','Residential footprints · Same scale · Select to enlarge'):
-      L('같은 땅 1만 ㎡에 환산한 면적 모형','Standardised model · 10,000 m² of land')
+    el('model-type').textContent=actual?L('실제 배치 · 같은 축척 · 눌러서 확대','Site plans to scale · Select to enlarge'):
+      L('대지 1만㎡ 기준 모형','Model on one hectare of land')
     el('model-note').textContent=actual?
-      L('각 동에서 가장 가까운 주거동까지의 간격은 단지에 따라 중앙값이 7.8~12.3m다. 지도 외곽선 사이의 최단거리로, 법정 이격거리와는 산식이 다르다.',
-        'For each building we measured the shortest gap to another residential footprint. The medians differ from regulatory setback measurements.'):
-      vol?L('용적률은 대지면적에 견준 산정용 연면적의 비율이다. 건축면적만 한 판에 그 면적을 나눠 쌓았다. 꼭대기에는 남은 면적만 올렸다. 판의 수는 실제 층수와 다르다.',
-        'Floor area ratio compares qualifying floor area to land area. Each plate represents one building footprint’s worth of area, with the remainder on top. Plate counts are not storeys.'):
-      L('건폐율은 대지면적 가운데 건축면적이 차지하는 비율이다. 한 칸이 100㎡인 격자 위에 건물들이 차지하는 면적을 한곳에 모았다.',
-        'Coverage is the share of a site taken up by buildings. The shaded square consolidates their area on a grid of 100 m² cells.')
+      L('각 동에서 가장 가까운 동까지의 거리 중앙값은 단지별로 7.8~12.3m다.',
+        'The median distance to the nearest building ranges from 7.8 to 12.3 metres.'):
+      vol?L('용적률 200%라면 모든 층의 바닥을 합친 넓이가 땅의 두 배다. 모형의 판은 면적을 나타낸다.',
+        'A floor area ratio of 200% means twice as much floor space as land. The plates show area.'):
+      L('건폐율은 건물이 땅을 덮는 비율이다. 한 칸은 100㎡다.',
+        'Coverage is the share of land beneath buildings. Each square is 100 m².')
     el('models').innerHTML=sites.map(s=>{
       const title=L(s.ko,s.en)
       const value=actual?s.count+L('개 동',' blocks'):num(vol?s.far:s.coverage,s.dp)+'%'
@@ -197,16 +197,15 @@ window.Density=function(){
       [L('건폐율','Coverage'),s=>num(s.coverage,s.dp)+'%',!actual&&!vol],
       [L('용적률','FAR'),s=>num(s.far,s.dp)+'%',vol],
       [L('최고층 (층)','Max. floors'),s=>s.max],
-      [L('동별 평균층¹','Mean floors¹'),s=>num(s.avg,1)],
+      [L('동별 평균층','Mean floors'),s=>num(s.avg,1)],
       [L('등록 가구 수','Homes'),s=>num(s.units)],
       [L('가구당 대지 (㎡)','m² per home'),s=>num(s.land/s.units,1)],
       [L('1만 ㎡당 가구','Homes per ha'),s=>num(10000*s.units/s.land,1),true],
-      [L('최근접 동 간격² (m)','Median gap² (m)'),s=>num(s.gap,1),actual]
+      [L('동 간격 중앙값 (m)','Median gap (m)'),s=>num(s.gap,1),actual]
     ]
     el('table-wrap').innerHTML='<table><thead><tr><th scope="col">'+L('단지별 비교','Site data')+'</th>'+sites.map(s=>'<th scope="col">'+L(s.ko,s.en)+'</th>').join('')+'</tr></thead><tbody>'+
       rows.map(([label,value,em])=>'<tr class="'+(em?'em':'')+'"><th scope="row">'+label+'</th>'+sites.map(s=>'<td>'+value(s)+'</td>').join('')+'</tr>').join('')+
-      '</tbody></table><p class="notes table-note">'+L('¹ OSM 층수 태그가 있는 29동·65동·83동의 단순평균. 헬리오시티 316동은 층수 미기재.　² 주거동 외곽선 기준 추정 거리의 중앙값.',
-      '¹ Mean of 29, 65 and 83 OSM floor counts. Helio City tower 316 lacks a floor count. ² Median minimum gap between mapped residential outlines.')+'</p>'
+      '</tbody></table>'
     cancelAnimationFrame(frame)
     animating=animate&&motion&&vol
     if(animating){

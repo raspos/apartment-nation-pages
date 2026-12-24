@@ -54,12 +54,12 @@ window.ComplexSizes=function(root,registry){
       state=key
       const L=(ko,eng)=>en?eng:ko
       title.innerHTML=homes?L('열 가구 중 <br>네 가구','Four homes <br>in ten'):L('한 점에 <br>천 가구 이상','A thousand <br>homes or more')
-      story.textContent=homes?L('각 칸을 가구 수에 맞춰 다시 그렸다. 수도권 '+fmt(total)+'가구 중 '+fmt(large)+'가구가 1,000가구 이상 대단지에 모여 있다.',
-        'Give each complex space in proportion to its size. These same sites account for '+fmt(large)+' of '+fmt(total)+' registered homes.'):
-        L('수도권 '+fmt(all.length)+'개 단지를 한 칸씩 놓았다. 이 중 '+fmt(groups[0].length)+'곳은 헬리오시티처럼 한 단지에 1,000가구 이상이 모여 있다.',
-        'One window for each of '+fmt(all.length)+' complexes in the capital region. Like Helio City, '+fmt(groups[0].length)+' of them contain at least 1,000 homes.')
-      note.textContent=homes?L('칸의 넓이는 단지의 가구 수에 비례','Window area is proportional to homes in each complex'):
-        L('한 칸은 한 단지 · 가구 수가 많은 순서','One window per complex, largest first')
+      story.textContent=homes?L('수도권 아파트 '+fmt(total)+'가구 중 '+fmt(large)+'가구가 1,000가구 이상 대단지에 있다.',
+        'Large complexes account for '+fmt(large)+' of the region’s '+fmt(total)+' homes.'):
+        L('수도권 '+fmt(all.length)+'개 단지 중 '+fmt(groups[0].length)+'곳이 1,000가구 이상 대단지다.',
+        fmt(groups[0].length)+' of the region’s '+fmt(all.length)+' complexes have at least 1,000 homes.')
+      note.textContent=homes?L('가구가 많을수록 넓은 칸','Area reflects the number of homes'):
+        L('한 칸에 한 단지','One complex per square')
       number.textContent=pct(homes?unitShare:siteShare)
       canvas.setAttribute('aria-label',L('1,000가구 이상 대단지 비중 ','Complexes with 1,000 or more homes account for ')+
         pct(siteShare)+L(' · 등록 가구 기준 ',' of sites and ')+pct(unitShare)+L('',' of registered homes'))

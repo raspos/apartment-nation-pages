@@ -16,7 +16,7 @@ window.GuidedReading=function(options){
   // rendered charts and their keyboard controls inherit the same idle timer.
   const chartSelector=[
     'main canvas:not(#etch,#towers)', 'main select','main input[type=range]',
-    '#atlas .tools','.map-filters','#timeline','.size-steps','.pp-switch',
+    '#atlas .tools','#timeline','.size-steps','.pp-switch',
     '.geo-years','.geo-mode','#views','#eras','.lv-toolbar','.money-tools',
     '.paper-chart','#age-threshold','#age-steps'
   ].join(',')

@@ -138,11 +138,11 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
       button.textContent=start+L('년대','s')
       button.setAttribute('aria-pressed',active)
     })
-    towers.setAttribute('aria-label',L('단지 최고층 중앙값. ','Median of maximum floors. ')+eras.map(a=>a.start+L('년대 ','s ')+a.median+L('층',' floors')).join(', '))
+    towers.setAttribute('aria-label',L('단지별 최고층의 중앙값. ','Median height of the tallest building in each complex. ')+eras.map(a=>a.start+L('년대 ','s ')+a.median+L('층',' floors')).join(', '))
     const {start,count,low}=eras[choice],period=start===2020?L('2020~2026년','2020–26'):start+L('년대','s')
     const ratio='<b>'+pct(low,count)+'</b>'
-    el('floor-detail').innerHTML=L(period+' 승인 단지 '+n(count)+'곳 중 최고층이 15층 이하인 곳은 '+n(low)+'곳으로 '+ratio+'를 차지한다.',
-      'In '+period+', '+n(low)+' of '+n(count)+' complexes ('+ratio+') topped out at 15 floors or less.')
+    el('floor-detail').innerHTML=L(period+'에 지은 단지의 '+ratio+'는 가장 높은 동도 15층 이하였다.',
+      ratio+' of complexes built in '+(start===2020?'':'the ')+period+' topped out at 15 floors or less.')
   }
   const stops={age:0,half:1,future:2}
   const list=[20,30,40]
@@ -180,10 +180,10 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     const pass=Number(median.slice(0,4))+threshold
     const date=pass+L('년 '+Number(median.slice(5,7))+'월 '+Number(median.slice(8))+'일','')
     el('age-narrative').textContent=stamp<pass?
-      L('지금 등록된 집이 그대로 남는다면, 사용승인 후 '+threshold+'년이 지난 집은 언제 절반을 넘을까.',
-        'If the register stays fixed, when will more than half its homes be at least '+threshold+' years old?'):
-      L(date+'에 등록 가구의 절반이 사용승인 '+threshold+'년을 넘긴다. 신축과 철거가 없다는 가정이다.',
-        'In '+date+', more than half the homes reach age '+threshold+'. The calculation assumes no new homes or demolitions.')
+      L('수도권에서 지은 지 '+threshold+'년 이상 된 아파트가 절반을 넘는 건 언제일까?',
+        'When will more than half the apartments in the Seoul region be at least '+threshold+' years old?'):
+      L(date+', 수도권에서 지은 지 '+threshold+'년 이상 된 아파트가 절반을 넘는다.',
+        'In '+date+', the share of apartments at least '+threshold+' years old in the Seoul region passes 50%.')
     el('age-stamp').textContent=stamp+L('년','')
     el('age-share').textContent=share
     el('age-total').textContent=L(threshold+'년 이상 '+n(cohort.sites)+'개 단지 · '+n(cohort.homes)+'가구',
@@ -193,10 +193,8 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     range.setAttribute('aria-label',L('12월 11일 기준 연도','Year, as of 11 December'))
     range.setAttribute('aria-valuetext',stamp+L('년, '+threshold+'년 이상 가구 ',' · Homes aged '+threshold+'+ ')+share)
     ;[...el('age-steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j*10))
-    const legend=L(threshold+'년 이상 '+n(cohort.mapped)+'곳 · 위치 확인 '+n(points.length)+'곳 중',
-       n(cohort.mapped)+' aged '+threshold+'+ of '+n(points.length)+' mapped sites')
-    const note=L('매년 12월 11일 · 등록 '+n(allHomes)+'가구 고정. 경과 연수만으로 재건축 여부를 판단할 수 없다.',
-       '11 December · '+n(allHomes)+' homes held fixed. Age cannot predict redevelopment.')
+    const legend=L('사용승인 후 '+threshold+'년 이상','At least '+threshold+' years since approval')
+    const note=L('K-apt · 2026년 이후 신축·철거가 없는 경우','K-apt · Assuming no construction or demolition after 2026')
     nextKey=i<10?'half':i<20?'future':'renewal'
     el('continue').textContent=i===20?L('다시 짓는다는 것 ↓','Rebuilding ↓'):(i<10?2036:2046)+L('년으로 ↓',' ↓')
     el('region-note').textContent=note

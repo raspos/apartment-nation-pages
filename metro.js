@@ -1,36 +1,12 @@
-// One point per catalogue entry, keyed to K-apt where the crosswalk is unique.
+// The overview and timeline use the same geolocated K-apt complexes.
 window.Metro = function(canvas,rows) {
   const ctx=canvas.getContext('2d',{alpha:false})
   const el=id=>document.getElementById(id), tip=el('tooltip')
   const clamp=(n,a,b)=>Math.min(Math.max(n,a),b)
-  const linked=new Map(rows.filter(r=>r[6]!=null).map(r=>[r[0],r]))
-  const data=CATALOGUE.map(([ref,name,type,lon,lat,code,rawDate,rawUnits,addr])=>{
-    const r=linked.get(code)
-    const project=type==='ABYG'||type==='EBYG'
-    const date=r?.[2]||String(rawDate??'').replace(/^(\d{4})(\d\d)$/,'$1-$2')
-    const year=project?null:Number(date.slice(0,4))
-    return {ref,name,type,code,date,year,project,floor:r?.[4],units:r?r[3]:rawUnits,
-      n:+(/^목동신시가지(\d+)단지$/.exec(name)?.[1]||0),place:addr||r?.[8]||'',
-      east:(lon-127)*88.32,north:(lat-37.49)*110.99}
-  })
-  const sources={
-    all:data,jgc:data.filter(a=>a.type==='JGC'),
-    mok:data.filter(a=>a.n).sort((a,b)=>a.n-b.n),
-    built:data.filter(a=>!a.project).sort((a,b)=>a.year-b.year)
-  }
-  let filter='all',lastCaption=''
-  const openingTitle=document.querySelector('#out-copy h2')
-  const openingText=document.querySelector('#out-copy .deck')
-  const generalTitle=[openingTitle.innerHTML,openingTitle.dataset.en]
-  const generalText=[openingText.innerHTML,openingText.dataset.en]
-  const tabs=Array.from(document.querySelectorAll('[data-filter]'))
-  function choose(value){
-    filter=value
-    el('atlas').dataset.scope=value
-    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)))
-    reset()
-  }
-  tabs.forEach(b=>b.onclick=()=>choose(b.dataset.filter))
+  const data=rows.filter(r=>r[6]!=null).map(([code,name,date,units,floor,,lon,lat,place])=>({
+    code,name,date,units,floor,place,year:Number(date.slice(0,4)),
+    east:(lon-127)*88.32,north:(lat-37.49)*110.99
+  })).sort((a,b)=>a.year-b.year)
   const colors=[[103,132,172],[133,182,204],[198,216,206],[244,201,149],[243,147,88]]
   function palette(y){
     const z=clamp((y-1965)/61*4,0,3.9999),i=Math.floor(z)
@@ -69,7 +45,7 @@ window.Metro = function(canvas,rows) {
     ctx.fillStyle=grain;ctx.fillRect(0,0,w,h)
   }
   const ease=t=>{const j=clamp(t,0,1);return j*j*(3-2*j)}
-  function ground(f,yaw,x,y,scale,frame,district,lite){
+  function ground(f,yaw,x,y,scale,frame,lite){
     ctx.fillStyle='#07111a';ctx.fillRect(0,0,w,h)
     const centerX=w*(mobile?.49:.64)
     Architecture.radial(ctx,centerX,h*(mobile?.59:.48),frame*.83,frame*.79,
@@ -77,7 +53,7 @@ window.Metro = function(canvas,rows) {
     // Only a coordinate grid and the observed points are on this ground plane.
     ctx.save()
     ctx.translate(x,y);ctx.scale(1,f);ctx.rotate(yaw)
-    const k=(district?.5:scale<5?20:scale>20?5:10)*scale
+    const k=(scale<5?20:scale>20?5:10)*scale
     const reach=Math.hypot(w,h)/f
     // Work in the visible neighbourhood even when the origin is well off screen.
     const X=w*.5-x,Y=(h*.5-y)/f
@@ -107,7 +83,6 @@ window.Metro = function(canvas,rows) {
     if(!lite)paper()
   }
   // A low-resolution light pass uses only the projected, dated marks.
-  // Project and unmatched symbols remain unlit. No invented geography.
   const light=document.createElement('canvas')
   const glow=light.getContext('2d')
   function scatter(){
@@ -119,9 +94,9 @@ window.Metro = function(canvas,rows) {
     }else glow.clearRect(0,0,W,H)
     glow.globalAlpha=.012
     glow.fillStyle='#71b7dc'
-    for(const p of shown)if(p.code&&p.year<2000)glow.fillRect(p.x/k-1.4,(p.y-p.z*.4)/k-1.4,2.8,2.8)
+    for(const p of shown)if(p.year<2000)glow.fillRect(p.x/k-1.4,(p.y-p.z*.4)/k-1.4,2.8,2.8)
     glow.fillStyle='#cc915d'
-    for(const p of shown)if(p.code&&p.year>=2000)glow.fillRect(p.x/k-1.4,(p.y-p.z*.4)/k-1.4,2.8,2.8)
+    for(const p of shown)if(p.year>=2000)glow.fillRect(p.x/k-1.4,(p.y-p.z*.4)/k-1.4,2.8,2.8)
     ctx.save()
     ctx.globalAlpha=.31;ctx.globalCompositeOperation='screen'
     ctx.drawImage(light,0,0,W*k,H*k)
@@ -171,7 +146,7 @@ window.Metro = function(canvas,rows) {
     ctx.font='510 '+sz+'px Pretendard, sans-serif'
     ctx.textBaseline='middle'
     for(const [ko,english,d,v] of landmarks){
-      const p=shown.find(row=>linked.get(row.code)?.[1]===ko)
+      const p=shown.find(row=>row.name===ko)
       if(!p)continue
       const caption=en?english:ko
       const x=p.x,y=p.y-p.z,L=ctx.measureText(caption).width
@@ -190,45 +165,20 @@ window.Metro = function(canvas,rows) {
   function draw(next){
     state=next
     let {year,growth,progress,reduce,lite,en,partial}=state
-    const scope=growth?'built':state.from?'all':filter
-    const district=scope==='mok',source=sources[scope]
     const planar=flat||lite,p=reduce||lite?1:progress
-    const count=growth?source.filter(a=>a.year<=year).length:source.length
+    const count=growth?data.filter(a=>a.year<=year).length:data.length
     canvas.dataset.records=count
-    const captionKey=scope+'-'+en
-    if(growth)lastCaption=''
-    if(!growth&&lastCaption!==captionKey){
-      lastCaption=captionKey
-      const titles=scope==='mok'?['목동신시가지','Mokdong New Town']:scope==='jgc'?['재건축 아파트','Reconstruction']:generalTitle
-      const narrative=scope==='mok'?
-        ['1985년 1단지에서 시작해 1988년까지 14개 단지가 들어섰다. 1~7단지는 목동, 8~14단지는 신정동에 있다.','Fourteen complexes opened from 1985 to 1988. Numbers 1–7 are in Mok-dong and 8–14 in Sinjeong-dong.']:
-        scope==='jgc'?['재건축 분류 521건 중 317곳은 K-apt와 대조했다. 나머지 204건은 원본에 기록된 위치를 빈 원으로 표시했다.','Of 521 JGC records, 317 match the K-apt register. Open circles mark the other 204.']:generalText
-      openingTitle.innerHTML=titles[+en];openingText.innerHTML=narrative[+en]
-      const brief=scope==='mok'?(en?'Mokdong New Town · 14 complexes, 392 buildings, 26,629 homes. Select a number.':'14개 단지 · 392개 동 · 26,629가구. 번호를 누르면 단지별 기록을 볼 수 있다.'):
-        scope==='jgc'?(en?'521 records classified as JGC. This category does not confirm a project’s legal status.':'APT-Rank의 JGC 분류를 따랐다. 실제 재건축 인허가 단계는 별도 확인이 필요하다.'):
-        (en?'11,029 records, including 8,362 matched to K-apt. Circles are additional records and crosses include planned projects.':'원본 11,029건 중 8,362곳을 K-apt와 연결했다. ○는 미연결 기록, ＋는 준공 예정 등이 포함된 별도 분류다.')
-      el('scope-info').textContent=brief
-      canvas.setAttribute('aria-label',brief+(en?' Press Enter to explore.':' Enter 키로 탐색.'))
-    }
+    if(!growth)canvas.setAttribute('aria-label',en?'Capital region apartments. Press Enter to explore.':'수도권 아파트 지도. Enter 키로 단지 탐색.')
     const {from,arrival=1}=state
     const mix=(u,v)=>u+(v-u)*arrival
     const release=ease(p/.49),sweep=ease(p)
     let yaw=planar?0:growth?-.26+.50*sweep:.2
     let pitch=planar?Math.PI/2:growth? .54+.245*sweep:.83
-    if(district)yaw=0
     const frame=mobile?Math.min(w*.95,h*.62):Math.min(w*.60,h*(growth?.78:.93))
     let scale=frame/(growth?21+43*release+32*sweep:88)*zoom
     let x0=(mobile?w*.5:w*.65)+dx
     let y0=(mobile?h*(growth?.57:.605):h*(growth?.435:.53))+dy
     const offset=([e,n])=>[scale*(e*Math.cos(yaw)+n*Math.sin(yaw)),scale*(e*Math.sin(yaw)-n*Math.cos(yaw))*Math.sin(pitch)]
-    if(district){
-      const es=source.map(a=>a.east),ns=source.map(a=>a.north)
-      const l=Math.min(...es),r=Math.max(...es),b=Math.min(...ns),t=Math.max(...ns)
-      const width=w*(mobile?.61:.46),height=h*(mobile?.385:.59)
-      scale=Math.min(width/(r-l),height/((t-b)*Math.sin(pitch)))*zoom
-      x0=w*(mobile?.42:.655)+dx-(l+r)*.5*scale
-      y0=h*(mobile?.591:.535)+dy+(b+t)*.5*scale*Math.sin(pitch)
-    }
     if(from&&arrival<1){
       const [ux,uy]=offset(anchor)
       const x=mix(from.x,x0+ux),y=mix(from.y,y0+uy)
@@ -245,13 +195,13 @@ window.Metro = function(canvas,rows) {
     const project=(east,north)=>[x0+scale*(east*c+north*s),y0+scale*(east*s-north*c)*f]
     const [x,y]=project(...anchor)
     pose={x,y,scale:scale/1000,theta:yaw,pitch}
-    ground(f,yaw,x0,y0,scale,frame,district,lite)
+    ground(f,yaw,x0,y0,scale,frame,lite)
     shown=[]
     const early=growth?(reduce||lite?clamp((1990-year)/14,0,1):1-ease(p/.34)):0
     const emergence=clamp((arrival-.39)/.5,0,1)
-    const radius=(clamp(scale*.20,1.04,6.5)+early*1.48)*(.4+.6*emergence)*(scope==='jgc'?1.55:1)
+    const radius=(clamp(scale*.20,1.04,6.5)+early*1.48)*(.4+.6*emergence)
     const unit=clamp(scale*.098,.32,4.85)*Math.cos(pitch)*emergence
-    for(const a of source) {
+    for(const a of data) {
       if(growth&&a.year>year)break
       const [x,y]=project(a.east,a.north)
       if(x<-10||x>w+10||y<-20||y>h+100)continue
@@ -275,22 +225,12 @@ window.Metro = function(canvas,rows) {
       ctx.restore()
       if(early>.25){
         ctx.globalAlpha=early*.73
-        for(const a of shown)if(a.code)Architecture.radial(ctx,a.x,a.y,radius*5,radius*2.4,['#aecced45','#84abca15','#84abca00'])
+        for(const a of shown)Architecture.radial(ctx,a.x,a.y,radius*5,radius*2.4,['#aecced45','#84abca15','#84abca00'])
         ctx.globalAlpha=1
       }
     }
     for(const a of shown) {
       const {x,y,z,colors}=a,r=radius
-      if(!a.code){
-        ctx.strokeStyle=a.project?'#87cfde':colors[2]
-        ctx.lineWidth=a.project?1:.96
-        ctx.globalAlpha=.84-early*.2
-        const size=Math.max(a.project?2.15:1.65,r*.76)
-        ctx.beginPath()
-        if(a.project){ctx.moveTo(x-size,y);ctx.lineTo(x+size,y);ctx.moveTo(x,y-size);ctx.lineTo(x,y+size)}
-        else ctx.arc(x,y,size,0,Math.PI*2)
-        ctx.stroke();ctx.globalAlpha=1;continue
-      }
       if(!z){
         ctx.fillStyle=colors[0]
         ctx.fillRect(x-r,y-r,2*r,2*r)
@@ -303,16 +243,6 @@ window.Metro = function(canvas,rows) {
       const fog=ctx.createLinearGradient(0,h*(mobile?.28:.08),0,h*(mobile?.64:.62))
       fog.addColorStop(0,'#5d8a9c30');fog.addColorStop(.5,'#577f921a');fog.addColorStop(1,'#577f9200')
       ctx.fillStyle=fog;ctx.fillRect(0,0,w,h)
-    }
-    if(district){
-      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle'
-      ctx.font='600 '+(mobile?11:14)+'px Pretendard,sans-serif'
-      for(const a of shown){
-        const x=a.x,y=a.y-a.z
-        ctx.fillStyle='#eec392';ctx.beginPath();ctx.arc(x,y,mobile?9:13,0,Math.PI*2);ctx.fill()
-        ctx.fillStyle='#10202b';ctx.fillText(a.n,x,y+.5)
-      }
-      ctx.restore()
     }
     if(arrival<1){
       // A short-lived halo identifies the *same* mapped point during the scale change.
@@ -348,10 +278,7 @@ window.Metro = function(canvas,rows) {
     ctx.beginPath();ctx.moveTo(u,compassY-5);ctx.lineTo(u,compassY);ctx.lineTo(u+bar,compassY);ctx.lineTo(u+bar,compassY-5);ctx.stroke()
     ctx.font='11px sans-serif';ctx.fillText(km+' km',u+bar*.5,compassY-7)
     el('projection').textContent=planar?'3D':en?'Plan':'평면'
-    el('legend-desc').textContent=planar?(en?'One mark per complex':'기호 하나에 한 단지'):(en?'Height = tallest floor count':'높이는 단지별 최고층')
-    if(district)el('legend-desc').textContent=en?'Numbers identify complexes':'숫자는 단지 번호'
-    else if(!planar)el('legend-desc').textContent=en?'Columns show max. floors':'기둥은 최고층 기준'
-    else el('legend-desc').textContent=en?'Representative points':'단지 대표점'
+    el('legend-desc').textContent=planar?(en?'One point per complex':'한 점에 한 단지'):(en?'Height = maximum floors':'높이는 단지별 최고층')
     hideTip()
   }
   function queue(){
@@ -363,15 +290,11 @@ window.Metro = function(canvas,rows) {
     if(a===selected)return
     selected=a
     const units=a.units?a.units.toLocaleString()+(state.en?' homes':'가구'):'—'
-    const levels=a.floor?(state.en?'Up to '+a.floor+' floors':'최고 '+a.floor+'층'):(state.en?'Height withheld':'층수 보류')
+    const levels=a.floor?(state.en?'Up to '+a.floor+' floors':'최고 '+a.floor+'층'):''
     const heading=document.createElement('b'),sub=document.createElement('small'),meta=document.createElement('small')
     heading.textContent=a.name
-    const kind=a.type==='JGC'?(state.en?'Reconstruction':'재건축'):a.type
-    sub.textContent=a.place+' · '+kind
-    const date=a.date||(state.en?'Date unavailable':'시기 미상')
-    meta.textContent=a.code?date+' · '+units+' · '+levels:
-      (state.en?'Source only · ':'원본 기록 · ')+date+' · '+units
-    if(a.project)meta.textContent=(state.en?'Source date · ':'원자료 기재 시기 · ')+date+' · '+units
+    sub.textContent=a.place||''
+    meta.textContent=[a.date,units,levels].filter(Boolean).join(' · ')
     const same=shown.filter(b=>b.east===a.east&&b.north===a.north)
     if(same.length>1)meta.textContent+=' · '+(1+same.indexOf(a))+'/'+same.length+(state.en?' at this point, tap again':' 같은 위치, 다시 선택')
     tip.replaceChildren(heading,sub,meta);tip.hidden=false
@@ -379,7 +302,7 @@ window.Metro = function(canvas,rows) {
     tip.style.top=clamp(a.y-a.z-tip.offsetHeight-4,65,h-tip.offsetHeight-8)+'px'
   }
   function identify(e,cycle=false){
-    let best=null,dist=(e.pointerType==='touch'?18:filter==='mok'?14:9)**2
+    let best=null,dist=(e.pointerType==='touch'?18:9)**2
     const box=canvas.getBoundingClientRect()
     const x=(e.clientX-box.left)*w/box.width,y=(e.clientY-box.top)*h/box.height
     for(const a of shown){
@@ -418,6 +341,5 @@ window.Metro = function(canvas,rows) {
     else if(e.key==='Escape')reset()
     else if(e.key==='Enter'&&shown.length){e.preventDefault(); show(shown[(shown.indexOf(selected)+1)%shown.length])}
   }
-  choose('all')
-  return {draw,size,reset,choose,palette,all:()=>choose('all'),pose:()=>pose,projected:()=>shown,extra:y=>sources.built.filter(a=>!a.code&&a.year<=y).length}
+  return {draw,size,reset,palette,pose:()=>pose,projected:()=>shown}
 }

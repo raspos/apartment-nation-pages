@@ -199,13 +199,13 @@ window.PriceStory=function(go){
     $('where').selectedIndex=missing?0:selection?3:gang>.65?2:seoul>.5?1:0
     $('building').selectedIndex=point?sorted.indexOf(point)+1:0
     title(L('같은 집, <br>다른 세상','The same home, <br>a different world'))
-    text('money-lede',point?site(point)[1]+' · '+point[1]+'㎡. '+won(point[2])+' → '+won(point[3])+L('원. 두 기간 각각 ',' · ')+point[4]+L('건, ',' / ')+point[5]+L('건의 중앙값이다.',' contracts.'):
-      L('2016년과 2026년, 같은 단지 안에서 같은 전용면적의 집값을 견줬다. 5,499곳의 상승률 중앙값은 68.6%다. 서울은 132.6%, 인천은 27.0%였다.',
-      'Matching the same floor area within each of 5,499 sites, the median gain was 68.6%. In Seoul it was 132.6%, in Incheon 27.0%.'))
-    $('money-extra').textContent=missing?L('위치 미확인 · 수도권 지도를 유지합니다','No coordinates · showing the full region'):point&&between?L('두 관측값 사이의 전환','Transition between observations'):point?$('metric').selectedOptions[0].text+'　'+val(measure(point),k):
-     L('한 단지에 한 면적 · 두 해 각각 3건 이상','One size per site · 3+ sales in each period')
-    text('money-legend',L('높이 = ','Height = ')+(between?L('2016년 → 2026년 가격 전환','2016 → 2026 price transition'):$('metric').selectedOptions[0].text)+L('　·　건물 층수와 무관',' · not floors')+([2,3,4].includes(k)?L('　하락은 파란색',' · Blue = fall'):''))
-    text('money-source',L('국토부 · 두 해 1~10월 계약. 위치 확인 5,391곳. 기둥을 누르면 단지로 이동한다.','MOLIT · Jan–Oct of each year. 5,391 located. Select a column for details.'))
+    text('money-lede',point?site(point)[1]+' · '+point[1]+'㎡　'+L('거래 중앙값 ','Median price ')+won(point[2])+' → '+won(point[3])+L(' 원',''):
+      L('같은 단지, 같은 면적의 집값을 보면 10년간 상승률 중앙값은 수도권 68.6%, 서울 132.6%, 인천 27.0%였다.',
+      'For homes of the same size in the same complex, the median ten-year gain was 68.6% across the capital region, 132.6% in Seoul and 27.0% in Incheon.'))
+    $('money-extra').textContent=missing?L('위치 미확인','Location unavailable'):point&&!between?$('metric').selectedOptions[0].text+'　'+val(measure(point),k):
+      L('2016년 → 2026년','2016 → 2026')
+    text('money-legend',L('기둥 높이 = ','Height = ')+(between?L('2016년 → 2026년 집값','Prices in 2016 and 2026'):$('metric').selectedOptions[0].text)+L('　·　실제 층수와 무관',' · Not building height')+([2,3,4].includes(k)?L('　파란색은 하락',' · Blue marks declines') :''))
+    text('money-source',L('국토교통부 실거래가 · 각 해 1~10월','MOLIT sales · January–October each year'))
     next=q<1.38?'today':q<2.28?'seoul':q<2.99?'gangnam':'regional'
     text('next-money',({today:'2026',seoul:L('서울','Seoul'),gangnam:L('강남구','Gangnam'),regional:L('1㎡의 값','Price per m²')})[next]+' ↓')
   }
@@ -218,9 +218,9 @@ window.PriceStory=function(go){
     const sub=L(ko,eg)+(idx>=29?L(' 일대',' area'):'')
     title(L(won(cap)+' 원의 지도',won(cap)+' to spend'))
     const s84=idx===1&&s===2&&budget===1
-    text('money-lede',s84?L('서울에서 전용 84㎡대가 5억 원 이하에 한 번이라도 팔린 단지는 1,207곳에서 78곳으로 줄었다. 두 해 모두 거래가 확인된 단지로 좁혀도 흐름은 같다.',
-      'In Seoul, 1,207 sites had an 84 m² sale at or below ₩500m in 2016. Ten years later just 78 did. The drop persists among sites with sales in both years.'):L(sub+'에서 이 예산으로 한 번이라도 거래된 단지는 '+fmt(eligible(0))+'곳에서 '+fmt(eligible(1))+'곳으로 바뀌었다. 거래가 확인된 단지만 분모로 삼았다.',
-      sub+': '+fmt(eligible(0))+' sites recorded a sale within budget in 2016 and '+fmt(eligible(1))+' in 2026. Shares count sites with observed sales only.'))
+    text('money-lede',s84?L('서울에서 전용 84㎡대가 5억 원 이하에 팔린 단지는 2016년 1,207곳에서 2026년 78곳으로 줄었다.',
+      'In Seoul, 1,207 complexes recorded an 84 m² sale for ₩500m or less in 2016. By 2026, only 78 did.'):L(sub+'에서 예산 안에 거래된 단지는 2016년 '+fmt(eligible(0))+'곳, 2026년 '+fmt(eligible(1))+'곳이었다.',
+      'In '+sub+', '+fmt(eligible(0))+' complexes recorded a sale within budget in 2016 and '+fmt(eligible(1))+' in 2026.'))
     ;[...$('limits').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===budget)))
     const size=P.areas.filter(a=>a[0]===s&&a[1]===cap)
     const center=size.map(a=>a[5]===null?'—':a[5].toFixed(2)+'㎡').join(' → ')
@@ -246,16 +246,14 @@ window.PriceStory=function(go){
           if(pass===2){plot(px,py,R*2.3,'#ff99441c');plot(px,py,R*1.33,'#ffbe77f7')}
         }
       }
-      label(L('관측 없음 ','Unobserved ')+fmt(n-observed(i)),x,h*.891,short,'#c1cbd6')
+      label(L('거래 미확인 ','No sale on record ')+fmt(n-observed(i)),x,h*.891,short,'#c1cbd6')
       label(L('전체 '+fmt(n)+'곳 중 ','Of '+fmt(n)+' sites ')+(eligible(i)/n*100).toFixed(1)+'%',x,h*.956,short,'#adc4d7')
     }
     $('money-extra').textContent=idx===0?L('예산 안의 거래 면적 중앙값　','Median area within budget　')+center:
-      s84?L('두 해 모두 관측된 1,580곳 중　1,141곳 → 77곳','Same 1,580 sites　1,141 → 77'):
-      L('명단 '+fmt(n)+'곳 중 좌표가 있는 '+fmt(places.length)+'곳 표시',fmt(places.length)+' of '+fmt(n)+' sites mapped')
-    text('money-legend',L('● 예산 이내　● 초과　○ 관측 없음','● Within budget　● Above　○ Unobserved'))
-    $('money-legend').innerHTML='<i></i>'+L('예산 이내','Within budget')+'　<i></i>'+L('초과','Above')+'　○ '+L('관측 없음','Unobserved')
-    text('money-source',L('1~10월 · 위 비율은 관측 단지 기준. 미관측에는 승인 전·미거래·미연결 등이 포함된다. 59·84㎡는 1㎡ 폭. 좌표 확인 '+fmt(places.length)+'곳.',
-      'Jan–Oct. Top % uses observed sites. Unobserved includes new sites, no trades and missing links. One-m² bands. '+fmt(places.length)+' mapped.'))
+      s84?L('두 해 모두 거래된 단지 중　1,141곳 → 77곳','With sales in both years　1,141 → 77'):''
+    $('money-legend').innerHTML='<i></i>'+L('예산 이내','Within budget')+'　<i></i>'+L('초과','Above')+'　○ '+L('거래 미확인','No sale on record')
+    text('money-source',L('국토교통부 · 1~10월　상단 비율은 거래 단지 기준',
+      'MOLIT · Jan–Oct. Top percentages cover complexes with sales.'))
     next='wealth';text('next-money',L('누구의 자산인가 ↓','Whose wealth? ↓'))
   }
   function divergence(q,w,h){
@@ -263,8 +261,8 @@ window.PriceStory=function(go){
     const g=$('cohort-group').selectedIndex-1
     const rows=g<0?bundle:bundle.filter(r=>bands[g][2].has(r[0]))
     title(L('같은 출발점, <br>다른 도착점','A widening gap'))
-    text('money-lede',L('2016년 전용 84㎡대의 거래 중앙값이 4억 5천만~5억 5천만 원이던 401곳. 10년 뒤 중간 절반의 집값만 해도 9억 5,750만~13억 5천만 원으로 벌어졌다.',
-      'In 2016, 401 sites had median prices of ₩450–550m for an 84 m² home. In 2026 the middle half alone ranged from ₩957.5m to ₩1.35bn.'))
+    text('money-lede',L('2016년 전용 84㎡대의 거래 중앙값이 4억 5천만~5억 5천만 원이던 401개 단지. 10년 뒤 가운데 절반의 집값은 9억 5,750만~13억 5천만 원이었다.',
+      'In 2016, median prices for 84 m² homes in 401 complexes ranged from ₩450m to ₩550m. By 2026, the middle half alone spanned ₩957.5m to ₩1.35bn.'))
     const idx=g<0?null:bands[g][2],size=Math.min(w/39,h/24),font=Math.max(11,size)
     const top=h*.18,base=h*.89,left=font*3.46,dx=(w-left-w*.03)/401
     const y=v=>base-(base-top)*v/225000
@@ -287,13 +285,13 @@ window.PriceStory=function(go){
     if(rows.length>=3&&(t===0||t===1))label(L('중앙값 ','Median ')+won(med(rows.map(r=>r[2+t]))),w*.97,h*.065,font*1.06,'#ffdbb6','right')
     label(L('2026년 가격이 낮은 곳부터 →','Ordered by 2026 median price →'),w*.53,h*.963,font*.95,'#bacbd5')
     ;[...$('cohort-tools').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===+(t>=.5))))
-    text('money-extra',rows.length<3?L('3개 단지 미만 · 집단 중앙값을 표시하지 않음','Fewer than three sites · median withheld'):
+    text('money-extra',rows.length<3?L('중앙값 산출 불가','Median unavailable'):
       L(rows.length+'곳 중앙값　','Median · '+rows.length+' sites　')+won(med(rows.map(r=>r[2])))+' → '+won(med(rows.map(r=>r[3])))+L('　증감액 중앙값 ','　Median change ')+won(med(rows.map(r=>r[3]-r[2]))))
     text('money-legend',g<0?L('한 줄은 한 단지 · 주황색은 가운데 50%','One line per site · Orange marks the middle 50%'):
-      L('주황색은 선택한 집단 · 표본 수에 유의','Orange marks your selection · small samples vary'))
-    text('money-source',g>=10&&g<12?L('수록역 529곳까지 직선거리 · 좌표 없는 7곳 제외. 누락 노선과 개통 시기, 도보 접근성에 유의.','529 listed stations. Seven sites lack coordinates. Coverage is partial. Distance ignores opening dates and walking routes.'):
-      L('각 단지에서 같은 전용면적을 비교했다. 신도시는 주변 법정동 묶음이며, 명칭·시공사별 차이는 인과관계를 뜻하지 않는다.',
-        'Each site retains its exact area. Towns approximate local neighbourhoods. Brand and builder differences are descriptive.'))
+      L('주황색은 선택한 단지','Orange marks selected sites'))
+    text('money-source',g>=10&&g<12?L('지하철역까지 직선거리','Straight-line distance to a station'):
+      L('국토교통부 실거래가 · 각 해 1~10월',
+        'MOLIT sales · January–October each year'))
     next=t>.9?'twins':'finishline';text('next-money',next==='twins'?L('두 주소의 기록 ↓','Two addresses ↓'):'2026 ↓')
   }
   function paint(q,i){
@@ -330,38 +328,45 @@ window.PriceStory=function(go){
     }
     ;[a,b].forEach((series,idx)=>{
       const col=idx?'#ffbc80':'#92deee'
+      // Keep thin markets on the line. Only a year without a sale breaks it.
+      const observed=([,count,price])=>count>0&&Number.isFinite(price)
+      const d=series.map((row,i)=>{
+        if(!observed(row))return ''
+        const join=i>0&&row[0]===series[i-1][0]+1&&observed(series[i-1])
+        return (join?'L':'M')+x(i)+' '+y(row[2])
+      }).join('')
+      svg+='<path class="price-trace" d="'+d+'" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" fill="none"/>'
       series.forEach(([yr,n,p],i)=>{
-        if(!p)return
-        if(i&&n>=3&&series[i-1][1]>=3)svg+='<path d="M'+x(i-1)+' '+y(series[i-1][2])+' L'+x(i)+' '+y(p)+'" stroke="'+col+'" stroke-width="3" fill="none"/>'
-        svg+='<circle cx="'+x(i)+'" cy="'+y(p)+'" r="5" stroke-width="2.2" stroke="'+col+'" fill="'+(n>=3?col:'#0b1b28')+'"><title>'+yr+' · '+won(p)+' · n='+n+'</title></circle>'
+        if(!observed(series[i]))return
+        svg+='<circle cx="'+x(i)+'" cy="'+y(p)+'" r="5" stroke-width="2.2" stroke="'+col+'" fill="'+(n>=3?col:'#0b1b28')+'"><title>'+yr+' · '+won(p)+' · '+n+L('건',n===1?' sale':' sales')+'</title></circle>'
         if(!idx&&i%2===0)svg+=words(x(i),353,yr,'#c2d6e0','middle')
         if(i===10)svg+=words(x(i)-2,y(p)-16,won(p),col,'end',21)
       })
     })
     const twinLegend='<span style="color:#ffbc80">'+G+'　</span><span style="color:#92deee">'+S+'</span>'
-    $('two-lines').innerHTML='<div>'+twinLegend+'</div><svg class="paired" viewBox="0 0 550 377" aria-hidden="true">'+svg+'</svg><p class="fine">'+L('매년 1~10월 계약 중앙값 · 억 원. 2022년 성수 1건(직거래), 일산 2건은 빈 원으로 표시했다.','Annual Jan–Oct medians in ₩100m. Open circles indicate just one sale in Seongsu and two in Ilsan in 2022.')+'</p><details><summary>'+L('연도별 거래 수와 중앙값','Annual counts and medians')+'</summary><table><thead><tr><th></th><th>'+G+'</th><th>'+S+'</th></tr></thead><tbody>'+a.map(([yr,n,p],i)=>'<tr><td>'+yr+'</td><td>'+won(b[i][2])+' ('+b[i][1]+')</td><td>'+won(p)+' ('+n+')</td></tr>').join('')+'</tbody></table></details>'
+    $('two-lines').innerHTML='<div>'+twinLegend+'</div><svg class="paired" viewBox="0 0 550 377" aria-hidden="true">'+svg+'</svg><p class="fine">'+L('1~10월 거래 중앙값 · 억 원　○ 거래 3건 미만','Jan–Oct medians in ₩100m · ○ Fewer than 3 sales')+'</p><details><summary>'+L('연도별 거래 수와 중앙값','Annual counts and medians')+'</summary><table><thead><tr><th></th><th>'+G+'</th><th>'+S+'</th></tr></thead><tbody>'+a.map(([yr,n,p],i)=>'<tr><td>'+yr+'</td><td>'+won(b[i][2])+' ('+b[i][1]+')</td><td>'+won(p)+' ('+n+')</td></tr>').join('')+'</tbody></table></details>'
     const districts=Object.entries(CHECKS.age84).sort((a,b)=>(b[1][0][1]-b[1][1][1])-(a[1][0][1]-a[1][1][1]))
     const ahead=districts.filter(x=>x[1][0][1]>x[1][1][1]).length
-    text('age-compare',L('1996년까지 승인된 단지와 그 뒤 단지의 상승률을 비교했다. 양쪽에 84㎡대 표본이 10곳 이상인 '+districts.length+'개 지역 중 '+ahead+'곳에서 오래된 쪽의 중앙값이 더 높았다. 인천 연수구에서는 반대로 33.2%와 64.7%였다.',
-      'We split 84 m² sites by approval through 1996 or later. Older sites gained more in '+ahead+' of '+districts.length+' districts with at least ten sites on each side. In Yeonsu, Incheon, older sites gained 33.2%, newer ones 64.7%.'))
-    $('age-split').innerHTML='<p class="fine">'+L('전용 84㎡대 · 단지별 10년 상승률 중앙값','84 m² · median ten-year changes')+'</p><div class="split-head"><b>'+L('1996년까지','Through 1996')+'</b><b>'+L('1997년부터','Since 1997')+'</b></div><div class="split-scroll" tabindex="0">'+districts.map(([name,r])=>'<div><span>'+name+'</span>'+r.map(([n,p])=>'<b>'+p.toFixed(1)+'% <small>('+n+')</small></b>').join('')+'</div>').join('')+'</div><p class="fine">'+L('괄호는 단지 수 · 사용승인 연도 기준. 위아래로 더 볼 수 있다.','Counts in brackets. Scroll for more districts.')+'</p>'
+    text('age-compare',L(districts.length+'개 지역 중 '+ahead+'곳에서 1996년까지 지은 아파트가 이후에 지은 아파트보다 더 올랐다. 인천 연수구에선 오래된 쪽이 33.2%, 1997년 이후 지은 쪽이 64.7% 올랐다.',
+      'In '+ahead+' of '+districts.length+' districts, homes built by 1996 gained more than newer homes. In Yeonsu, Incheon, the older group gained 33.2% and the newer group 64.7%.'))
+    $('age-split').innerHTML='<p class="fine">'+L('전용 84㎡대 · 단지별 10년 상승률 중앙값','84 m² · median ten-year changes')+'</p><div class="split-head"><b>'+L('1996년까지','Through 1996')+'</b><b>'+L('1997년부터','Since 1997')+'</b></div><div class="split-scroll" tabindex="0">'+districts.map(([name,r])=>'<div><span>'+name+'</span>'+r.map(([n,p])=>'<b>'+p.toFixed(1)+'% <small>('+n+')</small></b>').join('')+'</div>').join('')+'</div><p class="fine">'+L('사용승인 연도별 · 괄호 안은 단지 수','Approval years · Counts in brackets')+'</p>'
     const A=E.income[2016],B=E.income[2025]
     const mix=P.coverage[1].mean/P.coverage[0].mean*100
-    text('race-note',L('해제 표시를 뺀 수도권 거래의 단순 평균은 '+(mix-100).toFixed(1)+'% 올랐다. 2026년에 거래된 집의 구성이 달라졌다. 단지와 면적을 고정한 상승률의 중앙값은 68.6%, 물가를 뺀 실질 상승률은 '+(P.index/infl-100).toFixed(1)+'%다.',
-    'The raw mean across all transactions rose '+(mix-100).toFixed(1)+'%. The mix changed. With site and size held fixed, the median gain was 68.6%, or '+(P.index/infl-100).toFixed(1)+'% after inflation.'))
+    text('race-note',L('수도권 아파트의 평균 거래가는 10년간 '+(mix-100).toFixed(1)+'% 올랐다. 같은 단지, 같은 면적의 집값 상승률 중앙값은 68.6%였다. 물가 상승분을 빼면 '+(P.index/infl-100).toFixed(1)+'%다.',
+    'The average sale price rose '+(mix-100).toFixed(1)+'% in ten years. For the same size in the same complex, the median gain was 68.6%, or '+(P.index/infl-100).toFixed(1)+'% after inflation.'))
     const Y=LIKEYEAR
-    text('pir-note',L('가구소득 통계는 2025년에서 멈춘다. 집값도 거기서 멈춰 보면 어떨까. 같은 집의 가격표를 2016년과 2025년, 2026년 세 번 확인할 수 있는 단지를 다시 골랐다.',
-      'Household incomes run through 2025. To compare like periods, we looked again at sites with the same size traded in 2016, 2025 and 2026.'))
+    text('pir-note',L('2016년부터 2025년까지 전국 중위 가구소득은 '+(100*(B.median/A.median-1)).toFixed(1)+'% 늘었다. 같은 기간 수도권 집값 상승률 중앙값은 '+(Y.index-100).toFixed(1)+'%였다.',
+      'From 2016 to 2025, nationwide median household income grew '+(100*(B.median/A.median-1)).toFixed(1)+'%. The median price gain in the capital region was '+(Y.index-100).toFixed(1)+'%.'))
     const share=k=>(100*Y.faster[k]/Y[k][0]).toFixed(1)+'%'
-    text('outrun-copy',L('2016년부터 2025년까지 전국 가구의 중위 연소득은 '+fmt(A.median)+'만 원에서 '+fmt(B.median)+'만 원으로 '+(100*(B.median/A.median-1)).toFixed(1)+'% 늘었다. 수도권 '+fmt(Y.n)+'곳 중 '+fmt(Y.faster.all)+'곳의 집값이 이보다 빨리 올랐다.',
-    'From 2016 to 2025, national median household income rose '+(100*(B.median/A.median-1)).toFixed(1)+'%. In '+fmt(Y.faster.all)+' of '+fmt(Y.n)+' sites, prices rose faster.'))
-    text('outrun-note',L('서울은 '+share('seoul')+', 인천은 '+share('incheon')+'였다. 서울 표본의 집값 중앙값은 전국 중위 연소득의 '+Y.illustrative.seoul[0].toFixed(1)+'배에서 '+Y.illustrative.seoul[1].toFixed(1)+'배가 됐다. 같은 소득을 놓고 본 지역 차이다. 각 지역 가구의 실제 구입 부담은 다를 수 있다.',
-    'In Seoul, '+share('seoul')+' outpaced income, versus '+share('incheon')+' in Incheon. Median site prices in Seoul went from '+Y.illustrative.seoul[0].toFixed(1)+' to '+Y.illustrative.seoul[1].toFixed(1)+' times national median income. This common benchmark does not measure local affordability.'))
+    text('outrun-copy',L('수도권 '+fmt(Y.n)+'개 단지 중 '+fmt(Y.faster.all)+'곳에서 집값이 전국 중위 가구소득보다 빨리 올랐다. 서울은 '+share('seoul')+', 인천은 '+share('incheon')+'였다.',
+    'Prices outpaced national median household income in '+fmt(Y.faster.all)+' of '+fmt(Y.n)+' complexes. In Seoul the share was '+share('seoul')+', compared with '+share('incheon')+' in Incheon.'))
+    text('outrun-note',L('서울 아파트 가격 중앙값은 전국 중위 가구 연소득의 '+Y.illustrative.seoul[0].toFixed(1)+'배에서 '+Y.illustrative.seoul[1].toFixed(1)+'배로 높아졌다.',
+    'The median price in the Seoul sample rose from '+Y.illustrative.seoul[0].toFixed(1)+' to '+Y.illustrative.seoul[1].toFixed(1)+' times national median annual household income.'))
     $('outrun-plot').innerHTML='<p class="fine">'+L('한 칸은 한 단지 · 주황색은 중위소득보다 집값이 빨리 오른 곳','One window per site · Orange outpaced median income')+'</p><div class="windows">'+['seoul','gyeonggi','incheon'].map((k,i)=>{
       const n=Y[k][0],nFast=Y.faster[k],size=Math.ceil(n/30)
       const block=(start,end)=>Array.from({length:end-start},(_,a)=>'M'+((a+start)%30*5)+' '+((size-1-Math.floor((a+start)/30))*4)+'h3.35v2.5h-3.35Z').join('')
       return '<div><strong>'+share(k)+'</strong><svg aria-hidden="true" viewBox="0 0 150 '+size*4+'"><path fill="#ffbf81" d="'+block(0,nFast)+'"/><path fill="#7097ac" d="'+block(nFast,n)+'"/></svg><b>'+L(['서울','경기','인천'],['Seoul','Gyeonggi','Incheon'])[i]+'</b><span>'+fmt(nFast)+' / '+fmt(n)+'</span></div>'
-    }).join('')+'</div><p class="fine">'+L('2016·2025년 1~10월 실거래 중앙값과 각 해 전국 중위 가구소득의 증가율 비교. 세 해 각각 같은 면적 거래가 3건 이상인 단지.','Jan–Oct 2016 and 2025 prices vs full-year national income. At least three sales of the same size in each of the three years.')+'</p>'
+    }).join('')+'</div><p class="fine">'+L('국토교통부 실거래가 · 가계금융복지조사','MOLIT sales · Survey of Household Finances and Living Conditions')+'</p>'
     const series=[
       [L('수도권 거래 단순 평균','Mean transaction price'),mix],
       [L('동일 단지·면적','Matched prices'),P.index],
@@ -371,10 +376,10 @@ window.PriceStory=function(go){
       [L('소비자물가','Consumer prices'),infl*100],
       [L('아파트 전세','Apartment jeonse'),ratio(E.jeonse)*100]
     ]
-    $('race-plot').innerHTML='<p class="fine">'+L('2016년 = 100　/　집값은 수도권, 나머지는 전국','2016 = 100 · Housing prices regional, other series national')+'</p>'+series.map(([s,v])=>'<div class="race-bar"><span>'+s+'</span><i style="--bar:'+Math.max(0,v-100)+'%"></i><b>'+v.toFixed(1)+'</b></div>').join('')+'<p class="fine">'+L('¹ 소득은 2025년까지, 나머지는 2016·2026년 1~10월. 집값 두 지표는 표본과 산식이 모두 달라 차이 전부를 구성 효과로 볼 수 없다.','¹ Income ends in 2025. Others compare Jan–Oct 2016 and 2026. Both the sample and the statistic differ across the price measures.')+'</p><p class="rate">'+L('신규 주택담보대출 금리　','New mortgage rate　')+avg(E.mortgage,2016).toFixed(2)+'% → '+avg(E.mortgage,2026).toFixed(2)+'%</p><p class="fine">'+L('예금은행 신규취급액 기준 월 금리의 단순 평균. 금리는 연율로 비교했다.','Simple mean of monthly annualised bank rates on new loans.')+'</p>'
+    $('race-plot').innerHTML='<p class="fine">'+L('2016년 = 100　/　집값은 수도권, 나머지는 전국','2016 = 100 · Housing prices regional, other series national')+'</p>'+series.map(([s,v])=>'<div class="race-bar"><span>'+s+'</span><i style="--bar:'+Math.max(0,v-100)+'%"></i><b>'+v.toFixed(1)+'</b></div>').join('')+'<p class="fine">'+L('¹ 소득은 2025년까지 · 나머지는 2016·2026년 1~10월','¹ Income through 2025 · Other series, Jan–Oct 2016 and 2026')+'</p><p class="rate">'+L('신규 주택담보대출 금리　','New mortgage rate　')+avg(E.mortgage,2016).toFixed(2)+'% → '+avg(E.mortgage,2026).toFixed(2)+'%</p><p class="fine">'+L('예금은행 · 연이율','Annual rates on new bank loans')+'</p>'
     const wealth=E.wealth
-    text('wealth-story',L('전국 가구를 소득 순으로 다섯 줄에 세웠다. 맨 위 20%의 평균 순자산은 맨 아래 20%의 6.18배였다. 2017년부터 2026년까지 그 차이는 7.82배로 커졌다.',
-      'Rank households nationwide by income. In 2017, the top fifth held 6.18 times the mean net wealth of the bottom fifth. In 2026 that ratio was 7.82.'))
+    text('wealth-story',L('소득 상위 20% 가구의 평균 순자산은 2017년 하위 20%의 6.18배였다. 2026년에는 7.82배로 벌어졌다.',
+      'The highest-income fifth of households held 6.18 times the average net wealth of the lowest fifth in 2017. By 2026 the ratio had risen to 7.82.'))
     $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('가계금융복지조사 · 소득 5분위별 평균 순자산. 소득은 전년 기준. 배경은 AI 재구성.','Household Finance and Welfare Survey. Quintiles use prior-year income. AI illustration.')+'</p>'
   }
   const positions={price:[0,.18],today:[0,1.65],seoul:[0,2.4],gangnam:[0,3.2],budget:[1,.20],divide:[2,.18],startline:[2,.18],finishline:[2,1.80]}

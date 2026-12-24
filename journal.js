@@ -30,19 +30,20 @@ window.Journal=(()=>{
       if(!h||!w||key===sig)return
       key=sig;selected=i
       const L=(a,b)=>en?b:a
-      const a=all[i],m=a.by[weighted],kind=weighted?L('가구','home'):L('단지','complex')
+      const m=all[i].by[weighted],prior=all[4].by[weighted],recent=all[5].by[weighted]
+      const north=(recent.y-prior.y).toFixed(1),d0=prior.d.toFixed(1),d1=recent.d.toFixed(1)
       find('.kicker').textContent=L('02　 /　 팽창　　수도권','02　 /　 EXPANSION　　CAPITAL REGION')
       find('h2').innerHTML=L('중심은 북쪽으로, <br>집은 더 멀리','The centre moved north. <br>Homes spread farther.')
-      find('.geo-lede').textContent=L('2010년대와 2020년 이후에 승인된 집을 비교했다. 가구 수를 반영한 중심은 2.0km 북쪽으로 움직였다. 그런데 서울시청에서 집까지 평균 거리는 27.1km에서 28.3km로 늘었다.',
-        'The centre of homes approved since 2020 lies 2.0 km north of the 2010s centre. Yet the mean distance to Seoul City Hall rose from 27.1 to 28.3 km.')
-      b.forEach((v,j)=>{v.textContent=L(['단지마다 한 표','가구마다 한 표'][j],['Per complex','Per home'][j]);v.setAttribute('aria-pressed',String(j===weighted))})
+      find('.geo-lede').textContent=L('2020년 이후 지은 아파트의 중심은 2010년대보다 '+north+'km 북쪽에 있다. 서울시청까지의 평균 거리는 '+d0+'km에서 '+d1+'km로 늘었다.',
+        'The centre of apartments built since 2020 lies '+north+' km north of the 2010s centre. Their average distance from Seoul City Hall grew from '+d0+' to '+d1+' km.')
+      b.forEach((v,j)=>{v.textContent=L(['단지 기준','가구 기준'][j],['Per complex','Per home'][j]);v.setAttribute('aria-pressed',String(j===weighted))})
       years.forEach((v,j)=>{v.textContent=eralabel(j+1,en);v.setAttribute('aria-pressed',String(i===j+1))})
       find('.geo-distance').innerHTML='<strong>'+m.d.toFixed(1)+' <span>km</span></strong> '+L('시청까지 평균 거리','Mean distance to City Hall')
-      find('.geo-caption').textContent=L('시청에서 30km 이상 떨어진 '+kind+' 비율은 '+m.farShare.toFixed(1)+'%. 이 시기 승인 단지 '+n(a.sites)+'곳 중 위치를 확인한 '+n(a.mapped)+'곳을 집계했다.',
-      m.farShare.toFixed(1)+'% of '+(weighted?'homes':'complexes')+' were at least 30 km away. Locations matched for '+n(a.mapped)+' of '+n(a.sites)+' sites.')
-      find('.geo-bottom p').textContent=L('K-apt 현 명단 · 시기별 승인분만 표시. 2020년 이후는 2026년 12월 11일까지이며 위치 누락이 더 많다.','Current K-apt sites by approval period. The last period ends 11 Dec 2026 and has more missing locations.')
+      find('.geo-caption').textContent=L((weighted?'가구':'단지')+'의 '+m.farShare.toFixed(1)+'%가 서울시청에서 30km 이상 떨어져 있다.',
+        m.farShare.toFixed(1)+'% of '+(weighted?'homes':'complexes')+' lie at least 30 km from Seoul City Hall.')
+      find('.geo-bottom p').textContent=L('K-apt · 사용승인 연도별','K-apt · Year of approval')
       find('.geo-bottom button').textContent=i===5?L('03　밀도 ↓','03　Density ↓'):L('2020년대로 ↓','Since 2020 ↓')
-      find('.geo-graphic p').textContent=L('점은 승인 단지　·　금색 고리는 평균 거리　·　오른쪽은 중심점 이동을 확대','Sites approved in the period · Gold ring shows mean distance · Detail shows centres')
+      find('.geo-graphic p').textContent=L('점은 아파트 단지, 금색 원은 평균 거리','Dots show complexes. The gold ring marks the mean distance.')
       canvas.setAttribute('aria-label',years[i-1].textContent+' '+m.d.toFixed(1)+' km. '+find('.geo-caption').textContent)
       const W=canvas.clientWidth,H=canvas.clientHeight
       canvas.width=Math.round(d*W);canvas.height=Math.round(d*H)
@@ -100,8 +101,10 @@ window.Journal=(()=>{
   function prices(en){
     const L=(a,b)=>en?b:a,root=$('regional-prices')
     const money=x=>en?'₩'+n(+(x/100).toFixed(2))+'m':n(Math.round(x))+'만 원'
-    $('region-gain').textContent=L('서울에서 단지별 10년 상승액의 중앙값은 5억 4천만 원이었다. 경기에서는 1억 3천만 원, 인천에서는 5,950만 원이었다. 같은 기간 인천의 실질 상승률 중앙값은 1.7%였다.',
-      'The median increase over ten years was ₩540m in Seoul, ₩130m in Gyeonggi and ₩59.5m in Incheon. In Incheon the median inflation-adjusted gain was 1.7%.')
+    const seoul=areas.find(r=>r.k==='서울'),incheon=areas.find(r=>r.k==='인천')
+    const ratio=year=>(seoul[year]/incheon[year]).toFixed(1)
+    $('region-gain').textContent=L('서울의 전용면적 1㎡당 집값은 2016년 인천의 '+ratio('a16')+'배였다. 10년 뒤에는 '+ratio('a26')+'배로 벌어졌다.',
+      'In 2016, the median price per square metre in Seoul was '+ratio('a16')+' times that in Incheon. A decade later, it was '+ratio('a26')+' times as high.')
     const old=root.querySelector('select')?.selectedIndex||0
     root.innerHTML='<div class="unit-title"><p>'+L('전용 1㎡당 거래 중앙값','Median price per m²')+'</p><select aria-label="'+L('지역별 가격','Regional prices')+'"></select></div><div class="unit-key"><span>2016</span><span>2026</span></div><div class="unit-rows"></div><p class="fine unit-note"></p>'
     const field=root.querySelector('select')
@@ -110,8 +113,8 @@ window.Journal=(()=>{
     field.onchange=()=>{
       const i=field.selectedIndex,m=areas[i],rows=[...areas.slice(1,4),i>3?m:areas[0]]
       const ceil=Math.max(...rows.map(r=>Math.max(r.a16,r.a26)))
-      root.querySelector('.unit-rows').innerHTML=rows.map(r=>'<div class="unit-row"><div><b>'+(en?r.e:r.k)+(areas.indexOf(r)>=29?L(' 일대',' area'):'')+'</b> <small>'+n(r.n)+L('개 단지',' sites')+'</small><span>+'+r.rate.toFixed(1)+'%</span></div>'+[r.a16,r.a26].map(v=>'<div class="unit-bar"><i style="width:'+v/ceil*100+'%"></i><em>'+money(v)+'</em></div>').join('')+'</div>').join('')
-      root.querySelector('.unit-note').textContent=field.selectedOptions[0].text+'　'+L('단지별 증감액 중앙값 ','Median change ')+money(m.gain)+L(' · 실질 상승률 ',' · Real ')+m.real.toFixed(1)+'%. '+L('오른쪽 비율은 집값의 명목 상승률 중앙값. 신도시는 법정동 묶음.','Right-hand percentages are median nominal gains. New towns use neighbourhood boundaries.')
+      root.querySelector('.unit-rows').innerHTML=rows.map(r=>'<div class="unit-row"><div><b>'+(en?r.e:r.k)+(areas.indexOf(r)>=29?L(' 일대',' area'):'')+'</b> <small>'+L('명목 상승률','Nominal gain')+'</small><span>+'+r.rate.toFixed(1)+'%</span></div>'+[r.a16,r.a26].map(v=>'<div class="unit-bar"><i style="width:'+v/ceil*100+'%"></i><em>'+money(v)+'</em></div>').join('')+'</div>').join('')
+      root.querySelector('.unit-note').textContent=field.selectedOptions[0].text+'　'+L('한 채당 상승액 중앙값 ','Median gain per home ')+money(m.gain)+L(' · 실질 상승률 ',' · Real gain ')+m.real.toFixed(1)+'%'
     }
     field.onchange()
   }

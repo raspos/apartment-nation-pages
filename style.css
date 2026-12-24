@@ -147,7 +147,7 @@ thead th{border-top:1px solid #879eac;font-weight:600}
 tr.em td{color:var(--accent)}
 .notes{text-align:left;padding-bottom:55px}
 .notes p{margin-bottom:8px}
-.notes.table-note{padding-bottom:8px}/* footnotes */
+
 footer{justify-content:space-between;border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px}
 dialog{background:#12222d;border:1px solid #405360;color:var(--paper);width:min(690px,95%);padding:0 36px 38px;max-height:85svh;overscroll-behavior:contain}
 dialog::backdrop{background:#030b14c7;backdrop-filter:blur(6px)}
@@ -156,6 +156,12 @@ dialog::backdrop{background:#030b14c7;backdrop-filter:blur(6px)}
 #close{font-size:30px;width:44px}
 .prefs{gap:28px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
 .prefs input{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}
+#methods details{border-bottom:1px solid var(--line);padding:0 0 .1em}
+#methods summary{padding:1em .12em;cursor:pointer;line-height:1.4;font-size:16px}
+#methods summary::marker{color:var(--accent)}
+#methods summary:hover,#methods details[open] summary{color:var(--accent)}
+#methods details[open]{padding-bottom:1.4em}
+#methods details[open] summary{padding-bottom:.25em}
 #methods h3{font-size:17px;margin:22px 0 7px}
 #methods p{font-size:15px;line-height:1.78;color:#c8d5dc;margin-top:.6em}
 #methods a{color:var(--accent);text-underline-offset:.22em}
@@ -283,23 +289,8 @@ dialog::backdrop{background:#030b14c7;backdrop-filter:blur(6px)}
  }
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.map-filters{display:flex;align-items:center;gap:clamp(14px,1.3vw,28px);margin-top:1.15em}
-.map-filters button{font-size:clamp(13px,1vw,20px);color:#c2d2de;white-space:nowrap;border-bottom:1px solid transparent}
-.map-filters [aria-pressed=true],.map-filters button:hover{color:var(--accent);border-color:currentColor}
-#scope-info{min-height:4.8em;margin-top:1em}
-#atlas[data-scope=mok] .legend>div{display:none}
-#atlas[data-scope=mok] .legend{font-size:13px}
-#atlas[data-scope=mok] #tooltip{max-width:min(320px,85vw)}
-@media(max-width:740px),(max-aspect-ratio:94/100){
-  #out-copy .map-filters{margin:4px 0 0;gap:18px}
-  #scope-info{margin-top:5px;font-size:12px;line-height:1.4;min-height:0}
-  #atlas[data-scope=mok] .legend{font-size:11px}
-}
 @media(max-height:640px){
   #out-copy .deck{display:none}
-  #out-copy .map-filters{margin:0;gap:11px}
-  #out-copy .map-filters button{font-size:12px}
-  #scope-info{font-size:12px;line-height:1.4}
 }
 @media(max-height:520px) and (orientation:landscape){
   #out-copy .next{position:static;margin:0}

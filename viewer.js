@@ -89,8 +89,8 @@ window.SiteViewer=function(){
     c.restore()
     mode.setAttribute('aria-pressed',String(raised))
     mode.textContent=raised?L('평면으로 보기','View plan'):L('층수로 세워 보기','Show floor counts')
-    text.textContent=raised?L('높이는 지상층 수에 비례한 도식이다. 실제 건물 높이와 다르다.','Vertical scale represents floor counts, not measured height.')+
-      (site.known===site.count?'':L(' 층수가 없는 316동은 윤곽만 표시했다.',' Tower 316 has no floor count and remains an outline.')):
+    text.textContent=raised?L('건물 높이는 층수에 비례한다.','Height reflects floor count.')+
+      (site.known===site.count?'':L(' 316동은 윤곽만 표시.',' Building 316 is shown in outline.')):
       L('주거동 '+site.count+'개 · 동별 최근접 거리 중앙값 약 '+site.gap+'m',site.count+' blocks · Median nearest gap ≈ '+site.gap+' m')
     picture.setAttribute('aria-label',heading.textContent+' · '+text.textContent)
   }
