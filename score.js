@@ -27,7 +27,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
     })
     return plan
   }
-  let enabled=true,request=0
+  let enabled=true,request=0,stallTimer=0
   function label(){
     const on=enabled&&!audio.paused
     const name=on?L('음악 끄기','Sound off'):L('음악 켜기','Sound on')
@@ -37,6 +37,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
     button.querySelector('span').textContent=name
   }
   function pause(){
+    clearTimeout(stallTimer)
     request++
     if(!audio.paused)audio.pause()
     label()
@@ -63,8 +64,16 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
   function opening(){
     if(film.playing()&&!video.paused&&!still())follow(video.currentTime,1)
   }
-  for(const name of ['play','playing','timeupdate'])video.addEventListener(name,opening)
-  video.addEventListener('waiting',()=>{if(!video.ended&&!active()&&film.playing())pause()})
+  for(const name of ['play','timeupdate'])video.addEventListener(name,opening)
+  video.addEventListener('playing',()=>{clearTimeout(stallTimer);opening()})
+  video.addEventListener('waiting',()=>{
+    // A short decoder underrun often resolves in the very same frame.
+    // Debounce buffering only. Intentional pauses and scrolls stay immediate.
+    clearTimeout(stallTimer)
+    stallTimer=setTimeout(()=>{
+      if(!video.ended&&!video.paused&&!active()&&film.playing()&&video.readyState<3)pause()
+    },500)
+  })
   // At EOF Chrome can dispatch pause before the animation frame that starts
   // the guide. In either order the recording must keep rolling.
   video.addEventListener('pause',()=>{if(!video.ended&&!active()&&video.paused)pause()})
