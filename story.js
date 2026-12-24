@@ -102,9 +102,17 @@
   function jumpTo(name,b){
     // Year and cohort buttons move within a chart, preserving resume intent.
     if(!guide.chartTarget(b))guide.stop()
-    if(name==='home'&&location.hash)history.replaceState(null,'',location.href.split('#')[0])
     pause()
     film.pause()
+    if(name==='home'){
+      if(location.hash)history.replaceState(null,'',location.href.split('#')[0])
+      // A chapter's smooth scroll can still deliver one last offset in Chrome.
+      if(scrollY>0)addEventListener('scroll',()=>{
+        if(scrollY>0&&scrollY<height)scrollTo({top:0,behavior:'instant'})
+      },{once:true})
+      scrollTo({top:0,behavior:'instant'})
+      queue();return
+    }
     if(name==='end')guide.cueEnd()
     const dest=locate(name)
     if(dest!==null){
