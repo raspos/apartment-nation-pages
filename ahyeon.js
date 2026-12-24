@@ -90,9 +90,9 @@ window.AhyeonStory=function(root,jump){
       text.append(label)
       label.querySelector('input').oninput=e=>{override=+e.target.value/100;holdAt=-root.getBoundingClientRect().top/lastH;draw(lastH,reduced)}
     }
-    const rights='<a href="'+photos[i===1?2:0]+'" target="_blank" rel="noopener">'+L('서울역사박물관 · 공공누리 1유형','Seoul Museum of History · KOGL 1')+'</a>'
-    const attribution='<a href="'+osm+'" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'
-    cap.innerHTML='<div class="alley-ref">'+(i===3?attribution:i===2?rights+' · '+attribution:rights)+'</div><div class="alley-controls">'+L(['항공사진','골목','비교','단지'],['Aerial','Street','Compare','3D']).map((s,j)=>'<button aria-pressed="'+(i===j)+'">'+s+'</button>').join('')+'</div><button class="su-ref">'+L('출처','Sources')+'</button>'
+    // All three photograph links, KOGL and map attribution live together
+    // in the alley section of the existing sources dialog.
+    cap.innerHTML='<div class="alley-controls">'+L(['항공사진','골목','비교','단지'],['Aerial','Street','Compare','3D']).map((s,j)=>'<button aria-pressed="'+(i===j)+'">'+s+'</button>').join('')+'</div><button class="su-ref" aria-haspopup="dialog">'+L('출처','Sources')+'</button>'
     cap.querySelectorAll('.alley-controls button').forEach((b,j)=>{
       b.onclick=()=>{override=null;scrollTo({top:root.getBoundingClientRect().top+scrollY+lastH*j,behavior:'instant'});draw(lastH,reduced)}
     })
@@ -212,8 +212,13 @@ window.AhyeonStory=function(root,jump){
         L('대지 14.65ha　건폐율 20.93%　용적률 259.8%','14.65 ha　Coverage 20.93%　FAR 259.8%')
       if(i===2&&split<.01)label=L('2005년 항공사진','2005 aerial')
       if(i===2&&split>.99)label=L('현재 배치','Today’s plan')
-      if(i===2&&split<.01)label=L('2005년 항공사진','2005 aerial')
+      c.save()
+      if(i===0){
+        c.font='400 '+Math.max(10,Math.min(13,fs*.82))+'px Pretendard, sans-serif'
+        if(!matchMedia('(prefers-contrast:more)').matches)c.globalAlpha=.62
+      }
       c.fillText(label,cx,barY,mobile?w*.91:w*.54)
+      c.restore()
       if(i!==3){
         const len=50*base
         c.fillRect(cx-len/2,barY+fs*.76,len,1.3)

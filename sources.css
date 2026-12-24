@@ -2,10 +2,13 @@
 main .source-fold,
 :is(#living,#birth,#renewal) .source-fold{
   position:relative;display:block;width:fit-content;max-width:100%;margin:0;
-  color:#a5b5bf;font-size:clamp(12px,.87vw,17px);line-height:1.5;
+  color:#9aaab5;font-size:clamp(11px,.78vw,15px);line-height:1.5;
   font-weight:400;letter-spacing:0;text-align:left;pointer-events:auto;
 }
 main .source-fold[open]{z-index:6}
+/* Override chapter-specific display rules, including older in-app WebViews. */
+details.source-fold:not([open])>.source-body{display:none!important}
+details.source-fold[open]>.source-body{display:block!important}
 main .source-fold>summary,:is(#birth,#living,#renewal) .source-fold>summary{
   padding:0;margin:0;
   display:flex;align-items:center;justify-content:flex-start;gap:.48em;list-style:none;
@@ -34,9 +37,11 @@ main .source-fold:is(:hover,:focus-within,[open]),:is(#living,#birth,#renewal) .
 main .source-body>*+*,.source-body .price-ref>a{display:block;margin-top:.55em}
 main .size-foot .source-body p{max-width:none}
 #renewal .source-fold{padding:0;border:0}
-#birth .br-record .br-foot{align-items:center;border-color:#fff2}
-#birth .br-record .br-foot>span{display:flex;flex-wrap:wrap;gap:0 1em}
+#birth .br-record .br-foot{align-items:center;border:0}
+#birth .br-record .br-copy a{color:inherit}
 #birth .br-record .br-foot .source-fold{margin-left:auto}
+/* Right-edge captions need a safe initial placement before the toggle event. */
+:is(#birth .br-record,#hero .pin,#fifteen) .source-body{left:auto;right:0}
 main .source-body a,main .source-body button{
   font:inherit;color:inherit;white-space:normal;text-align:left;text-decoration:underline;
   text-decoration-color:#b4c7d475;text-underline-offset:.25em;pointer-events:auto
@@ -56,17 +61,38 @@ main .later-foot .source-body p,main .geo-bottom .source-body p,
 #comparison .source-body button{font:inherit;text-align:left;color:inherit}
 #renewal .source-body .rn-meta,.source-body .notes,#wealth-page .source-body .price-ref{margin-bottom:.45em}
 #renewal .rn-copy .source-fold{margin-top:.5em}
-#birth .br-record .br-foot>span,.alley-caption .alley-ref,
-#hero .pin .meta,#hero .pin .osm,main .insert .dramatisation,
-#closing footer>span,#renewal .rn-site>.rn-meta{
-  font-size:clamp(11px,.78vw,15px);font-weight:400;letter-spacing:0;
-  line-height:1.5;color:rgb(232 239 243 / 70%);text-shadow:0 1px 5px #04111dec
+/* The compact map credit stays visible. Only the disclosure expands. */
+#hero .pin{
+  display:grid;grid-template-columns:auto auto;align-items:center;
+  column-gap:.7em;justify-content:end
 }
-#birth .br-record .br-foot>span a,.alley-caption .alley-ref a{
-  color:inherit;text-decoration-color:rgb(232 239 243 / 30%)
+#hero .pin>.osm{grid-column:1/-1;justify-self:end}
+#hero .pin .source-fold>summary,#fifteen .source-fold>summary{justify-content:flex-end}
+#hero .pin .source-body :is(.location,.meta,.osm){
+  font:inherit;color:inherit;text-shadow:none;word-spacing:normal;
+  text-align:left;justify-content:start
 }
-#birth .br-record .br-foot>span a:is(:hover,:focus-visible),.alley-caption .alley-ref a:is(:hover,:focus-visible),
-#hero .pin .osm:is(:hover,:focus-visible){color:#fff}
+#hero .pin .location svg{display:none}
+#timeline .rail-note{
+  display:flex;align-items:center;justify-content:center;gap:.9em;
+  left:0;bottom:1%;pointer-events:none;color:#a3b1bb
+}
+#timeline .rail-note .source-fold>summary{min-height:24px}
+#fifteen .dramatisation{display:flex;align-items:center;gap:1em}
+#fifteen .dramatisation>small{font:inherit}
+.alley-caption{display:grid;grid-template-columns:1fr auto 1fr}
+.alley-caption .alley-controls{grid-column:2}
+.alley-caption .su-ref,#closing footer .source{
+  font-size:clamp(11px,.78vw,15px);font-weight:400;color:#9aaab5;min-height:36px
+}
+.alley-caption .su-ref{grid-column:3;justify-self:end;min-width:44px;text-align:right}
+#birth .br-record .br-foot>span,#hero .pin>.scene-label,#hero .pin>.osm,
+main .insert .dramatisation,#closing footer>span,#renewal .rn-site>.rn-meta{
+  font-size:clamp(10px,.65vw,13px);font-weight:400;letter-spacing:0;
+  line-height:1.45;color:rgb(232 239 243 / 56%);text-shadow:0 1px 4px #04111dbc
+}
+#hero .pin>.osm:is(:hover,:focus-visible),.alley-caption .su-ref:is(:hover,:focus-visible),
+#closing footer .source:is(:hover,:focus-visible){color:#fff}
 @media(max-width:740px){
   main .source-fold>summary,#birth .br-foot .source-fold>summary{min-height:36px}
   #birth .br-record .br-foot{flex-direction:row;gap:1em}
@@ -74,7 +100,22 @@ main .later-foot .source-body p,main .geo-bottom .source-body p,
   #birth .br-gap .br-foot details:not(.source-fold){flex:1;text-align:right}
   #birth .br-gap .br-foot details:not(.source-fold) summary{text-align:right}
 }
+@media(max-width:740px),(max-aspect-ratio:94/100){
+  .alley-caption{grid-template-columns:1fr auto}
+  .alley-caption .alley-controls{grid-column:1;justify-content:space-between;gap:.5em}
+  .alley-caption .su-ref{grid-column:2}
+}
+@media(max-height:660px){
+  /* Keep the hit area clear of the year ticks in short viewports. */
+  #timeline .rail-note{left:var(--side);bottom:0;width:auto}
+  #timeline .rail-note>span{display:none}
+}
+@media(max-height:480px){
+  #timeline .rail-note{bottom:100%}
+}
 @media(prefers-contrast:more){
-  #birth .br-record .br-foot>span,.alley-caption .alley-ref,#hero .pin .meta,#hero .pin .osm,
-  main .insert .dramatisation,#closing footer>span,#renewal .rn-site>.rn-meta,main .source-fold{color:white}
+  #birth .br-record .br-foot>span,#hero .pin>.scene-label,#hero .pin>.osm,
+  main .insert .dramatisation,#closing footer>span,#renewal .rn-site>.rn-meta,
+  main .source-fold,:is(#living,#birth,#renewal) .source-fold,.alley-caption .su-ref,
+  #closing footer .source,#timeline .rail-note{color:white}
 }

@@ -22,7 +22,7 @@ window.RenewalStory=(function(){
       'In 1982 Seoul built 6,600 homes in Garak for families displaced by demolition. The estate cleared a safety review for rebuilding in 2000. Work began 15 years later.')
     const now=L('2018년 12월, 그 자리에 헬리오시티가 들어섰다. 용적률은 약 80%에서 285.98%로 올랐다.',
       'Helio City opened on the same site in December 2018. The floor area ratio rose from about 80% to 285.98%.')
-    const links=L([ '인천연구원 표 3-3','인천연구원','경향신문','서울시','정비사업 원표','국토부 실거래가','© OpenStreetMap 기여자'],['Incheon Institute, table 3-3','Incheon Institute','Kyunghyang','Seoul','Project records','MOLIT','© OpenStreetMap contributors'])
+    const links=L(['인천연구원 2022 · 표 3-3','인천연구원','경향신문','서울시','정비사업 원표','국토부 실거래가','© OpenStreetMap 기여자'],['Incheon Institute, 2022, table 3-3','Incheon Institute','Kyunghyang','Seoul','Project records','MOLIT','© OpenStreetMap contributors'])
     const foot=ids=>ids.map(i=>source(i,links[i])).join('　')
     const regionNote=L('인천 연수구에서 2000년 이전에 지은 아파트의 평균 용적률은 동춘동 140.0%, 선학동 310.6%다. 상한이 같다면 선학동에선 집을 더 지을 여지가 작다.',
       'In Yeonsu, Incheon, the average floor area ratio for pre-2000 estates was 140.0% in Dongchun and 310.6% in Seonhak. Under the same limit, Seonhak would have less room to build.')
@@ -37,21 +37,20 @@ window.RenewalStory=(function(){
         <p class="kicker">${L('07　 /　 다시 짓는다는 것','07　 /　 REBUILDING')}</p>
         <h2>${L('9,510가구를 지어 <br>2,910가구가 늘었다','9,510 built. <br>2,910 added.')}</h2>
         <p>${birth}</p><p>${now}</p>
-        <p class="rn-meta">${foot([1,2,3])}</p>
+        <p class="rn-meta">${foot([1,2,3])}<br>${foot([6])}<br>${foot([5])} · ${L('서울 아파트 트래커 · 해제 거래 제외','Seoul Apartment Tracker · Cancellations excluded')}</p>
       </div>
       <figure class="rn-site">
         <canvas role="img" aria-label="${L('헬리오시티 84개 주거동. 높이가 누락된 316동은 외곽선으로 표시했다.','Helio City, 84 residential buildings. Missing height for building 316, shown in outline.')}"></canvas>
         <figcaption>${L('서울 송파구 헬리오시티 · 84개 동 · 가구당 대지 ','Helio City, Seoul · 84 buildings · Land per home ')}${(g.land/g.current).toFixed(1)}㎡</figcaption>
         <div class="rn-units" aria-hidden="true"><i style="width:${100*g.old/g.current}%"></i><i></i></div>
         <div class="rn-key"><span>${L('기존 가구 수','Replaced')}　${num(g.old)}</span><b>${L('순증','Net gain')}　+${num(net)}</b></div>
-        <p class="rn-meta">${L('조명은 연출','Illustrative lighting')}　${foot([6])}</p>
+        <p class="rn-meta">${L('조명은 연출','Illustrative lighting')}</p>
         <details>
           <summary>${L('재건축 뒤 실거래가 · 전용 '+area+'㎡','Sales after rebuilding · '+area+' m²')}</summary>
           <p>${L('거래 중앙값은 2021년 21억 2천만 원에서 2023년 18억 9천만 원으로 떨어졌다가 2026년 28억 2천만 원으로 올랐다.',
           'The median price fell from ₩2.12bn in 2021 to ₩1.89bn in 2023, then rose to ₩2.82bn in 2026.')}</p>
           <table><thead><tr><th>${L('1~10월','Jan–Oct')}</th><th>${L('계약 수','Sales')}</th><th>${L('중앙값(원)','Median')}</th><th>${L('층 중앙값','Median floor')}</th></tr></thead>
           <tbody>${hist}</tbody></table>
-          <p class="rn-meta">${L('서울 아파트 트래커 · 해제 거래 제외','Seoul Apartment Tracker · Cancellations excluded')}　${foot([5])}</p>
         </details>
       </figure>
     </article>
@@ -65,8 +64,7 @@ window.RenewalStory=(function(){
       <figure class="rn-district">
         <figcaption>${L('인천 연수구 · 동별 노후 단지의 평균 용적률','Yeonsu, Incheon · Mean floor area ratio of older estates')}</figcaption>
         <div class="rn-far">${yeonsu.map(([ko,eng,n,v])=>'<div><span>'+L(ko,eng)+' <small>('+n+')</small></span><i aria-hidden="true" style="width:'+v/325*100+'%"></i><b>'+v.toFixed(1)+'%</b></div>').join('')}</div>
-        <p class="rn-meta">${L('인천연구원, 2022 · 괄호는 단지 수',
-          'Incheon Institute, 2022 · Site counts in brackets')}</p>
+        <p class="rn-meta">${L('괄호는 단지 수','Site counts in brackets')}</p>
         <p class="rn-aside">${phase}</p>
         <p class="rn-meta">${foot([4])}</p>
       </figure>

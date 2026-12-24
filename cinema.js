@@ -153,6 +153,9 @@ window.Cinema=function(root,queue){
       return Math.min(end,lastTime*end/seconds)
     }
     const t=video.currentTime
+    // Some mobile decoders park on the final sample without firing ended.
+    // Do not classify a held last frame as an interruption and replay it.
+    if(t>=seconds-1/24&&(video.paused||t===lastTime&&now-lastChange>220))return end
     if(lastTime!==t||video.seeking||video.readyState<3){
       lastChange=now
       lastTime=t

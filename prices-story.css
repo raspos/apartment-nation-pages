@@ -54,6 +54,8 @@
 #race-plot .fine{margin:.86em 0}
 #race-plot .rate{padding-top:1em;border-top:1px solid #bedae538}
 #wealth-page .doc-plate{z-index:-2;opacity:.26}
+#wealth-plot .wealth-credit{margin-inline-start:.55em;white-space:nowrap;font:400 clamp(10px,.7vw,14px)/1.45 Pretendard,sans-serif;color:rgb(232 239 243 / 58%)}
+@media(prefers-contrast:more){#wealth-plot .wealth-credit{color:white}}
 #wealth-page::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08131a63,#09131bdb);z-index:-1}
 .net{margin-bottom:2em}
 .net h3{font:470 2.65em/1.4 var(--serif);display:flex;justify-content:space-between;padding-bottom:.3em;border-bottom:1px solid #adcddd44}

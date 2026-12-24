@@ -379,7 +379,7 @@ window.PriceStory=function(go){
     const wealth=E.wealth
     text('wealth-story',L('소득 상위 20% 가구의 평균 순자산은 2017년 하위 20%의 6.18배였다. 2026년에는 7.82배로 벌어졌다.',
       'The highest-income fifth of households held 6.18 times the average net wealth of the lowest fifth in 2017. By 2026 the ratio had risen to 7.82.'))
-    $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('소득 5분위별 평균 순자산. 소득은 전년 기준. 배경은 AI 재구성.','Quintiles use prior-year income. AI illustration.')+'</p>'
+    $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('전년 소득 5분위별 평균 순자산','Mean net wealth by prior-year income quintile')+' <small class="wealth-credit">'+L('배경은 AI 재구성','AI illustration')+'</small></p>'
   }
   const positions={price:[0,.18],today:[0,1.65],seoul:[0,2.4],gangnam:[0,3.2],budget:[1,.20],divide:[2,.18],startline:[2,.18],finishline:[2,1.80]}
   function target(k,preview=false){

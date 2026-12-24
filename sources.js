@@ -33,12 +33,27 @@ window.SourceNotes=(()=>{
   }
   function render(en){
     close()
+    // A short attribution stays with the model. Keep the original link,
+    // pin and bilingual methodology together in its disclosure.
+    const pin=document.querySelector('#hero .pin')
+    const location=pin.querySelector(':scope > .location')
+    if(location){
+      const credit=pin.querySelector('.osm')
+      const caption=document.createElement('span')
+      caption.className='scene-label'
+      pin.prepend(caption)
+      const note=fold(pin.querySelector('.meta'),location)
+      note.append(credit.cloneNode(true))
+      credit.textContent='© OpenStreetMap'
+    }
+    pin.querySelector('.scene-label').textContent=en?'AI film':'AI 재구성'
     // Static footers survive language changes. Others are rebuilt by their chapter.
     document.querySelectorAll([
+      '#timeline .rail-note > .rail-credit','#fifteen .dramatisation > .scene-credit',
       '.size-foot > p','.geo-bottom > p','.pp-source > span',
       '.br-gap .br-foot > span','.br-rise .br-foot > span','.br-record .br-foot > span:last-child',
       '.su-foot > .su-ref','#living .lv-source','.rn-garak .rn-copy > .rn-meta',
-      '.later-foot > p:not(#region-note)', '.bottom-trail > a','.bottom-trail > .price-ref'
+      '.later-foot > p', '.bottom-trail > a','.bottom-trail > .price-ref'
     ].join(',')).forEach(node=>fold(node))
     const block=document.querySelector('.rn-incheon')
     fold(block.querySelector('footer > a'),...block.querySelectorAll('.rn-copy > .rn-meta,.rn-district > .rn-meta:last-child'))

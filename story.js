@@ -36,6 +36,7 @@
   const compass=Journal.compass(centers,i=>scrollTo({top:(base(15.71)+.47+i*.7125)*height,behavior:'instant'}),jumpTo)
   function fitTrack(){
     const h=stage.clientHeight
+    if(!h)return
     stretch=Math.max(0,birth.offsetHeight/h-1.36)
     el('track').style.height=(23.95+stretch)*h+'px'
     birth.style.top=9.57*h+'px'
@@ -134,7 +135,7 @@
   }
   function scene(){
     scrollJob=0
-    renderPosition(film.position())
+    renderPosition(guide.position())
     guide.closingArrival()
   }
   if(window.captureFilm)window.renderFrame=renderPosition
@@ -243,10 +244,11 @@
   }
   function queue(){if(!scrollJob)scrollJob=requestAnimationFrame(scene)}
   function size(){
+    if(!stage.clientWidth||!stage.clientHeight)return
     document.body.classList.toggle('reduced',reduce||lite)
     fitTrack()
     if(!film.pinned()&&height&&height!==stage.clientHeight&&position>0&&position<physical(19.15)){
-      scrollTo({top:Math.round(position*stage.clientHeight),behavior:'instant'})
+      scrollTo(0,Math.round(position*stage.clientHeight))
     }
     width=stage.clientWidth;height=stage.clientHeight;dpr=lite?1:Math.min(2,devicePixelRatio||1)
     towers.width=Math.round(width*dpr);towers.height=Math.round(height*dpr)

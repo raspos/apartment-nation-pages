@@ -167,6 +167,7 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     chosen.click()
   }
   el('age-total').setAttribute('aria-live','polite')
+  el('region-note').innerHTML='<a href="https://www.data.go.kr/data/15073271/fileData.do" target="_blank" rel="noopener">K-apt ↗</a> · <span data-en="11 December 2026">2026년 12월 11일 기준</span>'
   function copy(i,cohort){
     const key=[threshold,i,en].join()
     if(key===copyKey)return
@@ -194,12 +195,11 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     range.setAttribute('aria-valuetext',stamp+L('년, '+threshold+'년 이상 가구 ',' · Homes aged '+threshold+'+ ')+share)
     ;[...el('age-steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j*10))
     const legend=L('사용승인 후 '+threshold+'년 이상','At least '+threshold+' years since approval')
-    const note=L('K-apt · 2026년 이후 신축·철거가 없는 경우','K-apt · Assuming no construction or demolition after 2026')
+    const assumption=L('2026년 이후 신축·철거 제외','No new builds or demolitions after 2026')
     nextKey=i<10?'half':i<20?'future':'renewal'
     el('continue').textContent=i===20?L('다시 짓는다는 것 ↓','Rebuilding ↓'):(i<10?2036:2046)+L('년으로 ↓',' ↓')
-    el('region-note').textContent=note
-    el('region-key').innerHTML='<i></i>'+legend
-    dots.setAttribute('aria-label',legend+'. '+el('age-total').textContent+' ('+share+'). '+note)
+    el('region-key').innerHTML='<i></i>'+L(legend,threshold+'+ years old')+' · '+assumption
+    dots.setAttribute('aria-label',legend+'. '+el('age-total').textContent+' ('+share+'). '+assumption)
   }
   el('continue').onclick=()=>jumpTo(nextKey)
   function target(key){

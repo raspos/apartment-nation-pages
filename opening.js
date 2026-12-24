@@ -31,6 +31,16 @@ window.Opening=function(cover,queue,L,identity){
     if(!pinned())scrollTo(0,Math.round(cursor*height))
     queue()
   }
+  function finish(){
+    if(!auto)return
+    cursor=cinema.end
+    if(!pinned())step()
+    pause()
+    onFinish()
+  }
+  cinema.video.addEventListener('ended',()=>{
+    if(!glide&&cinema.video.ended)finish()
+  })
   function tick(time){
     if(!auto)return
     if(glide){
@@ -38,12 +48,16 @@ window.Opening=function(cover,queue,L,identity){
       const path=glide.q>4?regionalPull(glide.elapsed/glide.duration):smooth(0,glide.duration,glide.elapsed)
       cursor=glide.from+(glide.q-glide.from)*path
       last=time;step()
-      if(glide.elapsed>=glide.duration){pause();return}
+      if(glide.elapsed>=glide.duration){
+        if(glide.q===cinema.end)finish()
+        else pause()
+        return
+      }
     }else{
       const q=cinema.time()
       if(q===null){pause();return}
+      if(q>=cinema.end){finish();return}
       cursor=q;step()
-      if(cursor>=cinema.end){pause();onFinish();return}
     }
     frame=requestAnimationFrame(tick)
   }
