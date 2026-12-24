@@ -35,9 +35,9 @@
 <script defer src="viewer.js"></script>
 <script defer src="density.js"></script>
 <script defer src="survey.js"></script>
-<script defer src="cinema.js?v=flight2"></script>
+<script defer src="cinema.js?v=flight3"></script>
 <script defer src="pull.js"></script>
-<script defer src="opening.js?v=flight2"></script>
+<script defer src="opening.js?v=flight3"></script>
 <script defer src="sizes.js"></script>
 <script defer src="later.js"></script>
 <script defer src="documentary.js"></script>
@@ -56,10 +56,10 @@
 <script defer src="data/renewal.js"></script>
 <script defer src="renewal.js"></script>
 <script defer src="journal.js"></script>
-<script defer src="people-story.js?v=notes1"></script>
+<script defer src="people-story.js?v=flight3"></script>
 <script defer src="prices-story.js?v=notes1"></script>
-<script defer src="score.js?v=flight2"></script>
-<script defer src="playback.js?v=flight2"></script>
+<script defer src="score.js?v=flight3"></script>
+<script defer src="playback.js?v=flight3"></script>
 <script defer src="brewmentary.js"></script>
 <script defer src="data/seoul-stock.js"></script>
 <script defer src="data/seoul-bounds.js"></script>
@@ -69,7 +69,7 @@
 <script defer src="ahyeon.js?v=notes1"></script>
 <script defer src="seoul.js"></script>
 <script defer src="sources.js?v=notes1"></script>
-<script defer src="story.js?v=flight2"></script>
+<script defer src="story.js?v=flight3"></script>
 </head>
 <body class="filming">
 <a href="#comparison" class="skip" data-en="Skip to site comparison">단지 비교로 건너뛰기</a>
@@ -127,6 +127,16 @@
         <img src="art/take-4.webp" alt="">
       </picture>
       <video id="flight" playsinline webkit-playsinline muted preload="none" aria-hidden="true" data-wide="art/forward.mp4" data-tall="art/forward-portrait.mp4" data-phone="art/forward-phone.mp4"></video>
+      <script>
+      // Begin buffering the silent phone cut before the deferred data files finish.
+      if(/^https?:$/.test(location.protocol)&&!location.hash&&!window.captureFilm&&
+         matchMedia('(max-width:600px) and (max-aspect-ratio:94/100) and (prefers-reduced-motion:no-preference)').matches&&
+         (navigator.deviceMemory||8)>2&&(navigator.hardwareConcurrency||8)>2){
+        const video=document.getElementById('flight')
+        video.preload='auto'
+        video.src=video.dataset.phone
+      }
+      </script>
       <canvas id="etch" hidden></canvas>
     </div>
     <div class="vignette"></div>

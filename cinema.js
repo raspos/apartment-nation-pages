@@ -39,9 +39,16 @@ window.Cinema=function(root,queue){
     variant=key;failed=false;movie=false;latched=false;etched='';scrubbing=false
     etch.hidden=true
     video.classList.remove('active')
-    video.src=stream(key)
-    video.preload='auto'
-    video.load()
+    const src=stream(key)
+    // The mobile cut can already be loading while the chapter data parses.
+    if(video.getAttribute('src')!==src||video.error){
+      video.preload='auto'
+      video.src=src
+      video.load()
+    }else{
+      if(Number.isFinite(video.duration)&&video.duration>0)seconds=video.duration
+      latched=video.readyState>=2
+    }
   }
   function seek(){
     if(still||(movie&&!stepping)||failed||scrubbing||video.readyState<1||!Number.isFinite(video.duration))return
@@ -74,18 +81,23 @@ window.Cinema=function(root,queue){
   // Some WebViews restrict preload, so never wait indefinitely for progress.
   function ready(begin){
     const phone=video.dataset.phone&&video.getAttribute('src')===video.dataset.phone
-    const events=['canplay','progress','suspend']
+    const events=['canplay','canplaythrough','progress','suspend']
     // A gesture-gated WebView might never send canplay before play().
-    const deadline=setTimeout(finish,6500)
+    const deadline=setTimeout(finish,phone?2500:6500)
     function finish(){
       clearTimeout(deadline)
       for(const name of events)video.removeEventListener(name,check)
+      // If play() is refused before the first frame arrives, give the
+      // untouched cover one chance to start when that frame becomes usable.
+      if(!loaded())video.addEventListener('loadeddata',begin,{once:true})
       begin()
     }
     function check(){
       if(video.readyState<3)return
       const b=video.buffered
-      if(!phone||(b.length&&b.start(0)<=.1&&b.end(0)>=2.5))finish()
+      // WebKit can report HAVE_ENOUGH_DATA while exposing no time ranges.
+      // Keep the head start on browsers that actually report a buffer.
+      if(!phone||!b.length||(b.start(0)<=.1&&b.end(0)>=2.5))finish()
     }
     for(const name of events)video.addEventListener(name,check)
     check()
@@ -101,8 +113,9 @@ window.Cinema=function(root,queue){
     video.classList.add('active')
     video.play().catch(error=>{
       if(source!==generation||id!==attempt||!movie||video.ended)return
-      // Leave the button ready if autoplay needs a real user gesture.
-      if(error.name==='NotAllowedError'&&!retries){stop();queue();return}
+      // Only use frames the browser has already made available. If preload
+      // is also disabled a genuine user gesture is needed to open the stream.
+      if(error.name==='NotAllowedError'){useFrames();return}
       recover()
     })
   }
@@ -114,6 +127,9 @@ window.Cinema=function(root,queue){
       playNative()
       return
     }
+    useFrames()
+  }
+  function useFrames(){
     // Some in-app players reclaim the media session whenever audio plays.
     // If native retries fail, advance the same muted MP4 via the scrubber.
     // Keep just one seek in flight and never advance through missing data.
@@ -121,7 +137,7 @@ window.Cinema=function(root,queue){
     ++attempt
     stepping=true
     video.pause()
-    stepAt=lastChange
+    stepAt=performance.now()
     lastTime=video.currentTime
   }
   function time(){

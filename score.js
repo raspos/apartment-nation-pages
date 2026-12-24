@@ -91,7 +91,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     return sections[i]
   }
   function position(){
-    if(film.playing()&&!video.paused)return {time:video.currentTime,speed:1}
+    if(film.playing()&&(!video.paused||film.pinned()))return {time:video.currentTime,speed:1}
     const f=active()&&!still()&&frame()
     if(f&&f.to.tempo)return {
       time:f.to.music-(f.hold+f.travel-f.elapsed)*f.to.tempo,
@@ -111,7 +111,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     // initial offset before decoding the first sample, never during a swipe.
     if(id==='home'&&lead.readyState===0&&film.playing()){
       lead.addEventListener('loadedmetadata',()=>{
-        if(request===token&&film.playing()&&!video.paused)lead.currentTime=video.currentTime
+        if(request===token&&film.playing()&&(!video.paused||film.pinned()))lead.currentTime=video.currentTime
       },{once:true})
     }
     lead.currentTime=Math.max(0,time)

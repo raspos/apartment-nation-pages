@@ -108,10 +108,21 @@ window.Opening=function(cover,queue,L,identity){
     if(still||window.captureFilm||location.hash)return
     // Let the first decoded image reach the compositor before starting the
     // media clock. An offline copy may still be parsing fonts and posters.
-    const begin=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(!still&&!auto&&!document.hidden&&!touched&&!scrollY&&!location.hash)start()
-    }))
-    cinema.ready(begin)
+    // The host may preload a link in a hidden tab. Preserve the initial
+    // start until it is visible, never restart after a reader interaction.
+    let prepared=false
+    function begin(){
+      if(!prepared||document.hidden)return
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(document.hidden)return
+        document.removeEventListener('visibilitychange',begin)
+        removeEventListener('pageshow',begin)
+        if(!still&&!auto&&!touched&&Math.abs(scrollY)<1&&!location.hash)start()
+      }))
+    }
+    document.addEventListener('visibilitychange',begin)
+    addEventListener('pageshow',begin)
+    cinema.ready(()=>{prepared=true;begin()})
   }
   return {size,draw,pause,ready,go,start,pinned,playing:()=>auto,onEnd:fn=>{onFinish=fn},position:()=>auto?cursor:scrollY/height}
 }
