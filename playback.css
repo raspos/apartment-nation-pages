@@ -48,3 +48,34 @@ body:not(.filming) #lang{margin-left:1.05vw;padding-left:1.7vw}
  body:not(.filming) #lang{width:24px;min-width:24px}
  body:not(.filming) #source{width:18px}
 }
+
+/* Keep sound accessible while the opening hides the chapter controls. */
+#score-toggle{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:clamp(36px,2.7vw,90px);height:44px;color:#dce7ef;gap:.5em;
+ font:450 clamp(12px,.9vw,30px)/1.35 Pretendard,sans-serif
+}
+#score-toggle svg{width:clamp(17px,1.3vw,42px);height:auto;flex:none}
+#score-toggle[aria-pressed=true] .sound-off,#score-toggle[aria-pressed=false] .sound-on,
+body:not(.filming) #score-toggle span{display:none}
+#score-toggle:hover,#score-toggle:focus-visible{color:#ffdbb2}
+.filming #score-toggle{
+ position:fixed;right:3.8vw;bottom:max(4.4vh,env(safe-area-inset-bottom));
+ width:auto;height:clamp(44px,3.6vw,156px);color:white;
+ filter:drop-shadow(0 1px 4px #030609);white-space:nowrap
+}
+@media(max-width:940px){#score-toggle{width:28px}body:not(.filming) #lang{margin-left:0}}
+@media(max-width:760px),(max-aspect-ratio:94/100){
+ .filming #score-toggle{right:5.6vw;bottom:max(3.65vh,env(safe-area-inset-bottom))}
+ body:not(.filming) nav button{width:5.55vw}
+}
+@media(max-width:415px){
+ body:not(.filming) nav button{width:5.35vw}
+ #score-toggle{width:25px}
+}
+@media(max-width:359px){
+ body:not(.filming) nav button{width:5.05vw}
+ body:not(.filming) #guide{margin:0}
+ body:not(.filming) #guide button,#score-toggle{width:23px}
+ body:not(.filming) #guide #guide-rate{min-width:21px;width:21px}
+}

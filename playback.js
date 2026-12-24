@@ -25,47 +25,16 @@ window.GuidedReading=function(options){
   const title=2.66
   const idleMs=4000
   let waiting=false,idleFrame=0,lastInput=0,seconds=0,holding=false,expectedY=null
-  // Durations are in seconds. Evaluate layout at each cut so open notes, fonts
-  // and translated copy cannot accumulate position errors between chapters.
-  // The score follows the existing guide clock, including changes of speed
-  // and manual seeks. Browsers may require a tap before allowing sound.
-  const music=$('#closing-music'),sound=$('#score-toggle')
-  let enabled=true,attempt=0
-  music.volume=.9
-  function labelMusic(){
-    const on=enabled&&!music.paused
-    sound.setAttribute('aria-pressed',String(on))
-    const label=on?L('음악 끄기','Sound off'):L('음악 켜기','Sound on')
-    sound.setAttribute('aria-label',label)
-    sound.querySelector('span').textContent=label
-  }
-  function silence(){
-    attempt++
-    music.pause()
-    labelMusic()
-  }
-  function score(){
-    if(!enabled||!phase?.to.id.startsWith('ending-')||!running||still()||window.captureFilm)return
-    const clock=phase.to.at-phase.hold-phase.travel+phase.elapsed
-    music.playbackRate=speeds[speed]
-    if(!music.paused&&Math.abs(music.currentTime-clock)<.65)return
-    music.currentTime=Math.max(0,clock)
-    if(!music.paused)return
-    const id=++attempt
-    music.play().catch(()=>{
-      if(id===attempt){enabled=false;labelMusic()}
-    })
-  }
-  for(const name of ['play','pause','ended'])music.addEventListener(name,labelMusic)
-  sound.onclick=()=>{
-    if(!music.paused){enabled=false;silence();return}
-    enabled=true
-    if(still()){
-      music.playbackRate=1
-      music.play().catch(labelMusic)
-    }else if(!running)begin()
-    else score()
-  }
+  const score=DocumentaryScore({
+    L,film,still,active:()=>running,frame:()=>phase,rate:()=>speeds[speed],
+    resume:()=>scrollY<fixed()*(title-.006)?film.start(true):begin(false,false,true),
+    position:()=>{
+      const plan=sequence()
+      return plan.reduce((a,b)=>Math.abs(a.y-scrollY)<Math.abs(b.y-scrollY)?a:b).music
+    }
+  })
+  const sound=score.button
+  // Durations are in seconds. Re-evaluate layout after resizing or translating.
   function sequence(){
     const h=fixed(),max=limit(),plan=[]
     function mark(id,y,hold,travel=1,linear=false,at=null){
@@ -112,10 +81,10 @@ window.GuidedReading=function(options){
     page('plans','#plans',11)
     scene('people',8.6);scene('overlap',9.2,2.5)
     finale.stops(mark,max)
-    return plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4)
+    return score.align(plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4))
   }
   function translate(){
-    labelMusic()
+    score.label()
     const name=waiting?L('자동 재개 취소','Cancel automatic resume'):running?L('일시정지','Pause'):L('자동 재생','Play')
     toggle.querySelector('span').textContent=waiting?L(seconds+'초 후 재생','Resumes in '+seconds+'s'):name
     if(waiting)toggle.dataset.waiting='true'
@@ -139,7 +108,6 @@ window.GuidedReading=function(options){
   function closingArrival(){
     const distance=scrollY-finale.start()
     if(distance < -fixed()*.35){
-      if(!music.paused)silence()
       entered=false;return
     }
     if(distance < -1||entered||(!running&&phase))return
@@ -148,14 +116,14 @@ window.GuidedReading=function(options){
   }
   function cueEnd(){entered=false}
   function progress(t){ring.style.strokeDashoffset=String(100-100*t)}
-  function halt(){
-    if(!music.paused)silence()
+  function halt(keepScore=false){
+    if(!keepScore)score.pause()
     cancelAnimationFrame(raf);raf=0
     phase=null;expectedY=null
     if(running){running=false;translate()}
   }
-  function stop(){
-    halt()
+  function stop(keepScore=false){
+    halt(keepScore===true)
     cancelAnimationFrame(idleFrame);idleFrame=0
     if(waiting){waiting=false;translate();cover(scrollY/fixed())}
     progress(0)
@@ -165,10 +133,14 @@ window.GuidedReading=function(options){
   function activity(){
     if(waiting)lastInput=performance.now()
   }
+  let interrupted=null
   function suspend(){
     if(waiting){activity();return}
-    if(!running&&!film.playing())return
+    if(!running&&!film.playing()){score.pause();return}
     if(still()||modal()||document.hidden){stop();return}
+    // When a chart was inspected without moving the page, resume the same
+    // reading time, not the beginning or the end of the current paragraph.
+    interrupted=running&&phase?{id:phase.to.id,y:scrollY,left:phase.hold-phase.elapsed}:null
     halt();film.pause()
     waiting=true;seconds=idleMs/1000
     activity();translate();cover(scrollY/fixed())
@@ -204,7 +176,7 @@ window.GuidedReading=function(options){
     scrollTo({top:expectedY,behavior:'instant'})
     queue()
   }
-  function next(){
+  function next(starting=false){
     const current=scrollY,plan=sequence()
     const to=plan.find(s=>s.y>current+5)
     if(!to){stop();return}
@@ -213,7 +185,7 @@ window.GuidedReading=function(options){
     const fraction=Math.min(1,(to.y-current)/span)
     const hold=from&&Math.abs(from.y-current)<Math.max(6,.18*fixed())?from.hold:0
     phase={from:current,to,elapsed:0,hold,travel:still()?0:Math.max(.42,to.travel*fraction)}
-    score()
+    if(!starting)score.sync()
   }
   function tick(now){
     raf=0
@@ -239,18 +211,22 @@ window.GuidedReading=function(options){
     }
     if(phase)raf=requestAnimationFrame(tick)
   }
-  function begin(fromFilm=false,resuming=false){
+  function begin(fromFilm=false,resuming=false,withSound=false){
     if(document.hidden||modal())return
-    stop();pause();film.pause()
+    stop(fromFilm);pause();film.pause()
     if(limit()-scrollY<6){
       setPosition(0)
       if(!still()){film.start();return}
     }
     expectedY=scrollY;running=true;translate()
-    next()
+    next(true)
     if(phase){
-      if(resuming)phase.hold=0
-      else if(!fromFilm&&phase.hold)phase.hold=Math.min(phase.hold,1.15)
+      if(resuming){
+        const same=interrupted&&phase.to.id===interrupted.id&&Math.abs(scrollY-interrupted.y)<4
+        phase.hold=same?Math.max(0,interrupted.left):0
+      }
+      else if(!fromFilm&&!withSound&&phase.hold)phase.hold=Math.min(phase.hold,1.15)
+      score.sync()
       previous=performance.now();raf=requestAnimationFrame(tick)
     }
   }
@@ -263,7 +239,7 @@ window.GuidedReading=function(options){
   }
   film.onEnd(()=>{if(!still()&&!window.captureFilm)begin(true)})
   toggle.onclick=play
-  rate.onclick=()=>{activity();speed=(speed+1)%speeds.length;music.playbackRate=speeds[speed];translate()}
+  rate.onclick=()=>{activity();speed=(speed+1)%speeds.length;score.sync();translate()}
   // One intentional gesture crosses one visual beat. Native scrolling stays
   // available in overflowing copy, scrolling charts and all dialogs.
   function step(dir,origin=scrollY){

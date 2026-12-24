@@ -63,3 +63,8 @@ html[lang=en] #cover [data-issue]~.subtitle{max-width:min(25em,88vw)}
   .bm-credit{font-size:15px;margin-top:3.5svh}
   .bm-format{margin-top:.22em}
 }
+
+a.brand,.bm-credit a{color:inherit;text-decoration:none}
+a.brand{display:block;line-height:1.2;white-space:nowrap}
+.bm-credit:not([inert]) a{pointer-events:auto}
+a.brand:hover,.bm-credit a:hover,.bm-credit a:focus-visible{color:#ffdbb2}

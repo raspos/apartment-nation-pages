@@ -151,8 +151,7 @@ window.Documentary=function(map,sizes,models){
   // One interval per cut. Travel is linear in playback.js, so the same
   // exposure applies to scrolling, playback, pausing and seeking backwards.
   const shots=Array.from(closing.querySelectorAll('.end-title,.end-verse p,.bm-credit'))
-  const actions=Array.from(closing.querySelectorAll('footer button'))
-  const sound=id('score-toggle')
+  const actions=Array.from(closing.querySelectorAll('footer button,.bm-credit'))
   const timing=[3.45,6.95,6.95,7.35,6.65,13.5]
   const finale={
     start:()=>closing.offsetTop,
@@ -184,7 +183,6 @@ window.Documentary=function(map,sizes,models){
     shots.forEach((node,j)=>prop(node,'opacity',opacity(j).toFixed(4)))
     const credit=opacity(shots.length-1)
     prop(closing,'--credit',credit.toFixed(4))
-    if(sound.inert!==(credit>=.5))sound.inert=credit>=.5
     for(const b of actions)if(b.inert!==(credit<.5))b.inert=credit<.5
   }
   function tail(v,q,still,h){

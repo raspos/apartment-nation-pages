@@ -87,7 +87,7 @@
     job=requestAnimationFrame(advance)
   }
   for(const type of ['pointerdown','wheel','keydown','touchstart'])addEventListener(type,e=>{
-    if(!(e.target instanceof Node)||!el('play').contains(e.target))pause()
+    if(!e.target.closest?.('#score-toggle')&&(!(e.target instanceof Node)||!el('play').contains(e.target)))pause()
   },{passive:true})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
   scrub.oninput=()=>{pause();seek(+scrub.value)}

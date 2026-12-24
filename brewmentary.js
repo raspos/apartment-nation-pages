@@ -20,7 +20,11 @@ window.Brewmentary=function({title,alternate,studio,logo,credit}){
   studio.replaceChildren(word,edition)
   logo.replaceChildren(publisher,imprint())
   const production=span('production','A ')
-  production.append(span('word',publisher),' ',span('series',series))
+  const publisherLink=document.createElement('a')
+  publisherLink.className='bm-word'
+  publisherLink.textContent=publisher
+  credit.inert=true
+  production.append(publisherLink,' ',span('series',series))
   credit.replaceChildren(production,span('format','AI-native Interactive Documentary'))
 
   function language(lang){
@@ -28,7 +32,16 @@ window.Brewmentary=function({title,alternate,studio,logo,credit}){
     title.textContent=work[lang]
     alternate.lang=secondary
     alternate.textContent=secondary==='en'?work.en.toUpperCase():work.ko
-    logo.setAttribute('aria-label',publisher+' · '+(lang==='ko'?'브루멘터리':series)+' '+issue)
+    const home=lang==='ko'?'https://databrew.co.kr/':'https://databrew.co.kr/en/'
+    const label=lang==='ko'?'databrew 홈 (새 탭)':'databrew home (opens in new tab)'
+    for(const link of [logo,publisherLink]){
+      link.href=home
+      link.target='_blank'
+      link.rel='noopener'
+      link.title=label
+      link.setAttribute('aria-label',label)
+    }
+    logo.setAttribute('aria-label',label+' · '+(lang==='ko'?'브루멘터리':series)+' '+issue)
     return work[lang]+' · '+publisher
   }
 

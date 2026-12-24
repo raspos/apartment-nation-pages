@@ -57,6 +57,7 @@
 <script defer src="journal.js"></script>
 <script defer src="people-story.js"></script>
 <script defer src="prices-story.js"></script>
+<script defer src="score.js"></script>
 <script defer src="playback.js"></script>
 <script defer src="brewmentary.js"></script>
 <script defer src="data/seoul-stock.js"></script>
@@ -71,7 +72,7 @@
 <body class="filming">
 <a href="#comparison" class="skip" data-en="Skip to site comparison">단지 비교로 건너뛰기</a>
 <header>
-  <button class="brand" data-jump="home" aria-label="databrew">databrew</button>
+  <a class="brand" href="https://databrew.co.kr/" target="_blank" rel="noopener" aria-label="databrew 홈 (새 탭)">databrew</a>
   <button class="skip-film" data-jump="outline"><span data-en="Skip to map">지도 보기</span><svg viewBox="0 0 24 24"><path d="M5 7l13 12M7 19h11V8"/></svg></button>
   <nav aria-label="Chapters">
     <button data-jump="birth"><i>01</i> <span data-en="Birth">탄생</span></button>
@@ -89,6 +90,15 @@
     </button>
     <button type="button" id="guide-rate" aria-label="재생 속도">1×</button>
   </div>
+  <audio id="documentary-music" preload="none" src="art/apartment-nation.mp3"></audio>
+  <button type="button" id="score-toggle" aria-label="음악 켜기" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path class="sound-on" d="M15.5 9a4 4 0 010 6m3-9a8 8 0 010 12"/>
+      <path class="sound-off" d="M16 10l5 5m0-5l-5 5"/>
+    </svg>
+    <span>음악 켜기</span>
+  </button>
   <button id="lang" aria-label="English">EN</button>
   <button class="source" id="source" aria-label="자료와 방법"><svg viewBox="0 0 24 24"><path d="M3 5h6q2 0 3 2 1-2 3-2h6v14h-6q-2 0-3 1-1-1-3-1H3zM12 7v13"/></svg><span data-en="Method">자료와 방법</span></button>
   <div id="progress"></div>
@@ -456,15 +466,6 @@
       <source media="(max-aspect-ratio: 1/1)" srcset="art/afterglow-portrait.webp">
       <img src="art/afterglow.webp" loading="eager" decoding="async" alt="">
     </picture>
-    <audio id="closing-music" preload="none" src="art/next-city.mp3"></audio>
-    <button type="button" id="score-toggle" aria-label="음악 켜기" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3z"/>
-        <path class="sound-on" d="M15.5 9a4 4 0 010 6m3-9a8 8 0 010 12"/>
-        <path class="sound-off" d="M16 10l5 5m0-5l-5 5"/>
-      </svg>
-      <span>음악 켜기</span>
-    </button>
     <div class="end-title">
       <p class="kicker">EPILOGUE</p>
       <h2 id="end-heading" data-en="The next city">다음 세대의 도시</h2>

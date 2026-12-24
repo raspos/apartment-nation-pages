@@ -58,6 +58,7 @@ window.Opening=function(cover,queue,L,identity){
   next.onclick=()=>go(still||scrollY/height>2.535?4:cinema.end)
   for(const type of ['wheel','pointerdown','touchstart','keydown']){
     addEventListener(type,e=>{
+      if(type!=='wheel'&&e.target.closest?.('#score-toggle'))return
       touched=true
       if(auto&&(!(e.target instanceof Node)||!play.contains(e.target)||type==='wheel'||
           (type==='keydown'&&!['Enter',' '].includes(e.key))))pause()

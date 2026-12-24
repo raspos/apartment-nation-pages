@@ -156,13 +156,3 @@
  #comparison td,#comparison th{padding-block:.8vw}
  #model-type,.notes,#model-note,#density-next,#comparison footer button{font-size:.93vw}
 }
-
-#score-toggle{
-  position:absolute;left:var(--indent);bottom:max(env(safe-area-inset-bottom),3.4svh);
-  z-index:1;display:inline-flex;align-items:center;gap:.55em;color:#f2f5fa;
-  font:450 clamp(12px,1vw,22px)/1.4 Pretendard,sans-serif;
-  min-height:36px;opacity:calc(1 - var(--credit,0))
-}
-#score-toggle[aria-pressed=true] .sound-off,#score-toggle[aria-pressed=false] .sound-on{display:none}
-#score-toggle:hover,#score-toggle:focus-visible{color:#ffdbb2}
-@media(max-height:500px) and (orientation:landscape){#score-toggle{bottom:1.5svh}}
