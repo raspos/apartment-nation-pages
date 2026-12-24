@@ -104,6 +104,7 @@
     if(name==='home'&&location.hash)history.replaceState(null,'',location.href.split('#')[0])
     pause()
     film.pause()
+    if(name==='end')guide.cueEnd()
     const dest=locate(name)
     if(dest!==null){
       scrollTo({top:dest,behavior:reduce||lite||Math.abs((dest-scrollY)/height)>2.35?'instant':'smooth'})
@@ -134,6 +135,7 @@
   function scene(){
     scrollJob=0
     renderPosition(film.position())
+    guide.closingArrival()
   }
   if(window.captureFilm)window.renderFrame=renderPosition
   function renderPosition(q){
@@ -340,6 +342,7 @@
     const key=['atlas','mokdong','jgc'].includes(id)?'outline':id
     const dest=locate(key)??(Object.hasOwn(jump,key)?physical(jump[key])*stage.clientHeight:null)
     if(dest!=null){
+      if(key==='end')guide.cueEnd()
       film.pause();pause()
       scrollTo({top:dest,behavior:'instant'})
       queue()
@@ -347,7 +350,7 @@
   }
   addEventListener('hashchange',atlasLink)
   const guide=GuidedReading({
-    stage,film,L,pause,queue,still:()=>reduce||lite,
+    stage,film,L,pause,queue,finale:cut.finale,still:()=>reduce||lite,
     seek:key=>Object.hasOwn(jump,key)?physical(jump[key])*stage.clientHeight:locate(key,true)
   })
   translate();film.ready();atlasLink();const initialScroll=scrollY;document.fonts.ready.then(()=>{

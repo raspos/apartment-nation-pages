@@ -63,9 +63,7 @@
 .bottom-trail a{text-underline-offset:6px}
 header:not(.filming header) .edition{display:none}
 nav{gap:clamp(12px,1.7vw,44px)}
-#closing .deck{max-width:27em}
 #comparison{z-index:2}
-#closing h2{font-size:clamp(39px,4.6vw,154px)}
 @media(max-width:1160px){nav i{display:none}nav button[aria-current=true]{color:var(--accent)}}
 @media(max-width:930px){nav{gap:1.3vw}.source#source span{display:none}}
 @media(max-width:830px){
@@ -101,7 +99,6 @@ nav{gap:clamp(12px,1.7vw,44px)}
  .paper-chart svg.paired{max-height:34svh}
  .split-scroll{max-height:36svh}
  .split-scroll b,.split-head b{padding-right:4px}
- #closing h2{font-size:clamp(30px,8.6vw,60px)}
 }
 @media(max-height:675px) and (orientation:portrait),(max-height:565px) and (orientation:landscape){
  .money-box{padding-top:var(--head);padding-bottom:6px;row-gap:4px}
@@ -123,17 +120,6 @@ nav{gap:clamp(12px,1.7vw,44px)}
 
 #metre .metre-copy{opacity:calc(var(--engrave,0) * var(--depart,1))}
 #area-drawing{opacity:var(--depart,1)}
-#closing .closing-question{margin-top:1.3em;font-weight:550;color:#ffe0b4}
-#closing::before{background:linear-gradient(90deg,#04111bd4,#08121b30 75%),linear-gradient(transparent 60%,#061420d1)}
-@media(max-aspect-ratio:1/1){
- #closing .deck{font-size:clamp(14px,4vw,24px);line-height:1.68}
- #closing::before{background:linear-gradient(#05121dcc,#05121ca3 55%,#06142063 80%,#061420ef)}
-}
-@media(max-height:565px) and (orientation:landscape){
- #closing h2{font-size:28px}
- #closing .deck{font-size:13px;max-width:70%;line-height:1.4}
- #closing footer{padding:0}
-}
 #paradox-page,#choice-page{pointer-events:none}
 
 #outrun-page{background:radial-gradient(ellipse at 75% 80%,#1b3342,transparent 62%),#071320}

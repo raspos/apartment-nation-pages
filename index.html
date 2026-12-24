@@ -122,7 +122,7 @@
     <div class="hero-copy">
       <h1 data-issue="001" data-title-en="The Apartment Nation">아파트의 나라</h1>
       <b id="alt-title" lang="en"></b>
-      <p class="subtitle" data-en="How did a solution to a housing shortage become a measure of wealth?">주택난을 풀기 위해 지은 집은 어떻게 부의 격차를 가르는 자산이 됐을까.</p>
+      <p class="subtitle" data-en="How did apartments reshape our cities and wealth?">아파트는 도시와 부의 지도를 어떻게 바꿨나.</p>
     </div>
     <button id="film-play" aria-label="오프닝 재생"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
     <button class="scroll" data-film-pos="4" aria-label="데이터로 이동"><svg viewBox="0 0 24 48"><path d="M12 2v43m-6-7 6 7 6-7"/></svg></button>
@@ -451,27 +451,38 @@
 <section id="plans" class="su-spread"></section>
 <div id="outlook-track"><div id="outlook-stage"><section id="paradox-page" class="insert" inert></section></div></div>
 <section id="closing" class="later" aria-labelledby="end-heading">
-  <picture>
-    <source media="(max-aspect-ratio: 1/1)" srcset="art/afterglow-portrait.webp">
-    <img src="art/afterglow.webp" loading="eager" decoding="async" alt="">
-  </picture>
-  <div>
-    <p class="kicker">EPILOGUE</p>
-    <h2 id="end-heading" data-en="The next city">다음 세대의 도시</h2>
-      <div class="end-verse">
-        <p data-en="When homes were scarce, we built apartments.">집이 부족했던 나라에서 우리는 아파트를 지었다.</p>
-        <p data-en="We tore down old houses and built apartments.">낡은 집을 허물고 아파트를 지었다.</p>
-        <p data-en="We tore down old apartment blocks and built bigger ones.">낡은 아파트를 허물고 더 큰 아파트를 지었다.</p>
-        <p data-en="That’s how we reshaped our cities.">우리는 그렇게 도시를 바꿔왔다.</p>
-        <p class="closing-question" data-en="Over the next 50 years, what kind of city do we want to build?">앞으로 50년, 우리가 만들고 싶은 도시는 어떤 모습일까.</p>
-      </div>
-      <div class="bm-credit" lang="en"></div>
+  <div class="end-stage">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="art/afterglow-portrait.webp">
+      <img src="art/afterglow.webp" loading="eager" decoding="async" alt="">
+    </picture>
+    <audio id="closing-music" preload="none" src="art/next-city.mp3"></audio>
+    <button type="button" id="score-toggle" aria-label="음악 켜기" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="sound-on" d="M15.5 9a4 4 0 010 6m3-9a8 8 0 010 12"/>
+        <path class="sound-off" d="M16 10l5 5m0-5l-5 5"/>
+      </svg>
+      <span>음악 켜기</span>
+    </button>
+    <div class="end-title">
+      <p class="kicker">EPILOGUE</p>
+      <h2 id="end-heading" data-en="The next city">다음 세대의 도시</h2>
+    </div>
+    <div class="end-verse">
+      <p data-en="When homes were scarce, we built apartments.">집이 부족했던 나라에서 우리는 아파트를 지었다.</p>
+      <p data-en="We tore down old houses and built apartments.">낡은 집을 허물고 아파트를 지었다.</p>
+      <p data-en="We tore down old apartment blocks and built bigger ones.">낡은 아파트를 허물고 더 큰 아파트를 지었다.</p>
+      <p data-en="That’s how we reshaped our cities.">우리는 그렇게 도시를 바꿔왔다.</p>
+      <p class="closing-question" data-en="<span>Over the next 50 years,</span> what kind of city do we want to build?"><span>앞으로 50년,</span> 우리가 만들고 싶은 도시는 어떤 모습일까.</p>
+    </div>
+    <div class="bm-credit" lang="en"></div>
+    <footer>
+      <button class="source" data-en="Sources and methods" inert>자료와 방법</button>
+      <span data-en="AI illustration">AI로 재구성한 풍경</span>
+      <button data-jump="home" data-en="Back to top ↑" inert>맨 위로 ↑</button>
+    </footer>
   </div>
-  <footer>
-    <button class="source" data-en="Sources and methods">자료와 방법</button>
-    <span data-en="AI illustration">AI로 재구성한 풍경</span>
-    <button data-jump="home" data-en="Back to top ↑">맨 위로 ↑</button>
-  </footer>
 </section>
 </main>
 <dialog id="method" aria-labelledby="method-title">

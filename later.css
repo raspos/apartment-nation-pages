@@ -45,11 +45,6 @@
 #age-steps button{font-size:clamp(13px,1vw,20px);min-height:36px}
 #age-steps button:first-child{text-align:left}
 #age-steps button:last-child{text-align:right}
-#closing{min-height:var(--vh);display:grid;grid-template-rows:1fr auto;align-items:center;padding:var(--head) var(--indent) 0}
-#closing picture,#closing img,#closing::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#closing::before{content:"";z-index:-1;background:linear-gradient(90deg,#04111baf,transparent 74%),linear-gradient(transparent 66%,#061420d1)}
-#closing h2{font-size:clamp(42px,5vw,154px)}
-#closing .deck{color:#e3eaf0;max-width:30em}
 #closing footer{width:100%;max-width:none;color:#ecf1f6}
 #closing footer span{font-size:.93em;color:#c1ccd4}
 #closing footer button{font-size:inherit}
@@ -70,11 +65,6 @@
  .age-stat{font-size:clamp(30px,8.8vw,58px);margin-top:.28em}
  #age-year{margin-top:.35em}
  #age-steps button{min-height:30px}
- #closing{align-items:start;padding-top:calc(var(--head) + 8svh)}
- #closing h2{font-size:clamp(32px,9vw,82px);margin:.45em 0}
- #closing .deck br{display:none}
- #closing .deck{font-size:clamp(16px,4.1vw,24px);line-height:1.75}
- #closing::before{background:linear-gradient(#06132078,transparent 68%,#061420ee)}
 }
 @media(max-width:374px),(max-height:685px) and (orientation:portrait){
  .later .deck{font-size:13px;line-height:1.4}

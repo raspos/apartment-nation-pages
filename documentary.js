@@ -148,15 +148,53 @@ window.Documentary=function(map,sizes,models){
       if(lastPlate!==t){models.scroll(t);lastPlate=t}
     }
   }
+  // One interval per cut. Travel is linear in playback.js, so the same
+  // exposure applies to scrolling, playback, pausing and seeking backwards.
+  const shots=Array.from(closing.querySelectorAll('.end-title,.end-verse p,.bm-credit'))
+  const actions=Array.from(closing.querySelectorAll('footer button'))
+  const sound=id('score-toggle')
+  const timing=[3.45,6.95,6.95,7.35,6.65,13.5]
+  const finale={
+    start:()=>closing.offsetTop,
+    stops(mark,max){
+      const y=closing.offsetTop,step=(max-y)/timing.length
+      let at=1.25
+      mark('end',y,at,1.65)
+      timing.forEach((seconds,i)=>{
+        at+=seconds
+        mark('ending-'+(i+1),y+step*(i+1),0,seconds,true,at)
+      })
+    }
+  }
+  function closingFrame(still,h){
+    const y=scrollY-closing.offsetTop
+    if(y < -h)return
+    const p=timing.length*clamp(y/Math.max(1,closing.offsetHeight-innerHeight))
+    const i=Math.min(timing.length-1,Math.floor(p))
+    const remaining=(1+i-p)*timing[i]
+    // The intervening silence is visual. There is never a double exposure of type.
+    const last=i===timing.length-1
+    const out=last?4.1:3.45,after=last?2.35:2
+    const opacity=j=>{
+      if(still)return +(j===Math.round(p))
+      if(j===i)return ramp(remaining,after,out)*(i===0?ramp(y/h,-.75,-.06):1)
+      if(j===i+1)return 1-ramp(remaining,0,last?1.8:1.6)
+      return 0
+    }
+    shots.forEach((node,j)=>prop(node,'opacity',opacity(j).toFixed(4)))
+    const credit=opacity(shots.length-1)
+    prop(closing,'--credit',credit.toFixed(4))
+    if(sound.inert!==(credit>=.5))sound.inert=credit>=.5
+    for(const b of actions)if(b.inert!==(credit<.5))b.inert=credit<.5
+  }
   function tail(v,q,still,h){
     const entry=still?+(v<1.13):1-ramp(v,.95,1.87)
     expose(altitude,entry)
     if(entry>0)prop(altitude,'--up',still?0:ramp(v,.28,1.12))
     prop(high,'--build',still?1:ramp(v,1.06,1.88))
     prop(regional,'--night',still?1:ramp(q,-.84,-.05))
-    const fromBottom=(scrollY-closing.offsetTop)/h
-    prop(closing,'--last',still?1:ramp(fromBottom,-.86,-.08))
+    closingFrame(still,h)
     high.inert=entry>.5
   }
-  return {front,tail}
+  return {front,tail,finale}
 }

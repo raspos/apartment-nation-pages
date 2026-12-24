@@ -1,7 +1,7 @@
 // A single playhead moves the document. All graphics still read native scrollY.
 window.GuidedReading=function(options){
   'use strict'
-  const {stage,film,L,pause,queue,still,seek}=options
+  const {stage,film,L,pause,queue,still,seek,finale}=options
   const $=q=>document.querySelector(q)
   const toggle=$('#guide-toggle'),rate=$('#guide-rate'),ring=$('#guide-progress')
   const wheelPref=$('#guided-wheel'),bar=$('#guide')
@@ -11,7 +11,7 @@ window.GuidedReading=function(options){
   const fixed=()=>stage.clientHeight
   const cssTop=e=>scrollY+e.getBoundingClientRect().top
   const modal=()=>!!$('dialog[open]')
-  const inside=target=>target instanceof Element&&bar.contains(target)
+  const inside=target=>target instanceof Element&&(bar.contains(target)||sound.contains(target))
   // Controls are rebuilt on language changes. Delegate events so newly
   // rendered charts and their keyboard controls inherit the same idle timer.
   const chartSelector=[
@@ -27,11 +27,50 @@ window.GuidedReading=function(options){
   let waiting=false,idleFrame=0,lastInput=0,seconds=0,holding=false,expectedY=null
   // Durations are in seconds. Evaluate layout at each cut so open notes, fonts
   // and translated copy cannot accumulate position errors between chapters.
+  // The score follows the existing guide clock, including changes of speed
+  // and manual seeks. Browsers may require a tap before allowing sound.
+  const music=$('#closing-music'),sound=$('#score-toggle')
+  let enabled=true,attempt=0
+  music.volume=.9
+  function labelMusic(){
+    const on=enabled&&!music.paused
+    sound.setAttribute('aria-pressed',String(on))
+    const label=on?L('음악 끄기','Sound off'):L('음악 켜기','Sound on')
+    sound.setAttribute('aria-label',label)
+    sound.querySelector('span').textContent=label
+  }
+  function silence(){
+    attempt++
+    music.pause()
+    labelMusic()
+  }
+  function score(){
+    if(!enabled||!phase?.to.id.startsWith('ending-')||!running||still()||window.captureFilm)return
+    const clock=phase.to.at-phase.hold-phase.travel+phase.elapsed
+    music.playbackRate=speeds[speed]
+    if(!music.paused&&Math.abs(music.currentTime-clock)<.65)return
+    music.currentTime=Math.max(0,clock)
+    if(!music.paused)return
+    const id=++attempt
+    music.play().catch(()=>{
+      if(id===attempt){enabled=false;labelMusic()}
+    })
+  }
+  for(const name of ['play','pause','ended'])music.addEventListener(name,labelMusic)
+  sound.onclick=()=>{
+    if(!music.paused){enabled=false;silence();return}
+    enabled=true
+    if(still()){
+      music.playbackRate=1
+      music.play().catch(labelMusic)
+    }else if(!running)begin()
+    else score()
+  }
   function sequence(){
     const h=fixed(),max=limit(),plan=[]
-    function mark(id,y,hold,travel=1,linear=false){
+    function mark(id,y,hold,travel=1,linear=false,at=null){
       if(!Number.isFinite(y))return
-      plan.push({id,y:Math.round(Math.min(max,Math.max(0,y))),hold,travel,linear})
+      plan.push({id,y:Math.round(Math.min(max,Math.max(0,y))),hold,travel,linear,at})
     }
     const scene=(id,hold,travel,straight)=>mark(id,seek(id),hold,travel,straight)
     function page(id,selector,hold,travel=1){
@@ -72,10 +111,11 @@ window.GuidedReading=function(options){
     page('renewal','.rn-garak',9.7);page('incheon','.rn-incheon',9.3)
     page('plans','#plans',11)
     scene('people',8.6);scene('overlap',9.2,2.5)
-    mark('end',max,0,1.5)
+    finale.stops(mark,max)
     return plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4)
   }
   function translate(){
+    labelMusic()
     const name=waiting?L('자동 재개 취소','Cancel automatic resume'):running?L('일시정지','Pause'):L('자동 재생','Play')
     toggle.querySelector('span').textContent=waiting?L(seconds+'초 후 재생','Resumes in '+seconds+'s'):name
     if(waiting)toggle.dataset.waiting='true'
@@ -93,8 +133,23 @@ window.GuidedReading=function(options){
     const visible=waiting||q>=title-.006||still()
     if(bar.hidden===visible)bar.hidden=!visible
   }
+  // A reader arriving manually can sit back for the ending. Never restart
+  // a paused cut, or override a 4-second interruption, reduced motion or a seek.
+  let entered=false
+  function closingArrival(){
+    const distance=scrollY-finale.start()
+    if(distance < -fixed()*.35){
+      if(!music.paused)silence()
+      entered=false;return
+    }
+    if(distance < -1||entered||(!running&&phase))return
+    entered=true
+    if(distance<fixed()*.95&&!running&&!waiting&&!still()&&!window.captureFilm)begin()
+  }
+  function cueEnd(){entered=false}
   function progress(t){ring.style.strokeDashoffset=String(100-100*t)}
   function halt(){
+    if(!music.paused)silence()
     cancelAnimationFrame(raf);raf=0
     phase=null;expectedY=null
     if(running){running=false;translate()}
@@ -158,6 +213,7 @@ window.GuidedReading=function(options){
     const fraction=Math.min(1,(to.y-current)/span)
     const hold=from&&Math.abs(from.y-current)<Math.max(6,.18*fixed())?from.hold:0
     phase={from:current,to,elapsed:0,hold,travel:still()?0:Math.max(.42,to.travel*fraction)}
+    score()
   }
   function tick(now){
     raf=0
@@ -207,11 +263,16 @@ window.GuidedReading=function(options){
   }
   film.onEnd(()=>{if(!still()&&!window.captureFilm)begin(true)})
   toggle.onclick=play
-  rate.onclick=()=>{activity();speed=(speed+1)%speeds.length;translate()}
+  rate.onclick=()=>{activity();speed=(speed+1)%speeds.length;music.playbackRate=speeds[speed];translate()}
   // One intentional gesture crosses one visual beat. Native scrolling stays
   // available in overflowing copy, scrolling charts and all dialogs.
   function step(dir,origin=scrollY){
     const plan=sequence(),eps=Math.max(6,Math.min(96,fixed()*.105))
+    // Under reduced motion a half-completed dissolve already displays its nearer line.
+    if(still()&&origin>=finale.start()){
+      const nearest=plan.reduce((a,b)=>Math.abs(b.y-origin)<Math.abs(a.y-origin)?b:a)
+      origin=nearest.y
+    }
     const to=dir>0?plan.find(a=>a.y>origin+eps)||plan.find(a=>a.y>origin+5):plan.reverse().find(a=>a.y<origin-eps)||plan.find(a=>a.y<origin-5)
     if(!to)return false
     suspend();halt();pause();film.pause()
@@ -347,5 +408,5 @@ window.GuidedReading=function(options){
     if(still()){stop();return}
     next()
   })
-  return {stop,translate,cover,chartTarget}
+  return {stop,translate,cover,chartTarget,closingArrival,cueEnd}
 }
