@@ -23,7 +23,9 @@
   const topOf=node=>node.getBoundingClientRect().top+scrollY
   const locate=(key,preview=false)=>{
     switch(key){
-      case 'birth':case 'living':return topOf(el(key))
+      case 'birth':case 'living':case 'stock':case 'estates':case 'plans':case 'alley':return topOf(el(key))
+      case 'streets':return topOf(el('alley'))+height*2
+      case 'blocks':return topOf(el('alley'))+height*3
       case 'centers':return (base(15.71)+.47)*height
       case 'radius':return (base(15.71)+3.32)*height
       case 'people':return topOf(outlook)+.36*height
@@ -38,7 +40,13 @@
     el('track').style.height=(23.95+stretch)*h+'px'
     birth.style.top=9.57*h+'px'
   }
-  const film=Opening(cover,queue,L)
+  const identity=Brewmentary({
+    title:cover.querySelector('h1'),alternate:el('alt-title'),
+    studio:cover.querySelector('.bm-studio'),logo:document.querySelector('header .brand'),
+    credit:el('closing').querySelector('.bm-credit')
+  })
+  const film=Opening(cover,queue,L,identity)
+  const seoul=SeoulStory(jumpTo)
   const n=x=>x.toLocaleString('en-US')
   const clamp=p=>Math.min(1,Math.max(0,p))
   const smooth=p=>clamp(p)**2*(3-2*clamp(p))
@@ -165,17 +173,18 @@
     const activeCenter=showInterlude(centers,centerProgress)
     if(centerProgress>=0&&centerProgress<=1)compass(centerProgress,en,still)
     const mid=money.frame(en,still,lite)
+    seoul.draw(height,still)
     const end=path>14?later.frame(en,still,lite):null
     const after=topOf(outlook)-scrollY<height*.48
     const inBirth=raw>=9.07&&raw<=10.43+stretch
-    const section=after?'epilogue':mid|| (inBirth?'birth':activeCenter?'centers':el('regions').getBoundingClientRect().top<height*.48?'age':el('living').getBoundingClientRect().top<height*.48?'living':end)
+    const section=after?'epilogue':mid|| (inBirth?(el('stock').getBoundingClientRect().top<height*.48?'stock':'birth'):activeCenter?'centers':el('regions').getBoundingClientRect().top<height*.48?'age':el('living').getBoundingClientRect().top<height*.48?'living':end)
     const k=section|| (scaleVisible?'scale':p<-.425?'home':p<.70?'site':!growth?'outline':path<14.04?'time':'compare')
     el('progress').style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'
     if(chapter!==k){
       chapter=k
       document.body.classList.toggle('filming',k==='home')
       document.querySelector('header').classList.toggle('solid',k==='compare'||!!section)
-      const active=({rise:'compare',centers:'time'})[k]||k
+    const active=({rise:'compare',centers:'time',stock:'time'})[k]||k
       all('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.jump===active)))
       cover.inert=k!=='home';hero.inert=k!=='site';atlas.inert=k==='home'||k==='site'||k==='compare'||!!section||scaleVisible
       el('out-copy').inert=k!=='outline';el('time-copy').inert=el('timeline').inert=k!=='time'
@@ -251,15 +260,14 @@
   function translate(){
     guide.translate()
     document.documentElement.lang=en?'en':'ko'
-    document.title=L('아파트의 나라','The Apartment Nation')+' · databrew'
+    document.title=identity.language(document.documentElement.lang)
     translations.forEach(([e,k,eng])=>{e.innerHTML=L(k,eng)})
     el('lang').textContent=L('EN','한글')
     for(const [id,ko,eng] of [['lang','English','한국어'],['source','자료와 방법','Sources and methods'],['plus','지도 확대','Zoom in'],['minus','지도 축소','Zoom out'],['reset','시점 초기화','Reset view'],['scrub','사용승인 연도','Approval year'],['towers','서울 송파구 헬리오시티 주거동 모형. 84개 동 중 한 동은 외곽선만 표시.','Helio City, Seoul. Of 84 buildings, one lacks a height.'],['views','비교 방식','Comparison mode'],['close','닫기','Close']])el(id).setAttribute('aria-label',L(ko,eng))
-    el('alt-title').lang=en?'ko':'en'
     const plates=cover.querySelector('.plates')
     if(!plates.dataset.ko)plates.dataset.ko=plates.getAttribute('aria-label')
     plates.setAttribute('aria-label',L(plates.dataset.ko,'An AI-generated aerial film in black and white. The view lifts smoothly from an overhead view of roofs to apartment blocks extending to the mountains.'))
-    BirthStory(en);LivingStory(en);RenewalStory(en)
+    BirthStory(en);LivingStory(en);RenewalStory(en);seoul.translate(en)
     renderMethod()
     playIcon();models.render(en,!reduce);chapter='';size()
   }
@@ -298,7 +306,8 @@
       'The older case uses CCEJ figures, the two Seoul cases use published building register extracts. Coverage divides footprint area by site area. FAR divides qualifying floor area by site area. Homes per hectare equal registered units × 10,000 / land area in m².'),[5,6,7]]
     ]
     el('methods').innerHTML=sections.map(([heading,copy,ids])=>'<details><summary>'+heading+'</summary><p>'+copy+'</p><p>'+ids.map(i=>sources[i]).join(' · ')+'</p></details>').join('')+
-    '<details><summary>'+L('기록과 출처','Archives and sources')+'</summary>'+Journal.sources(en,link)+
+      seoul.sources(link)+
+      '<details><summary>'+L('기록과 출처','Archives and sources')+'</summary>'+Journal.sources(en,link)+
     '<p>'+L('행정동 경계 · 통계청 SGIS · vuski/admdongkor · 공공누리 1유형','Boundaries · Statistics Korea SGIS · vuski/admdongkor · KOGL 1')+'</p></details>'
   }
   el('reduce').checked=reduce;el('lite').checked=lite
@@ -313,7 +322,7 @@
   el('close').onclick=()=>el('method').close()
   el('method').onclick=e=>{if(e.target===el('method')&&!(e.offsetX>0&&e.offsetX<el('method').clientWidth&&e.offsetY>0&&e.offsetY<el('method').scrollHeight))el('method').close()}
   el('lang').onclick=()=>{
-    const entries=all('#birth,.chapter-spread,#living,#renewal,#outlook-track,#closing,.money-box,#regions,#comparison,#vertical-sequence')
+    const entries=all('.br-chapter,#stock,.chapter-spread,#living,#renewal,#outlook-track,#closing,.money-box,#regions,#comparison,#vertical-sequence,#estates,#alley,#plans')
     const target=entries.find(e=>{const b=e.getBoundingClientRect();return b.top<=height*.42&&b.bottom>height*.42})
     const start=target&&!target.matches('.money-box')?topOf(target):scrollY
     const before=stretch

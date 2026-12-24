@@ -1,5 +1,5 @@
 // One playhead for the native film, keyboard, touch, and camera flight.
-window.Opening=function(cover,queue,L){
+window.Opening=function(cover,queue,L,identity){
   const find=s=>cover.querySelector(s)
   const cinema=Cinema(find('.plates'),queue),copy=find('.hero-copy'),shade=find('.vignette')
   const play=find('#film-play'),next=find('.scroll')
@@ -79,6 +79,7 @@ window.Opening=function(cover,queue,L){
     const title=still?1:smooth(2.535,2.637,q)*(1-smooth(2.76,3.075,q))
     const ink=still?0:smooth(2.94,3.32,q)
     cinema.draw(q,ink)
+    identity.frame(q/cinema.end,still)
     play.hidden=still||cinema.unavailable()
     copy.style.opacity=title;shade.style.opacity=title
     const details=still?1:smooth(2.576,2.659,q)

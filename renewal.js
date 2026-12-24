@@ -70,9 +70,9 @@ window.RenewalStory=(function(){
         <p class="rn-aside">${phase}</p>
         <p class="rn-meta">${foot([4])}</p>
       </figure>
-      <footer><a href="Price-Methods.html#renewal" target="_blank" rel="noopener">${L('자료와 방법','Sources and methods')} ↗</a><button type="button">${L('다음 세대의 도시 ↓','The next city ↓')}</button></footer>
+      <footer><a href="Price-Methods.html#renewal" target="_blank" rel="noopener">${L('자료와 방법','Sources and methods')} ↗</a><button type="button">${L('서울의 정비구역 ↓','Seoul’s project map ↓')}</button></footer>
     </article>`
-    target.querySelector('footer button').onclick=()=>{location.hash='people'}
+    target.querySelector('footer button').onclick=()=>{location.hash='plans'}
     const canvas=target.querySelector('canvas'),blocks=FOOTPRINTS.A10025850
     if(observer)observer.disconnect()
     function paint(){

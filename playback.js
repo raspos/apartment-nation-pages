@@ -18,7 +18,7 @@ window.GuidedReading=function(options){
     'main canvas:not(#etch,#towers)', 'main select','main input[type=range]',
     '#atlas .tools','#timeline','.size-steps','.pp-switch',
     '.geo-years','.geo-mode','#views','#eras','.lv-toolbar','.money-tools',
-    '.paper-chart','#age-threshold','#age-steps'
+    '.paper-chart','#age-threshold','#age-steps','.su-graphic','.alley-controls'
   ].join(',')
   const chartTarget=target=>target instanceof Element&&!!target.closest(chartSelector)
   const canCheckPicker=window.CSS?.supports?.('selector(select:open)')
@@ -51,12 +51,17 @@ window.GuidedReading=function(options){
     scene('site',4.8,2.6);scene('outline',6.3,2.1)
     scene('scale',4.7,1.6);scene('homes',5.7,1.45);scene('choice',8.8)
     page('birth','.br-gap',9.2);page('record','.br-record',7.6);page('supply','.br-rise',9.4)
+    page('stock','#stock',10)
     scene('rewind',3.4,1.65);scene('time',2.5,1.65)
     const time=seek('time')
     mark('expansion',time+3.65*h,3.9,13.5,true)
     scene('centers',3.6,1.3);scene('radius',5.7,7.2,true)
     mark('land',seek('land')+.30*h,3.7,2.55)
     page('compare','#comparison',8.8,1.55)
+    page('estates','#estates',10)
+    scene('alley',6,1.4);mark('lane',seek('alley')+h,6.8,2.1)
+    mark('clearance',seek('alley')+1.44*h,2.3,1.3)
+    scene('streets',7.5,2);scene('blocks',7.5,3.5,true)
     scene('height-cut',3.3);scene('rise',6.6,2.35)
     page('living','#living .lv-stage',6.4);page('parking','.lv-parking',8.7);page('sale','.lv-sale',8.9)
     scene('price',5.7,1.3);scene('today',5,3.85);scene('seoul',3.4,1.8);scene('gangnam',4.2,1.85)
@@ -65,6 +70,7 @@ window.GuidedReading=function(options){
     scene('budget',9.7);page('wealth','#wealth-page',9.1);page('old-price','#age-price',8.9)
     scene('age',5.8);scene('half',6.2,3.45,true);scene('future',4.3,3.45,true)
     page('renewal','.rn-garak',9.7);page('incheon','.rn-incheon',9.3)
+    page('plans','#plans',11)
     scene('people',8.6);scene('overlap',9.2,2.5)
     mark('end',max,0,1.5)
     return plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4)

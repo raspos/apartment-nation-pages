@@ -1,0 +1,65 @@
+/* Series identity. Use the film's existing typefaces and neutral palette. */
+.bm-word{font:800 1em/1 Pretendard,sans-serif;letter-spacing:-.064em}
+.bm-series{
+  font:560 1em/1.35 Pretendard,sans-serif;letter-spacing:.24em;
+  white-space:nowrap;font-variant-numeric:tabular-nums
+}
+.bm-issue{font-weight:440;letter-spacing:.14em;margin-left:.18em}
+.bm-studio{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding-bottom:5svh;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 46% 42% at 50% 48%,#01050994,#04060a38 54%,transparent);
+  color:#fffdfa;text-shadow:0 2px 18px #020407a6
+}
+.bm-studio .bm-word{font-size:clamp(42px,min(4.35vw,9svh),175px);margin-right:.05em}
+.bm-studio .bm-series{
+  font-size:clamp(12px,min(1.03vw,2.25svh),42px);letter-spacing:.32em;
+  padding-left:.32em;margin-top:1.05em
+}
+.bm-studio .bm-issue{color:#fae4c8}
+.brand .bm-series{display:none}
+.filming .brand{opacity:var(--bm-reveal,0);text-align:left;white-space:nowrap}
+.filming .brand:is(:focus-visible,:hover){opacity:1}
+.filming .brand .bm-series{
+  display:block;font-size:clamp(9px,.6vw,26px);line-height:1.15;
+  margin:.55em 0 0 .06em;letter-spacing:.17em;text-shadow:0 1px 7px #030609d1
+}
+.filming .brand .bm-issue{letter-spacing:.09em}
+#cover .hero-copy:has([data-issue]){top:52%}
+#cover h1[data-issue]{margin:0 0 .16em}
+#cover:lang(ko) h1[data-issue]{text-indent:-.074em}
+#cover [data-issue]+#alt-title{margin-inline:0;padding-left:.5em}
+html[lang=en] #cover [data-issue]+#alt-title{padding-left:.31em}
+#cover [data-issue]~.subtitle{margin-top:clamp(22px,4.8svh,120px);max-width:min(34em,88vw)}
+html[lang=en] #cover [data-issue]~.subtitle{max-width:min(25em,88vw)}
+.bm-credit{
+  display:flex;flex-direction:column;align-items:flex-start;
+  margin-top:clamp(32px,6svh,120px);color:#fffaf2;
+  font-size:clamp(16px,1.26vw,52px);text-shadow:0 2px 12px #030609a6;
+  opacity:clamp(0,calc(var(--last,1)*2.5 - 1.5),1)
+}
+.bm-production{font:italic .82em/1.5 Georgia,serif;white-space:nowrap}
+.bm-production .bm-word{font-size:1.22em;margin:0 .18em 0 .03em}
+.bm-production .bm-series{font-size:.74em;letter-spacing:.19em}
+.bm-format{margin-top:.58em;font:400 .72em/1.4 Pretendard,sans-serif;letter-spacing:.046em;color:#d7e1e7}
+@media(max-aspect-ratio:94/100){
+  .bm-studio{background:radial-gradient(ellipse 80% 29% at 50% 48%,#01050999,#04060a3b 58%,transparent)}
+  .bm-studio .bm-word{font-size:11vw}
+  .bm-studio .bm-series{font-size:clamp(10px,2.78vw,24px)}
+  #cover .hero-copy:has([data-issue]){top:48%}
+  #cover h1[data-issue]{margin-bottom:.27em}
+  #cover:lang(ko) [data-issue]+#alt-title{padding-left:.36em}
+  #cover [data-issue]~.subtitle{margin-top:3.65svh;max-width:83vw}
+  html[lang=en] #cover [data-issue]~.subtitle{max-width:min(18em,85vw)}
+  .bm-credit{font-size:clamp(16px,4.35vw,27px);margin-top:6svh}
+}
+@media(max-width:374px),(max-height:680px) and (orientation:portrait){
+  .filming .brand .bm-series{font-size:8px;letter-spacing:.12em}
+  .bm-credit{margin-top:3.5svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .filming .brand .bm-series{font-size:8px;margin-top:.3em}
+  #cover [data-issue]~.subtitle{margin-top:3svh}
+  .bm-credit{font-size:15px;margin-top:3.5svh}
+  .bm-format{margin-top:.22em}
+}

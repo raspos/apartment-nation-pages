@@ -78,5 +78,5 @@ window.BirthStory=function(english=false){
     '<div class="br-small">'+L('수도권에 사는 인구 비중은 1970년 '+capital[0][1]+'%에서 2000년 '+capital[3][1]+'%로 늘었다.',
     'The capital region’s share of Korea’s population rose from '+capital[0][1]+'% in 1970 to '+capital[3][1]+'% in 2000.')+'</div>'+
     table(L('유형별 주택 수','Dwelling counts by type'),L(['서울','전체','아파트','기타 합계'],['Seoul','All','Apartments','Other']),mix.map(([y,h,a])=>[y,h,a,h-a]),L('당시 다가구주택은 한 동을 한 채로 셌다.','The census counted each single-owner multi-household house as one dwelling.'))+
-    '</figure><aside class="br-foot"><span>'+[link(2,'주택총조사','Housing census'),link(7,'수도권 인구','Population'),link(8,'공급 대책','Housing'),link(9,'1기 신도시','New towns')].join('　')+'</span><a class="br-next" href="#time">'+L('02　팽창 ↓','02　Expansion ↓')+'</a></aside></article>'
+    '</figure><aside class="br-foot"><span>'+[link(2,'주택총조사','Housing census'),link(7,'수도권 인구','Population'),link(8,'공급 대책','Housing'),link(9,'1기 신도시','New towns')].join('　')+'</span><a class="br-next" href="#stock">'+L('02　팽창 ↓','02　Expansion ↓')+'</a></aside></article>'
 }

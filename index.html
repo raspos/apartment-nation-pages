@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="renewal.css">
 <link rel="stylesheet" href="journal.css">
 <link rel="stylesheet" href="playback.css">
+<link rel="stylesheet" href="brewmentary.css">
+<link rel="stylesheet" href="seoul.css">
 <script defer src="data/footprints.js"></script>
 <script defer src="data/city.js"></script>
 <script defer src="architecture.js"></script>
@@ -56,13 +58,20 @@
 <script defer src="people-story.js"></script>
 <script defer src="prices-story.js"></script>
 <script defer src="playback.js"></script>
+<script defer src="brewmentary.js"></script>
+<script defer src="data/seoul-stock.js"></script>
+<script defer src="data/seoul-bounds.js"></script>
+<script defer src="data/seoul-plans.js"></script>
+<script defer src="data/parcels.js"></script>
+<script defer src="data/ahyeon.js"></script>
+<script defer src="ahyeon.js"></script>
+<script defer src="seoul.js"></script>
 <script defer src="story.js"></script>
 </head>
 <body class="filming">
 <a href="#comparison" class="skip" data-en="Skip to site comparison">단지 비교로 건너뛰기</a>
 <header>
   <button class="brand" data-jump="home" aria-label="databrew">databrew</button>
-  <span class="edition">PROJECT SNOWFALL</span>
   <button class="skip-film" data-jump="outline"><span data-en="Skip to map">지도 보기</span><svg viewBox="0 0 24 24"><path d="M5 7l13 12M7 19h11V8"/></svg></button>
   <nav aria-label="Chapters">
     <button data-jump="birth"><i>01</i> <span data-en="Birth">탄생</span></button>
@@ -109,9 +118,10 @@
       <canvas id="etch" hidden></canvas>
     </div>
     <div class="vignette"></div>
+    <div class="bm-studio" lang="en" aria-hidden="true"></div>
     <div class="hero-copy">
-      <b id="alt-title" lang="en" data-en="아파트의 나라">THE APARTMENT NATION</b>
-      <h1 data-en="The Apartment Nation">아파트의 나라</h1>
+      <h1 data-issue="001" data-title-en="The Apartment Nation">아파트의 나라</h1>
+      <b id="alt-title" lang="en"></b>
       <p class="subtitle" data-en="How did a solution to a housing shortage become a measure of wealth?">주택난을 풀기 위해 지은 집은 어떻게 부의 격차를 가르는 자산이 됐을까.</p>
     </div>
     <button id="film-play" aria-label="오프닝 재생"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
@@ -233,11 +243,20 @@
   <div class="models" id="models"></div>
   <p id="model-note"></p>
   <div id="table-wrap"></div>
+  <div id="seoul-land"></div>
   <div class="notes">
     <p><span data-en="Sources   K-apt, CCEJ, building register excerpts and ">자료　K-apt · 경실련 · 건축물대장 재게시 자료 · </span><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
   </div>
-  <footer><button class="source" data-en="Sources and methods">자료와 방법</button><button class="trail" data-jump="rise" data-en="How high? ↓">얼마나 높아졌을까 ↓</button></footer>
+  <footer><button class="source" data-en="Sources and methods">자료와 방법</button><button class="trail" data-jump="estates" data-en="The size of a complex ↓">단지는 얼마나 커졌을까 ↓</button></footer>
 </section>
+<section id="estates" class="su-spread"></section>
+<section id="alley" aria-labelledby="alley-title"><div class="alley-stage">
+  <img class="alley-view" decoding="async" loading="lazy" src="art/alley-ahyeon-view.webp" alt="">
+  <img class="alley-lane" decoding="async" loading="lazy" src="art/alley-ahyeon-lane.webp" alt="">
+  <canvas id="alley-map" role="img" data-tile="art/alley-tile.webp"></canvas>
+  <div class="alley-text"></div>
+  <div class="alley-caption"></div>
+</div></section>
 <div id="vertical-sequence">
 <div id="vertical-stage">
 <section id="high-rise" class="later" aria-labelledby="rise-heading">
@@ -429,6 +448,7 @@
   </div>
 </div>
 <section id="renewal"></section>
+<section id="plans" class="su-spread"></section>
 <div id="outlook-track"><div id="outlook-stage"><section id="paradox-page" class="insert" inert></section></div></div>
 <section id="closing" class="later" aria-labelledby="end-heading">
   <picture>
@@ -438,8 +458,14 @@
   <div>
     <p class="kicker">EPILOGUE</p>
     <h2 id="end-heading" data-en="The next city">다음 세대의 도시</h2>
-    <p class="deck" data-en="Which homes will get new pipes, and which will be rebuilt?">어떤 집은 고쳐 쓰고, 어떤 집은 다시 지을까.</p>
-    <p class="deck closing-question" data-en="South Korea learned to build apartments en masse. Can it renew them on the same scale?">아파트를 대량으로 건설하는 데 성공한 대한민국은 그 아파트들을 대량으로 갱신하는 데에도 성공할 수 있을까.</p>
+      <div class="end-verse">
+        <p data-en="When homes were scarce, we built apartments.">집이 부족했던 나라에서 우리는 아파트를 지었다.</p>
+        <p data-en="We tore down old houses and built apartments.">낡은 집을 허물고 아파트를 지었다.</p>
+        <p data-en="We tore down old apartment blocks and built bigger ones.">낡은 아파트를 허물고 더 큰 아파트를 지었다.</p>
+        <p data-en="That’s how we reshaped our cities.">우리는 그렇게 도시를 바꿔왔다.</p>
+        <p class="closing-question" data-en="Over the next 50 years, what kind of city do we want to build?">앞으로 50년, 우리가 만들고 싶은 도시는 어떤 모습일까.</p>
+      </div>
+      <div class="bm-credit" lang="en"></div>
   </div>
   <footer>
     <button class="source" data-en="Sources and methods">자료와 방법</button>
