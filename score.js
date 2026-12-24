@@ -64,9 +64,10 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,position
     if(film.playing()&&!video.paused&&!still())follow(video.currentTime,1)
   }
   for(const name of ['play','playing','timeupdate'])video.addEventListener(name,opening)
-  video.addEventListener('waiting',()=>{if(!active()&&film.playing())pause()})
-  // The native pause event at the last frame arrives after the handoff.
-  video.addEventListener('pause',()=>{if(!active()&&video.paused)pause()})
+  video.addEventListener('waiting',()=>{if(!video.ended&&!active()&&film.playing())pause()})
+  // At EOF Chrome can dispatch pause before the animation frame that starts
+  // the guide. In either order the recording must keep rolling.
+  video.addEventListener('pause',()=>{if(!video.ended&&!active()&&video.paused)pause()})
   for(const name of ['play','pause','ended'])audio.addEventListener(name,label)
   button.onclick=()=>{
     if(!audio.paused){enabled=false;pause();return}
