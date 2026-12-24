@@ -1,0 +1,80 @@
+/* Quiet chapter endnotes. Keep the large touch area separate from the type size. */
+main .source-fold,
+:is(#living,#birth,#renewal) .source-fold{
+  position:relative;display:block;width:fit-content;max-width:100%;margin:0;
+  color:#a5b5bf;font-size:clamp(12px,.87vw,17px);line-height:1.5;
+  font-weight:400;letter-spacing:0;text-align:left;pointer-events:auto;
+}
+main .source-fold[open]{z-index:6}
+main .source-fold>summary,:is(#birth,#living,#renewal) .source-fold>summary{
+  padding:0;margin:0;
+  display:flex;align-items:center;justify-content:flex-start;gap:.48em;list-style:none;
+  min-height:32px;min-width:48px;text-align:left;cursor:pointer;color:inherit;
+  font:inherit;white-space:nowrap;touch-action:manipulation;pointer-events:auto;
+}
+.source-fold>summary::-webkit-details-marker{display:none}
+.source-fold>summary::marker{content:''}
+main .source-fold>summary::after{
+  content:'';width:.38em;height:.38em;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:translateY(-.11em) rotate(45deg);opacity:.8
+}
+main .source-fold[open]>summary::after{transform:translateY(.1em) rotate(225deg)}
+main .source-fold:is(:hover,:focus-within,[open]),:is(#living,#birth,#renewal) .source-fold:is(:hover,:focus-within,[open]){color:#f0f3f4}
+.source-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.source-body{
+  position:absolute;bottom:calc(100% + 5px);left:var(--offset,0px);
+  width:min(26em,calc(100vw - 36px));padding:1em 1.15em;
+  max-height:min(39svh,19em);overflow:auto;overscroll-behavior:contain;
+  background:#101f2a;color:#dce6ea;border:1px solid #a8b9c340;
+  box-shadow:0 6px 24px #030a1040;font-size:clamp(13px,.95vw,18px);
+  line-height:1.7;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  text-shadow:none;pointer-events:auto;
+}
+.source-fold.below>.source-body{top:calc(100% + 5px);bottom:auto}
+main .source-body>*+*,.source-body .price-ref>a{display:block;margin-top:.55em}
+main .size-foot .source-body p{max-width:none}
+#renewal .source-fold{padding:0;border:0}
+#birth .br-record .br-foot{align-items:center;border-color:#fff2}
+#birth .br-record .br-foot>span{display:flex;flex-wrap:wrap;gap:0 1em}
+#birth .br-record .br-foot .source-fold{margin-left:auto}
+main .source-body a,main .source-body button{
+  font:inherit;color:inherit;white-space:normal;text-align:left;text-decoration:underline;
+  text-decoration-color:#b4c7d475;text-underline-offset:.25em;pointer-events:auto
+}
+#birth .br-record .source-body span:last-child{white-space:normal}
+#birth .br-foot .source-body a{display:inline}
+#comparison .source-body .notes,#comparison .source-body p,
+main .later-foot .source-body p,main .geo-bottom .source-body p,
+#renewal .source-body .rn-meta,#living .source-body .lv-source,
+#wealth-page .source-body .price-ref{
+  background:none;color:inherit;font:inherit;line-height:inherit;text-align:left;
+  padding:0;border:0;margin:0;white-space:normal;text-shadow:none
+}
+#living .source-fold{grid-column:1/-1;justify-self:start}
+#living .source-body .lv-source{display:block}
+#living .source-body .lv-source span{display:block;margin:0}
+#comparison .source-body button{font:inherit;text-align:left;color:inherit}
+#renewal .source-body .rn-meta,.source-body .notes,#wealth-page .source-body .price-ref{margin-bottom:.45em}
+#renewal .rn-copy .source-fold{margin-top:.5em}
+#birth .br-record .br-foot>span,.alley-caption .alley-ref,
+#hero .pin .meta,#hero .pin .osm,main .insert .dramatisation,
+#closing footer>span,#renewal .rn-site>.rn-meta{
+  font-size:clamp(11px,.78vw,15px);font-weight:400;letter-spacing:0;
+  line-height:1.5;color:rgb(232 239 243 / 70%);text-shadow:0 1px 5px #04111dec
+}
+#birth .br-record .br-foot>span a,.alley-caption .alley-ref a{
+  color:inherit;text-decoration-color:rgb(232 239 243 / 30%)
+}
+#birth .br-record .br-foot>span a:is(:hover,:focus-visible),.alley-caption .alley-ref a:is(:hover,:focus-visible),
+#hero .pin .osm:is(:hover,:focus-visible){color:#fff}
+@media(max-width:740px){
+  main .source-fold>summary,#birth .br-foot .source-fold>summary{min-height:36px}
+  #birth .br-record .br-foot{flex-direction:row;gap:1em}
+  #birth .br-gap .br-foot{flex-direction:row;flex-wrap:wrap;align-items:baseline}
+  #birth .br-gap .br-foot details:not(.source-fold){flex:1;text-align:right}
+  #birth .br-gap .br-foot details:not(.source-fold) summary{text-align:right}
+}
+@media(prefers-contrast:more){
+  #birth .br-record .br-foot>span,.alley-caption .alley-ref,#hero .pin .meta,#hero .pin .osm,
+  main .insert .dramatisation,#closing footer>span,#renewal .rn-site>.rn-meta,main .source-fold{color:white}
+}

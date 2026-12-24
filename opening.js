@@ -3,6 +3,10 @@ window.Opening=function(cover,queue,L,identity){
   const find=s=>cover.querySelector(s)
   const cinema=Cinema(find('.plates'),queue),copy=find('.hero-copy'),shade=find('.vignette')
   const play=find('#film-play'),next=find('.scroll')
+  // Mobile WebViews can report a scroll several video frames late. The cover
+  // is fixed, so keep its scroll coordinate virtual until control changes.
+  const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
+  const pinned=()=>touch&&auto&&!glide
   const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
   let width=1,height=1,still=false,auto=false,last=0,frame=0,cursor=0,glide=null,touched=false
   // The initial layout measures the cover before the chapter jump. On a
@@ -19,10 +23,13 @@ window.Opening=function(cover,queue,L,identity){
     play.setAttribute('aria-label',label);play.title=label
   }
   function pause(){
+    const align=pinned()
     cancelAnimationFrame(frame);cinema.stop();auto=false;glide=null;describe()
+    if(align)step()
   }
   function step(){
-    scrollTo({top:Math.round(cursor*height),behavior:'instant'});queue()
+    if(!pinned())scrollTo(0,Math.round(cursor*height))
+    queue()
   }
   function tick(time){
     if(!auto)return
@@ -106,5 +113,5 @@ window.Opening=function(cover,queue,L,identity){
     }))
     cinema.ready(begin)
   }
-  return {size,draw,pause,ready,go,start,playing:()=>auto,onEnd:fn=>{onFinish=fn},position:()=>auto?cursor:scrollY/height}
+  return {size,draw,pause,ready,go,start,pinned,playing:()=>auto,onEnd:fn=>{onFinish=fn},position:()=>auto?cursor:scrollY/height}
 }

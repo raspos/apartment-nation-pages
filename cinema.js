@@ -6,7 +6,9 @@ window.Cinema=function(root,queue){
   const end=2.66
   let seconds=21,requested=0,scrollEnd=end
   let variant='',still=false,failed=false,scrubbing=false,latest=0,etched='',movie=false
-  let generation=0,latched=false
+  let generation=0,latched=false,attempt=0,retries=0,stepping=false
+  let lastChange=0,lastTime=0,stepAt=0
+  video.playsInline=true
   video.defaultMuted=video.muted=true
   const frame=q=>Math.min(seconds-1/30,Math.max(0,q/end*seconds))
   const loaded=()=>latched||video.readyState>=2
@@ -31,7 +33,7 @@ window.Cinema=function(root,queue){
     scrollEnd=h>0?Math.round(end*h)/h:end
     const key=matchMedia('(max-aspect-ratio:94/100)').matches?'tall':'wide'
     still=low
-    if(still){video.pause();movie=false;return}
+    if(still){stop();return}
     if(key===variant)return
     generation++
     variant=key;failed=false;movie=false;latched=false;etched='';scrubbing=false
@@ -42,7 +44,7 @@ window.Cinema=function(root,queue){
     video.load()
   }
   function seek(){
-    if(still||movie||failed||scrubbing||video.readyState<1||!Number.isFinite(video.duration))return
+    if(still||(movie&&!stepping)||failed||scrubbing||video.readyState<1||!Number.isFinite(video.duration))return
     // Seeking back to duration - 1/30 at natural EOF can decode the penultimate frame.
     if(requested>=end&&video.currentTime>=seconds-1/30)return
     if(Math.abs(video.currentTime-latest)<1/65)return
@@ -71,39 +73,88 @@ window.Cinema=function(root,queue){
   // mobile stream a head start before music and video share the connection.
   // Some WebViews restrict preload, so never wait indefinitely for progress.
   function ready(begin){
-    function decoded(){
-      if(!video.dataset.phone||video.getAttribute('src')!==video.dataset.phone){begin();return}
-      const deadline=setTimeout(finish,6500)
-      function finish(){
-        clearTimeout(deadline)
-        video.removeEventListener('progress',check)
-        video.removeEventListener('suspend',check)
-        begin()
-      }
-      function check(){
-        const b=video.buffered
-        // Some mobile browsers suspend preloading at about 2.6 s on this cut.
-        if(b.length&&b.start(0)<=.1&&b.end(0)>=2.5)finish()
-      }
-      video.addEventListener('progress',check)
-      video.addEventListener('suspend',check)
-      check()
+    const phone=video.dataset.phone&&video.getAttribute('src')===video.dataset.phone
+    const events=['canplay','progress','suspend']
+    // A gesture-gated WebView might never send canplay before play().
+    const deadline=setTimeout(finish,6500)
+    function finish(){
+      clearTimeout(deadline)
+      for(const name of events)video.removeEventListener(name,check)
+      begin()
     }
-    if(video.readyState>=3)decoded()
-    else video.addEventListener('canplay',decoded,{once:true})
+    function check(){
+      if(video.readyState<3)return
+      const b=video.buffered
+      if(!phone||(b.length&&b.start(0)<=.1&&b.end(0)>=2.5))finish()
+    }
+    for(const name of events)video.addEventListener(name,check)
+    check()
   }
-  function stop(){movie=false;video.pause()}
+  function stop(){
+    ++attempt
+    movie=stepping=false
+    video.pause()
+  }
+  function playNative(){
+    const id=++attempt,source=generation
+    video.muted=true
+    video.classList.add('active')
+    video.play().catch(error=>{
+      if(source!==generation||id!==attempt||!movie||video.ended)return
+      // Leave the button ready if autoplay needs a real user gesture.
+      if(error.name==='NotAllowedError'&&!retries){stop();queue();return}
+      recover()
+    })
+  }
+  function recover(){
+    if(!movie||stepping||document.hidden||video.ended)return
+    lastChange=performance.now()
+    if(retries++<2){
+      video.pause()
+      playNative()
+      return
+    }
+    // Some in-app players reclaim the media session whenever audio plays.
+    // If native retries fail, advance the same muted MP4 via the scrubber.
+    // Keep just one seek in flight and never advance through missing data.
+    if(!loaded()){stop();queue();return}
+    ++attempt
+    stepping=true
+    video.pause()
+    stepAt=lastChange
+    lastTime=video.currentTime
+  }
+  function time(){
+    if(!movie)return null
+    if(video.ended)return end
+    const now=performance.now()
+    if(stepping){
+      const dt=Math.min(.12,(now-stepAt)/1000)
+      if(dt>=1/30&&!scrubbing&&!video.seeking&&video.readyState>=2){
+        lastTime+=dt
+        stepAt=now
+      }
+      return Math.min(end,lastTime*end/seconds)
+    }
+    const t=video.currentTime
+    if(lastTime!==t||video.seeking||video.readyState<3){
+      lastChange=now
+      lastTime=t
+    }
+    // Explicit pauses, tab changes and source swaps clear movie first.
+    // A native interruption can also leave paused=false with a frozen clock.
+    if(!document.hidden&&(video.paused||now-lastChange>1600))recover()
+    return movie?t*end/seconds:null
+  }
   function start(q){
     if(failed||still)return false
     requested=q
     latest=frame(q)
     if(video.readyState>=1&&Math.abs(video.currentTime-latest)>.035)video.currentTime=latest
-    movie=true
-    const id=generation
-    video.play().catch(e=>{
-      if(generation!==id||!movie||e.name==='AbortError')return
-      movie=false;queue()
-    })
+    movie=true;stepping=false;retries=0
+    lastChange=performance.now()
+    lastTime=video.currentTime
+    playNative()
     return true
   }
   // The final plate is an illustration. Its photographic contours disappear
@@ -138,17 +189,17 @@ window.Cinema=function(root,queue){
     if(!movie&&!window.captureFilm&&q>=scrollEnd)q=Math.max(q,end)
     requested=q
     latest=frame(q)
-    if(!movie)seek()
+    if(!movie||stepping)seek()
     const show=!still&&!failed&&loaded()&&q<end
     const scene=still||q>=end?3:latest<3?0:latest<9.5?1:latest<seconds*.82?2:3
     // The poster stays underneath the decoder until the first frame is ready.
     photos.forEach((img,i)=>img.parentElement.classList.toggle('active',i===scene))
-    video.classList.toggle('active',show)
+    video.classList.toggle('active',show||movie&&q<end)
     root.dataset.path=show?'film':still||failed?'stills':'poster'
     if(!still&&q>2.6)engraving()
     etch.hidden=!(ink>0&&etched)
     etch.style.opacity=ink
   }
   return {size,draw,stop,start,ready,end,video,photos,unavailable:()=>failed,
-    time:()=>movie?video.ended?end:video.currentTime*end/seconds:null}
+    time}
 }

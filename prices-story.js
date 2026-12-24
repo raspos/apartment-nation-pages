@@ -288,9 +288,8 @@ window.PriceStory=function(go){
     text('money-extra',rows.length<3?L('중앙값 산출 불가','Median unavailable'):
       L(rows.length+'곳 중앙값　','Median · '+rows.length+' sites　')+won(med(rows.map(r=>r[2])))+' → '+won(med(rows.map(r=>r[3])))+L('　증감액 중앙값 ','　Median change ')+won(med(rows.map(r=>r[3]-r[2]))))
     text('money-legend',g<0?L('한 줄은 한 단지 · 주황색은 가운데 50%','One line per site · Orange marks the middle 50%'):
-      L('주황색은 선택한 단지','Orange marks selected sites'))
-    text('money-source',g>=10&&g<12?L('지하철역까지 직선거리','Straight-line distance to a station'):
-      L('국토교통부 실거래가 · 각 해 1~10월',
+      L('주황색은 선택한 단지','Orange marks selected sites')+(g>=10&&g<12?L(' · 지하철역까지 직선거리',' · Straight-line distance to a station'):''))
+    text('money-source',L('국토교통부 실거래가 · 각 해 1~10월',
         'MOLIT sales · January–October each year'))
     next=t>.9?'twins':'finishline';text('next-money',next==='twins'?L('두 주소의 기록 ↓','Two addresses ↓'):'2026 ↓')
   }
@@ -366,7 +365,7 @@ window.PriceStory=function(go){
       const n=Y[k][0],nFast=Y.faster[k],size=Math.ceil(n/30)
       const block=(start,end)=>Array.from({length:end-start},(_,a)=>'M'+((a+start)%30*5)+' '+((size-1-Math.floor((a+start)/30))*4)+'h3.35v2.5h-3.35Z').join('')
       return '<div><strong>'+share(k)+'</strong><svg aria-hidden="true" viewBox="0 0 150 '+size*4+'"><path fill="#ffbf81" d="'+block(0,nFast)+'"/><path fill="#7097ac" d="'+block(nFast,n)+'"/></svg><b>'+L(['서울','경기','인천'],['Seoul','Gyeonggi','Incheon'])[i]+'</b><span>'+fmt(nFast)+' / '+fmt(n)+'</span></div>'
-    }).join('')+'</div><p class="fine">'+L('국토교통부 실거래가 · 가계금융복지조사','MOLIT sales · Survey of Household Finances and Living Conditions')+'</p>'
+    }).join('')+'</div>'
     const series=[
       [L('수도권 거래 단순 평균','Mean transaction price'),mix],
       [L('동일 단지·면적','Matched prices'),P.index],
@@ -380,7 +379,7 @@ window.PriceStory=function(go){
     const wealth=E.wealth
     text('wealth-story',L('소득 상위 20% 가구의 평균 순자산은 2017년 하위 20%의 6.18배였다. 2026년에는 7.82배로 벌어졌다.',
       'The highest-income fifth of households held 6.18 times the average net wealth of the lowest fifth in 2017. By 2026 the ratio had risen to 7.82.'))
-    $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('가계금융복지조사 · 소득 5분위별 평균 순자산. 소득은 전년 기준. 배경은 AI 재구성.','Household Finance and Welfare Survey. Quintiles use prior-year income. AI illustration.')+'</p>'
+    $('wealth-plot').innerHTML=[2017,2026].map(y=>'<div class="net"><h3>'+y+' <strong>× '+wealth[y].ratio+'</strong></h3>'+['low','high'].map((k,i)=>'<div><span>'+(i?L('상위 20%','Top 20%'):L('하위 20%','Bottom 20%'))+'</span><i style="--bar:'+wealth[y][k]/wealth[2026].high*100+'%"></i><b>'+won(wealth[y][k])+'</b></div>').join('')+'</div>').join('')+'<p class="fine">'+L('소득 5분위별 평균 순자산. 소득은 전년 기준. 배경은 AI 재구성.','Quintiles use prior-year income. AI illustration.')+'</p>'
   }
   const positions={price:[0,.18],today:[0,1.65],seoul:[0,2.4],gangnam:[0,3.2],budget:[1,.20],divide:[2,.18],startline:[2,.18],finishline:[2,1.80]}
   function target(k,preview=false){

@@ -194,7 +194,8 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     else{tempo(lead,1);observe()}
   }
   // Pausing or scrubbing the muted video does not pause the soundtrack.
-  video.addEventListener('play',opening)
+  // WebKit can send "play" before its autoplay decision. Starting a second
+  // player at that point can leave music playing over a frozen first frame.
   video.addEventListener('playing',opening)
   addEventListener('scroll',observe,{passive:true})
   addEventListener('resize',()=>{marks=null;observe()})

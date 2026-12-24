@@ -245,7 +245,7 @@
   function size(){
     document.body.classList.toggle('reduced',reduce||lite)
     fitTrack()
-    if(height&&height!==stage.clientHeight&&position>0&&position<physical(19.15)){
+    if(!film.pinned()&&height&&height!==stage.clientHeight&&position>0&&position<physical(19.15)){
       scrollTo({top:Math.round(position*stage.clientHeight),behavior:'instant'})
     }
     width=stage.clientWidth;height=stage.clientHeight;dpr=lite?1:Math.min(2,devicePixelRatio||1)
@@ -272,6 +272,8 @@
     BirthStory(en);LivingStory(en);RenewalStory(en);seoul.translate(en)
     renderMethod()
     playIcon();models.render(en,!reduce);chapter='';size()
+    SourceNotes.render(en)
+    fitTrack()
   }
   function renderMethod(){
     const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>'

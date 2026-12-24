@@ -92,7 +92,7 @@ window.AhyeonStory=function(root,jump){
     }
     const rights='<a href="'+photos[i===1?2:0]+'" target="_blank" rel="noopener">'+L('서울역사박물관 · 공공누리 1유형','Seoul Museum of History · KOGL 1')+'</a>'
     const attribution='<a href="'+osm+'" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'
-    cap.innerHTML='<div class="alley-ref">'+(i===3?attribution:i===2?rights+' · '+attribution:rights)+'</div><div class="alley-controls">'+L(['항공사진','골목','비교','단지'],['Aerial','Street','Compare','3D']).map((s,j)=>'<button aria-pressed="'+(i===j)+'">'+s+'</button>').join('')+'</div><button class="su-ref">'+L('자료와 방법','Methods')+' ↗</button>'
+    cap.innerHTML='<div class="alley-ref">'+(i===3?attribution:i===2?rights+' · '+attribution:rights)+'</div><div class="alley-controls">'+L(['항공사진','골목','비교','단지'],['Aerial','Street','Compare','3D']).map((s,j)=>'<button aria-pressed="'+(i===j)+'">'+s+'</button>').join('')+'</div><button class="su-ref">'+L('출처','Sources')+'</button>'
     cap.querySelectorAll('.alley-controls button').forEach((b,j)=>{
       b.onclick=()=>{override=null;scrollTo({top:root.getBoundingClientRect().top+scrollY+lastH*j,behavior:'instant'});draw(lastH,reduced)}
     })

@@ -65,7 +65,7 @@ window.BirthStory=function(english=false){
     'On 20 August 1970, Seoul ran a '+link(5,'','newspaper ad')+' showing floor plans for the Yeouido Sibum apartments. A brochure showed a sofa in the living room and a bed in the main bedroom. The 24 twelve-storey blocks had their opening ceremony on 29 October 1971.')+'</p>'+
     '<p>'+L('민간 건설사는 계약금으로 공사를 시작하고 분양계약을 담보로 돈을 빌렸다. 입주 전부터 집값이 오르내렸다.',
     'Private builders used buyers’ deposits to start work and borrowed against sales contracts. Prices could rise or fall before the buyers moved in.')+'</p></div>'+
-    '<aside class="br-foot"><span>'+L('1971. 10. 19　여의도 시범아파트 전경　·　','Yeouido Sibum · 19 October 1971　')+link(6,'서울역사박물관 · 공공누리 1유형','Seoul Museum of History · KOGL 1')+'</span><span>'+link(12,'분양안내서','Brochure')+'　'+link(3,'선분양','Pre-sales')+'　'+link(11,'1963년 마포 항공사진','Mapo from above, 1963')+'</span></aside></article>'+
+    '<aside class="br-foot"><span>'+L('1971. 10. 19　여의도 시범아파트 전경','Yeouido Sibum · 19 October 1971')+link(6,'서울역사박물관 · 공공누리 1유형','Seoul Museum of History · KOGL 1')+'</span><span>'+link(12,'분양안내서','Brochure')+'　'+link(3,'선분양','Pre-sales')+'　'+link(11,'1963년 마포 항공사진','Mapo from above, 1963')+'</span></aside></article>'+
     '<article class="br-chapter br-rise"><div class="br-copy">'+label('집의 종류','A CHANGING STOCK')+
     heading('늘어난 집의<br>'+fmt(apt/all*100)+'%가 아파트','Apartments made up<br>'+fmt(apt/all*100)+'% of net growth')+
     '<p>'+L('1990년부터 2000년까지 서울의 집은 <strong>'+num(all)+'채</strong> 늘었다. 이 중 아파트가 <strong>'+num(apt)+'채</strong>였다.',
