@@ -43,20 +43,20 @@ window.PeopleStory=function(){
     const copy=[
       [L('프롤로그　 /　 전국','PROLOGUE　 /　 KOREA'),
        L('절반이 넘는 가구가 <br>아파트에 산다','A nation moves <br>into apartments'),
-       L('1970년에는 전국 100가구 중 아파트에 사는 가구가 한 가구도 채 안 됐다. 2020년에는 절반을 넘어섰다.','In 1970 fewer than one in a hundred households in Korea lived in an apartment. By 2020 more than half did.'),
-       L('2025년 아파트는 전국 주택의 <b>'+now.aptHomePct+'%</b>를 차지했다. 일반가구의 <b>'+now.aptHouseholdPct+'%</b>가 아파트에 살았다.','In 2025 apartments accounted for <b>'+now.aptHomePct+'%</b> of Korea’s homes. They housed <b>'+now.aptHouseholdPct+'%</b> of private households.'),
+       L('1970년 아파트에 사는 가구는 전국의 0.7%였다. 2020년엔 51.5%로 절반을 넘었다.','In 1970 fewer than one in a hundred households in Korea lived in an apartment. By 2020 more than half did.'),
+       L('2025년엔 전국 일반가구의 <b>'+now.aptHouseholdPct+'%</b>가 아파트에 살았다. 전국 주택 중 아파트 비중은 <b>'+now.aptHomePct+'%</b>였다.','In 2025 apartments accounted for <b>'+now.aptHomePct+'%</b> of Korea’s homes. They housed <b>'+now.aptHouseholdPct+'%</b> of private households.'),
        L('인구주택총조사 · 통계개발원 · 연합뉴스 · 국가기록원','Census · Statistics Research Institute · Yonhap · National Archives'),
        L('01　탄생 ↓','01　The birth ↓')],
       [L('에필로그　 /　 가구와 주택','EPILOGUE　 /　 HOUSEHOLDS'),
        L('사람은 줄고 <br>가구는 늘었다','Fewer people, <br>more households'),
-       L('2020~2025년 전국 인구는 <b>'+fmt(-n)+'명</b> 줄고 가구 수는 <b>'+fmt(m)+'가구</b> 늘었다. 1인 가구만 '+fmt(o)+'가구 늘었다.','From 2020 to 2025 Korea lost <b>'+fmt(-n)+' residents</b> and gained <b>'+fmt(m)+' households</b>. One-person households alone grew by '+fmt(o)+'.'),
-       L('같은 기간 아파트는 '+fmt(a)+'채 늘었다.','Over those five years Korea gained '+fmt(a)+' apartments.'),
+       L('2020년부터 5년간 전국 인구는 <b>'+fmt(-n)+'명</b> 줄었다. 같은 기간 가구 수는 <b>'+fmt(m)+'가구</b> 늘었다.','From 2020 to 2025 Korea lost <b>'+fmt(-n)+' residents</b> and gained <b>'+fmt(m)+' households</b>. One-person households alone grew by '+fmt(o)+'.'),
+       L('혼자 사는 가구만 '+fmt(o)+'가구 늘었다. 아파트는 '+fmt(a)+'채 늘었다.','Over those five years Korea gained '+fmt(a)+' apartments.'),
        L('인구주택총조사','Population and Housing Census'),
        L('인구와 노화 ↓','Aging ↓')],
       [L('에필로그　 /　 수도권','EPILOGUE　 /　 CAPITAL REGION'),
-       L('인구가 줄어든 곳의 <br>2036년','Older homes in <br>shrinking areas'),
-       L('2020~2025년 수도권 65개 권역 중 37곳에서 인구가 줄었다. 이곳의 아파트가 그대로 남는다면 2036년엔 <b>'+d0+'</b>가 지은 지 30년 이상 된다. 인구가 늘어난 곳은 <b>'+d1+'</b>다.','From 2020 to 2025 the population fell in 37 of 65 areas around Seoul. If today’s apartments stay in place, <b>'+d0+'</b> in those areas will be at least 30 years old in 2036, compared with <b>'+d1+'</b> in growing areas.'),
-       L('인천 부평구에서는 인구가 늘었는데도 이 비율이 69.1%에 이른다.','In Bupyeong, Incheon, the population grew, yet the share reaches 69.1%.'),
+       L('인구가 줄어든 <br>37곳의 2036년','Older homes in <br>shrinking areas'),
+       L('2020~2025년 수도권 65곳 중 37곳에서 인구가 줄었다. 지금 단지가 그대로 남으면 2036년, 이곳에서 준공 30년 이상 아파트 비중은 가구 수 기준 <b>'+d0+'</b>다. 인구가 늘어난 28곳은 <b>'+d1+'</b>다.','From 2020 to 2025 the population fell in 37 of 65 areas around Seoul. If today’s apartments stay in place, <b>'+d0+'</b> in those areas will be at least 30 years old in 2036, compared with <b>'+d1+'</b> in growing areas.'),
+       L('인천 부평구는 인구가 늘었어도 이 비율이 69.1%에 이른다.','In Bupyeong, Incheon, the population grew, yet the share reaches 69.1%.'),
        L('인구주택총조사 · K-apt','Census · K-apt'),
        L('다음 세대의 도시 ↓','The next city ↓')]
     ][index]
@@ -70,9 +70,9 @@ window.PeopleStory=function(){
         const change=k=>pct(100*Math.abs(row[k][1]/row[k][0]-1))
         const up=row.pop[1]>row.pop[0]
         copy[1]=L(['서울, 인구는 줄고 가구는 늘었다','경기, 인구보다 빨리 늘어난 가구','인천, 아파트가 늘었다'][province-1],['Fewer people, more households in Seoul','Households grew faster in Gyeonggi','More apartments in Incheon'][province-1])
-        copy[2]=L('2020~2025년 '+row.name+'의 인구는 '+change('pop')+(up?' 늘었고':' 줄었지만')+' 가구 수는 <b>'+change('households')+'</b> 늘었다. 1인 가구만 '+fmt(row.one[1]-row.one[0])+'가구 늘었다.',
+        copy[2]=L('2020~2025년 '+row.name+' 인구는 '+change('pop')+(up?' 늘었다.':' 줄었다.')+' 가구 수는 <b>'+change('households')+'</b> 늘었다. 혼자 사는 가구만 '+fmt(row.one[1]-row.one[0])+'가구 늘었다.',
           'From 2020 to 2025 the population '+(up?'grew ':'fell ')+change('pop')+'. Households grew <b>'+change('households')+'</b>, including '+fmt(row.one[1]-row.one[0])+' more people living alone.')
-        copy[3]=L('전체 주택은 '+change('homes')+', 아파트는 <b>'+change('apartments')+'</b> 늘었다.',
+        copy[3]=L('이 기간 주택은 '+change('homes')+', 아파트는 <b>'+change('apartments')+'</b> 늘었다.',
           'The number of homes rose '+change('homes')+'. Apartments grew by <b>'+change('apartments')+'</b>.')
       }
     }

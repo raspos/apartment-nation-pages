@@ -141,7 +141,7 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     towers.setAttribute('aria-label',L('단지별 최고층의 중앙값. ','Median height of the tallest building in each complex. ')+eras.map(a=>a.start+L('년대 ','s ')+a.median+L('층',' floors')).join(', '))
     const {start,count,low}=eras[choice],period=start===2020?L('2020~2026년','2020–26'):start+L('년대','s')
     const ratio='<b>'+pct(low,count)+'</b>'
-    el('floor-detail').innerHTML=L(period+'에 지은 단지의 '+ratio+'는 가장 높은 동도 15층 이하였다.',
+    el('floor-detail').innerHTML=L(period+'에 지은 단지 중 '+ratio+'는 가장 높은 동도 15층을 넘지 않았다.',
       ratio+' of complexes built in '+(start===2020?'':'the ')+period+' topped out at 15 floors or less.')
   }
   const stops={age:0,half:1,future:2}
@@ -181,9 +181,9 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     const pass=Number(median.slice(0,4))+threshold
     const date=pass+L('년 '+Number(median.slice(5,7))+'월 '+Number(median.slice(8))+'일','')
     el('age-narrative').textContent=stamp<pass?
-      L('수도권에서 지은 지 '+threshold+'년 이상 된 아파트가 절반을 넘는 건 언제일까?',
+      L('준공 '+threshold+'년 이상 단지의 가구 수는 언제 수도권 아파트 전체 가구의 절반을 넘을까.',
         'When will more than half the apartments in the Seoul region be at least '+threshold+' years old?'):
-      L(date+', 수도권에서 지은 지 '+threshold+'년 이상 된 아파트가 절반을 넘는다.',
+      L(date+', 준공 '+threshold+'년 이상 단지의 가구 수가 수도권 아파트 전체 가구의 절반을 넘는다.',
         'In '+date+', the share of apartments at least '+threshold+' years old in the Seoul region passes 50%.')
     el('age-stamp').textContent=stamp+L('년','')
     el('age-share').textContent=share

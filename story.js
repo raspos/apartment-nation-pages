@@ -121,13 +121,13 @@
     el('year').textContent=y
     scrub.value=y
     el('sums').textContent=L(n(record.count)+'개 단지 · '+n(record.homes)+'가구',n(record.count)+' sites · '+n(record.homes)+' homes')
-    const text=y<1978?L('여의도와 이촌동, 한강을 따라 아파트가 들어섰다.','Apartments lined the Han River in Yeouido and Ichon-dong.'):
-      y<1980?L('1978년 수원 파장동에 삼익아파트가 들어섰다.','In 1978, Samik Apartments opened in Pajang-dong, Suwon.'):
-      y<1990?L('개포와 목동, 상계에 대단지가 잇따라 들어섰다.','Large apartment complexes spread across Gaepo, Mokdong and Sanggye.'):
-      y<2000?L('분당과 일산 등 1기 신도시가 들어서면서 서울 밖에 지은 아파트 비중은 1980년대 35.8%에서 1990년대 70.2%로 뛰었다.','As new towns such as Bundang and Ilsan took shape, the share of homes built outside Seoul rose from 35.8% in the 1980s to 70.2% in the 1990s.'):
-      y<2010?L('2000년대에 지은 아파트는 3,043개 단지다. 2004년 한 해에만 415곳이 들어섰다.','The 2000s brought 3,043 complexes, including 415 in 2004 alone.'):
-      y<2020?L('2010년대에 지은 아파트 다섯 가구 중 약 네 가구는 경기와 인천에 있다.','Nearly four in five homes built in the 2010s are in Gyeonggi or Incheon.'):
-      L('2020년, 수도권 인구가 전국 인구의 절반을 넘어섰다.','By 2020, more than half of South Korea’s population lived in the capital region.')
+    const text=y<1978?L('여의도와 이촌동에 아파트가 한강을 따라 늘어섰다.','Apartments lined the Han River in Yeouido and Ichon-dong.'):
+      y<1980?L('1978년, 수원 파장동에 삼익아파트가 들어섰다.','In 1978, Samik Apartments opened in Pajang-dong, Suwon.'):
+      y<1990?L('서울 남쪽 개포동에서 서쪽 목동, 북쪽 상계동까지 대단지가 들어섰다.','Large apartment complexes spread across Gaepo, Mokdong and Sanggye.'):
+      y<2000?L('분당과 일산에 입주가 시작됐다. 새로 지은 수도권 아파트 가구 중 경기·인천의 비중이 1980년대 35.8%에서 1990년대 70.2%로 뛰었다.','As new towns such as Bundang and Ilsan took shape, the share of homes built outside Seoul rose from 35.8% in the 1980s to 70.2% in the 1990s.'):
+      y<2010?L('2000년대에 지은 단지는 3,043곳. 2004년 한 해에만 415곳이 들어섰다.','The 2000s brought 3,043 complexes, including 415 in 2004 alone.'):
+      y<2020?L('2010년대에 지은 수도권 아파트는 가구 수로 따져 78.9%가 경기·인천에 몰렸다.','Nearly four in five homes built in the 2010s are in Gyeonggi or Incheon.'):
+      L('2020년, 수도권 인구가 전국 인구의 절반을 넘었다.','By 2020, more than half of South Korea’s population lived in the capital region.')
     el('insight').textContent=text
     bars.forEach((b,i)=>b.classList.toggle('elapsed',i<=y-1976))
     el('map').setAttribute('aria-label',L(y+'년까지 사용승인을 받은 수도권 아파트. Enter 키로 단지 탐색.',

@@ -18,24 +18,24 @@ window.RenewalStory=(function(){
     const money=v=>en?'₩'+(v/100000)+'bn':+(v/10000).toFixed(3)+'억'
     const source=(id,label)=>'<a target="_blank" rel="noopener" href="'+RENEWAL_SOURCES[id][1]+'">'+label+' ↗</a>'
     const net=g.current-g.old
-    const birth=L('1982년 서울시는 철거로 집을 잃은 사람들을 위해 가락시영아파트 6,600가구를 지었다. 2000년 재건축 안전진단을 통과했지만 착공까지 15년이 더 걸렸다.',
+    const birth=L('첫 장면의 헬리오시티 자리엔 가락시영아파트 6,600가구가 있었다. 1982년 서울시가 철거로 집을 잃은 사람들을 위해 지었다.',
       'In 1982 Seoul built 6,600 homes in Garak for families displaced by demolition. The estate cleared a safety review for rebuilding in 2000. Work began 15 years later.')
-    const now=L('2018년 12월, 그 자리에 헬리오시티가 들어섰다. 용적률은 약 80%에서 285.98%로 올랐다.',
+    const now=L('2000년 재건축 안전진단을 통과하고 15년 뒤에야 공사를 시작했다. 2018년 12월 헬리오시티가 들어섰다. 용적률은 약 80%에서 285.98%로 올랐다.',
       'Helio City opened on the same site in December 2018. The floor area ratio rose from about 80% to 285.98%.')
     const links=L(['인천연구원 2022 · 표 3-3','인천연구원','경향신문','서울시','정비사업 원표','국토부 실거래가','© OpenStreetMap 기여자'],['Incheon Institute, 2022, table 3-3','Incheon Institute','Kyunghyang','Seoul','Project records','MOLIT','© OpenStreetMap contributors'])
     const foot=ids=>ids.map(i=>source(i,links[i])).join('　')
-    const regionNote=L('인천 연수구에서 2000년 이전에 지은 아파트의 평균 용적률은 동춘동 140.0%, 선학동 310.6%다. 상한이 같다면 선학동에선 집을 더 지을 여지가 작다.',
+    const regionNote=L('인천 연수구에서 2000년 전에 지은 아파트의 평균 용적률은 선학동이 동춘동의 두 배가 넘는다. 상한이 같다면 선학동에 집을 더 지을 여지가 작다.',
       'In Yeonsu, Incheon, the average floor area ratio for pre-2000 estates was 140.0% in Dongchun and 310.6% in Seonhak. Under the same limit, Seonhak would have less room to build.')
-    const additional=L('재건축 때 주민이 부담할 돈은 용적률 상한과 공사비, 새집의 분양 수입에 달렸다.',
+    const additional=L('집을 얼마나 더 지어 얼마에 팔 수 있을까. 주민 분담금은 분양 수입과 공사비, 용적률 상한에 따라 달라진다.',
       'How much residents pay depends on local building limits, construction costs and sales of new homes.')
-    const phase=L('서울 목동 3·6단지는 1986년 가을 한 달 차이로 사용승인을 받았다. 2026년 6월, 3단지는 재건축 추진위원회 단계였고 6단지는 건축심의 단계였다.',
+    const phase=L('서울 목동 3단지와 6단지는 1986년 가을 한 달 차이로 사용승인을 받았다. 2026년 6월, 3단지는 재건축 추진위원회 단계였고 6단지는 건축심의까지 갔다.',
       'Seoul approved Mokdong 3 and 6 for occupancy a month apart in 1986. By June 2026, No. 3 had a steering committee for rebuilding and No. 6 had reached architectural review.')
     const hist=points.map(([y,n,v,f])=>'<tr><th scope="row">'+y+'</th><td>'+n+'</td><td>'+money(v)+'</td><td>'+f+'</td></tr>').join('')
     target.innerHTML=`
     <article class="rn-garak">
       <div class="rn-copy">
         <p class="kicker">${L('07　 /　 다시 짓는다는 것','07　 /　 REBUILDING')}</p>
-        <h2>${L('9,510가구를 지어 <br>2,910가구가 늘었다','9,510 built. <br>2,910 added.')}</h2>
+        <h2>${L('9,510채를 짓고 <br>늘어난 집은 2,910채','9,510 built. <br>2,910 added.')}</h2>
         <p>${birth}</p><p>${now}</p>
         <p class="rn-meta">${foot([1,2,3])}<br>${foot([6])}<br>${foot([5])} · ${L('서울 아파트 트래커 · 해제 거래 제외','Seoul Apartment Tracker · Cancellations excluded')}</p>
       </div>
@@ -57,7 +57,7 @@ window.RenewalStory=(function(){
     <article class="rn-incheon">
       <div class="rn-copy">
         <p class="kicker">${L('07　 /　 같은 나이, 다른 조건','07　 /　 THE STARTING POINT')}</p>
-        <h2>${L('같은 구에서도 용적률은<br>두 배 넘게 차이 난다','A floor area ratio <br>more than twice as high')}</h2>
+        <h2>${L('동춘동 140% <br>선학동 310.6%','A floor area ratio <br>more than twice as high')}</h2>
         <p>${regionNote}</p><p>${additional}</p>
         <p class="rn-meta">${foot([0])}</p>
       </div>

@@ -53,10 +53,10 @@ window.SeoulStory=function(jumpTo){
       return 'rgb('+[31+210*t,66+126*t,88+52*t].map(Math.round).join(',')+')'}
     const byGu=Object.fromEntries(districts.map(d=>[d.ko,d]))
     section.innerHTML=`<div class="su-copy">${key('02','팽창　 /　 서울','EXPANSION　 /　 SEOUL')}
-      <h2>${L('다세대주택도 늘었다','Apartments and <br>low-rise housing')}</h2>
-      <p>${L('서울의 집 가운데 아파트가 차지하는 비중은 '+start.year+'년 '+p(start)+'에서 '+last.year+'년 '+p(last)+', '+b.year+'년 '+p(b)+'로 커졌다.','Apartments made up '+p(start)+' of homes in Seoul in '+start.year+', '+p(last)+' in '+last.year+' and '+p(b)+' in '+b.year+'.')}</p>
-      <p>${L(a.year+'년부터 '+b.year+'년까지 서울 25개 구 모두 아파트와 다세대주택이 함께 늘었다. 단독주택은 모든 구에서 줄었다.','All 25 districts gained apartments and low-rise multiplex homes between '+a.year+' and '+b.year+'. The number of detached houses fell in every district.')}</p>
-      <p class="su-insight">${L('아파트 비중이 오히려 낮아진 구도 네 곳이다. 도봉구에선 아파트가 2,010호 늘 때 다세대주택이 6,797호 늘었다.','In four districts the share of apartments fell. Dobong gained 2,010 apartments and 6,797 low-rise multiplex homes.')}</p></div>
+      <h2>${L('아파트가 늘어도 <br>비중은 줄었다','Apartments and <br>low-rise housing')}</h2>
+      <p>${L('서울 주택 중 아파트 비중은 '+start.year+'년 '+p(start)+', '+last.year+'년 '+p(last)+', '+b.year+'년 '+p(b)+'로 커졌다.','Apartments made up '+p(start)+' of homes in Seoul in '+start.year+', '+p(last)+' in '+last.year+' and '+p(b)+' in '+b.year+'.')}</p>
+      <p>${L(a.year+'년부터 '+b.year+'년까지 서울 25개 구 모두 아파트와 다세대주택이 늘고 단독주택은 줄었다.','All 25 districts gained apartments and low-rise multiplex homes between '+a.year+' and '+b.year+'. The number of detached houses fell in every district.')}</p>
+      <p class="su-insight">${L('네 곳에선 아파트 비중이 낮아졌다. 도봉구에서 아파트가 2,010채 늘 때 다세대주택은 6,797채 늘었다.','In four districts the share of apartments fell. Dobong gained 2,010 apartments and 6,797 low-rise multiplex homes.')}</p></div>
       <div class="su-graphic"><div class="su-head"><span>${L('아파트 비중','Apartments')} (%)</span><div class="su-switch"><button data-year="first">2015</button><button data-year="last">2025</button></div>
       <select aria-label="${L('서울 자치구','Seoul district')}">${sorted.map(d=>'<option value="'+d.ko+'">'+name(d)+'</option>').join('')}</select></div>
       ${svg(atlas(()=> '#20323f')+outlines.map(({ko,center:[x,y]})=>{
@@ -95,14 +95,14 @@ window.SeoulStory=function(jumpTo){
   function estates(){
     const section=$('estates'),recent=latest(decades)
     const coverage=PARCELS.coverage.toFixed(1)+'%'
-    $('seoul-land').innerHTML='<p>'+L('서울 아파트 건축물대장 '+n(PARCELS.n)+'건을 보면 건물이 덮은 땅은 대지의 <strong>'+coverage+'</strong>다. 나머지 땅에는 단지 안 도로와 주차장, 놀이터와 녹지가 함께 들어선다.',
+    $('seoul-land').innerHTML='<p>'+L('서울 아파트 건축물대장 '+n(PARCELS.n)+'건을 합쳐 보니 건물이 덮은 땅은 대지의 <strong>'+coverage+'</strong>였다. 나머지 땅엔 도로와 주차장, 놀이터와 녹지가 들어선다.',
       'Buildings cover <strong>'+coverage+'</strong> of the land in a sample of '+n(PARCELS.n)+' Seoul apartment records. Roads, parking, playgrounds and gardens share the rest.')+'</p><button class="su-ref">'+L('서울시 건축물대장과 대지면적','Seoul building records and land area')+' ↗</button>'
 
     $('seoul-land').querySelector('button').onclick=()=>method('land')
     section.innerHTML=`<div class="su-copy">${key('03','밀도　 /　 서울','DENSITY　 /　 SEOUL')}
-    <h2>${L('다시 커지는 단지','Big complexes <br>make a comeback')}</h2>
-    <p>${L('서울에 남아 있는 1980년대 아파트 단지 중 1천 가구 이상은 23.4%다. 2000년대에 지은 단지에서는 8.3%로 줄었다가 2020년 이후 22.3%로 되올랐다.','Of Seoul’s surviving complexes from the 1980s, 23.4% have at least 1,000 homes. The share fell to 8.3% for those built in the 2000s and returned to 22.3% for those built since 2020.')}</p>
-    <p class="su-insight">${L('2020년 이후 3천 가구 이상 대단지는 '+n(recent.count)+'곳 중 '+recent.large+'곳. 이 아홉 단지에 이 시기 아파트의 '+pct(recent.units,recent.total)+'가 모여 있다.',recent.large+' of the '+recent.count+' newer complexes have at least 3,000 homes. Those nine account for '+pct(recent.units,recent.total)+' of the homes in this group.')}</p>
+    <h2>${L('다시 늘어난 대단지 비중','Big complexes <br>make a comeback')}</h2>
+    <p>${L('서울에 남은 1980년대 아파트 단지 중 1,000가구 이상은 23.4%다. 2000년대에 지은 단지에선 8.3%까지 떨어졌다가 2020년 이후엔 22.3%로 올랐다.','Of Seoul’s surviving complexes from the 1980s, 23.4% have at least 1,000 homes. The share fell to 8.3% for those built in the 2000s and returned to 22.3% for those built since 2020.')}</p>
+    <p class="su-insight">${L('2020년 이후 지은 '+n(recent.count)+'곳 중 3,000가구 이상은 '+recent.large+'곳. 이 아홉 단지에 이 시기 서울 아파트 가구의 '+pct(recent.units,recent.total)+'가 모여 있다.',recent.large+' of the '+recent.count+' newer complexes have at least 3,000 homes. Those nine account for '+pct(recent.units,recent.total)+' of the homes in this group.')}</p>
     </div><div class="su-graphic"><div class="su-switch">${[1000,3000].map(v=>'<button data-threshold="'+v+'">'+n(v)+L('가구 이상','+ homes')+'</button>').join('')}</div>
     <div class="su-bars" aria-live="polite"></div>
     <div class="su-small">${L('서울 · 사용승인 시기별 단지 수와 비중','Seoul · Complexes by approval period')}</div></div>
@@ -128,9 +128,9 @@ window.SeoulStory=function(jumpTo){
     const stages=Object.keys(labels)
     section.innerHTML=`<div class="su-copy">${key('07','노화　 /　 서울','AGING　 /　 SEOUL')}
       <h2>${L('다시 짓는 서울','Rebuilding Seoul')}</h2>
-      <p>${L('낡은 아파트를 헐고 더 큰 단지를 짓는다. 골목을 따라 집들이 모여 있던 동네도 아파트 단지로 바뀐다.','Old apartment blocks give way to larger complexes. So do neighbourhoods of houses and alleys.')}</p>
-      <p>${L('사업시행인가를 거친 '+approved.count+'곳 중 '+breaks.length+'곳은 재개발, '+(approved.count-breaks.length)+'곳은 재건축이다. 계획대로 지으면 기존 집을 대체하는 물량까지 모두 '+n(approved.units)+'가구다.','The '+approved.count+' approved projects include '+breaks.length+' redevelopment and '+(approved.count-breaks.length)+' reconstruction sites. They would contain '+n(approved.units)+' homes, including replacements.')}</p>
-      <p class="su-insight">${L('새집이 늘어도 이웃을 만나던 길과 가게가 사라진다면, 그 자리를 무엇이 대신할까.','When the street and its small shops disappear, where will neighbours meet?')}</p>
+      <p>${L('낡은 아파트를 헐어도, 골목의 집들을 헐어도 그 자리에 새 아파트가 들어선다.','Old apartment blocks give way to larger complexes. So do neighbourhoods of houses and alleys.')}</p>
+      <p>${L('사업시행인가를 받은 '+approved.count+'곳 중 재개발은 '+breaks.length+'곳, 재건축은 '+(approved.count-breaks.length)+'곳이다. 기존 주택을 대체할 물량까지 합쳐 '+n(approved.units)+'가구를 짓는 계획이다.','The '+approved.count+' approved projects include '+breaks.length+' redevelopment and '+(approved.count-breaks.length)+' reconstruction sites. They would contain '+n(approved.units)+' homes, including replacements.')}</p>
+      <p class="su-insight">${L('새집이 들어서면 이웃을 만나던 골목과 가게는 얼마나 남을까.','When the street and its small shops disappear, where will neighbours meet?')}</p>
       </div><div class="su-graphic">
       <div class="su-switch">${stages.map(k=>'<button data-plan="'+k+'">'+(k==='all'?'':'<i style="background:'+colors[k]+'"></i>')+labels[k]+' '+(k==='all'?plans.sites.length:plans.summary[k].count)+'</button>').join('')}</div>
       ${svg(atlas(()=> '#183243'),L('서울의 정비사업 추진 단계','Housing renewal projects in Seoul'))}

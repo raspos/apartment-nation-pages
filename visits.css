@@ -1,0 +1,14 @@
+#visits {
+  position: fixed;
+  z-index: 18;
+  right: calc(7px + env(safe-area-inset-right, 0px));
+  bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  font: 400 clamp(9px, .62vw, 11px)/1.1 Pretendard, Arial, sans-serif;
+  color: rgb(233 241 245 / 55%);
+  text-shadow: 0 1px 3px #000;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+@media print { #visits { display: none } }

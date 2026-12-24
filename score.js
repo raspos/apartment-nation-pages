@@ -1,7 +1,6 @@
-// One continuously mixed recording. A mark is the moment the reader reaches a
-// scene, before its reading time. Media time between marks follows the actual
-// layout, including extra stops for translated text, small screens and tables.
-window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence}){
+// The recording runs at its original speed, independent of the visual guide.
+// Layout and cue times are used only to find the right spot on entry or a jump.
+window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
   const audio=document.getElementById('documentary-music')
   const video=document.getElementById('flight')
   const button=document.getElementById('score-toggle')
@@ -22,7 +21,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
       const start=plan[anchor]
       const ratio=(cue-start.music)/(mark.clock-start.clock)
       for(let k=anchor+1;k<=i;k++){
-        plan[k].tempo=ratio
+        plan[k].cueScale=ratio
         plan[k].music=start.music+(plan[k].clock-start.clock)*ratio
       }
       anchor=i
@@ -39,6 +38,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
   let lead=audio,spare=other,enabled=true,chapter=null
   let token=0,pending=null,settle=0,fade=0,mixing=false
   const duration=2
+  let extended=false
   let context
   const gains=new Map()
   function initMixer(){
@@ -51,6 +51,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
       if(context.state==='suspended')context.resume().catch(()=>{})
       for(const deck of [audio,other]){
         const output=context.createGain()
+        output.gain.value=deck===lead?1:0
         context.createMediaElementSource(deck).connect(output).connect(context.destination)
         gains.set(deck,output.gain)
         deck.volume=1
@@ -79,10 +80,6 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     level(lead,1);level(spare,0)
     label()
   }
-  function tempo(deck,speed){
-    const value=Math.max(.5,Math.min(2.1,+speed.toFixed(4)))
-    if(Math.abs(deck.playbackRate-value)>.001)deck.playbackRate=value
-  }
   function section(){
     if(!marks)sequence()
     const y=scrollY+.28*innerHeight
@@ -91,22 +88,18 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     return sections[i]
   }
   function position(){
-    if(film.playing()&&(!video.paused||film.pinned()))return {time:video.currentTime,speed:1}
+    if(film.playing()&&(!video.paused||film.pinned()))return video.currentTime
     const f=active()&&!still()&&frame()
-    if(f&&f.to.tempo)return {
-      time:f.to.music-(f.hold+f.travel-f.elapsed)*f.to.tempo,
-      speed:rate()*f.to.tempo
-    }
+    if(f&&f.to.cueScale)return f.to.music-(f.hold+f.travel-f.elapsed)*f.to.cueScale
     const nearest=marks.reduce((a,b)=>Math.abs(a.y-scrollY)<Math.abs(b.y-scrollY)?a:b)
-    return {time:nearest.music,speed:1}
+    return nearest.music
   }
-  function start(id,time,speed){
+  function start(id,time){
     if(!enabled||window.captureFilm||document.hidden||!Number.isFinite(time))return
     initMixer()
     if(context?.state==='suspended')context.resume().catch(()=>{})
     const request=++token
-    chapter=id
-    tempo(lead,speed)
+    chapter=id;extended=false
     // On a cold start the embedded MP3 can take a moment to open. Set the
     // initial offset before decoding the first sample, never during a swipe.
     if(id==='home'&&lead.readyState===0&&film.playing()){
@@ -145,21 +138,26 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     }
     advance()
   }
-  async function transition(repeat=false){
+  async function transition(reason='navigation'){
     pending=null
     if(mixing||!enabled||document.hidden||!chapter)return
-    const {id}=section()
-    if(!repeat&&chapter===id)return
-    const {time,speed}=position()
-    // Normal playback already has studio crossfades in the master. Avoid
-    // doubling almost identical passages when the clocks are still aligned.
-    if(!lead.paused&&Math.abs(time-lead.currentTime)<1.5){chapter=id;return}
+    const here=section(),{id}=here
+    if(reason==='navigation'&&chapter===id)return
+    // The original master already contains the dissolves. On an uninterrupted
+    // ride, crossing a boundary must not start a second copy of the music.
+    const guided=active()&&reason==='navigation'
+    if(guided&&id!=='end'&&!lead.paused){chapter=id;return}
+    const time=reason==='extend'?here.music:position()
+    if(!Number.isFinite(time))return
+    // The closing shot has its own recorded cadence. Keep small drift, but
+    // crossfade into the intended ending after a much longer or faster tour.
+    if(!lead.paused&&Math.abs(time-lead.currentTime)<(guided?2.5:1.5)){chapter=id;return}
     mixing=true
     const request=++token
+    level(spare,0)
     if(!other.hasAttribute('src'))other.src=audio.src
-    level(spare,0);tempo(spare,speed)
-    spare.currentTime=Math.max(0,time)
     try{
+      spare.currentTime=Math.max(0,time)
       await spare.play()
     }catch{
       if(request===token){mixing=false;spare.pause()}
@@ -171,6 +169,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     }
     const old=lead
     lead=spare;spare=old;chapter=id
+    if(reason==='extend')extended=true
     dissolve()
   }
   function observe(){
@@ -184,14 +183,13 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
   }
   function sync(){
     if(!active()||still())return
-    const {time,speed}=position()
-    if(!chapter)start(section().id,time,speed)
-    else{tempo(lead,speed);observe()}
+    if(!chapter)start(section().id,position())
+    else observe()
   }
   function opening(){
     if(!film.playing()||video.paused||still())return
-    if(!chapter)start('home',video.currentTime,1)
-    else{tempo(lead,1);observe()}
+    if(!chapter)start('home',video.currentTime)
+    else observe()
   }
   // Pausing or scrubbing the muted video does not pause the soundtrack.
   // WebKit can send "play" before its autoplay decision. Starting a second
@@ -205,11 +203,17 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
       if(deck!==lead||deck.paused||!chapter||mixing||pending)return
       const here=section()
       if(here.id!==chapter){observe();return}
+      // Only a very long layout can exhaust the recording before the finale.
+      // Re-enter the current movement once, without rewinding the live deck.
+      if(active()){
+        if(!extended&&chapter!=='end'&&deck.duration-deck.currentTime<7)transition('extend')
+        return
+      }
       // A long inspection must not run into the next movement or the credits.
       const next=sections[sections.indexOf(here)+1]
-      if(next&&deck.currentTime>next.music+5)transition(true)
+      if(next&&deck.currentTime>next.music+5)transition('inspection')
       else if(!next&&deck.duration-deck.currentTime<5&&scrollY<marks.at(-1).y-innerHeight*.5)
-        transition(true)
+        transition('inspection')
     })
   }
   button.onclick=()=>{
@@ -217,8 +221,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate,resume,sequence
     enabled=true
     if(!still()&&!active()&&!film.playing())resume()
     if(!chapter||lead.ended){
-      const {id}=section(),{time,speed}=position()
-      start(id,time,speed)
+      start(section().id,position())
     }
   }
   return {button,align,sync,label,pause}

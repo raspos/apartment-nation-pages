@@ -171,11 +171,11 @@ window.Density=function(){
     el('model-type').textContent=actual?L('실제 배치 · 같은 축척 · 눌러서 확대','Site plans to scale · Select to enlarge'):
       L('대지 1만㎡ 기준 모형','Model on one hectare of land')
     el('model-note').textContent=actual?
-      L('각 동에서 가장 가까운 동까지의 거리 중앙값은 단지별로 7.8~12.3m다.',
+      L('동마다 가장 가까운 옆 동까지 거리를 쟀다. 단지별 중앙값은 7.8~12.3m다.',
         'The median distance to the nearest building ranges from 7.8 to 12.3 metres.'):
-      vol?L('용적률 200%라면 모든 층의 바닥을 합친 넓이가 땅의 두 배다. 모형의 판은 면적을 나타낸다.',
+      vol?L('용적률 200%는 각 층의 바닥 면적을 더한 값이 땅 넓이의 두 배라는 뜻이다.',
         'A floor area ratio of 200% means twice as much floor space as land. The plates show area.'):
-      L('건폐율은 건물이 땅을 덮는 비율이다. 한 칸은 100㎡다.',
+      L('건폐율은 대지에서 건물이 덮은 땅의 비율이다. 한 칸은 100㎡다.',
         'Coverage is the share of land beneath buildings. Each square is 100 m².')
     el('models').innerHTML=sites.map(s=>{
       const title=L(s.ko,s.en)
