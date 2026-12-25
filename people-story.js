@@ -43,7 +43,7 @@ window.PeopleStory=function(){
     const copy=[
       [L('프롤로그　 /　 전국','PROLOGUE　 /　 KOREA'),
        L('절반이 넘는 가구가 <br>아파트에 산다','Most households <br>live in apartments'),
-       L('1970년 전국 가구의 0.7%만 아파트에 살았다. 2020년엔 51.5%, 2025년엔 일반가구의 <b>'+now.aptHouseholdPct+'%</b>로 늘었다.','In 1970, just 0.7% of households in South Korea lived in apartments. By 2020 the share was 51.5%. In 2025 it reached <b>'+now.aptHouseholdPct+'%</b> of private households.'),
+       L('연합뉴스가 인용한 통계청 자료에 따르면 1970년 아파트에 산 가구는 전국의 0.7%였다. 2020년엔 51.5%, 2025년엔 일반가구의 <b>'+now.aptHouseholdPct+'%</b>로 늘었다.','In 1970, 0.7% of Korean households lived in apartments, according to census figures cited by Yonhap. By 2020 the share was 51.5%. In 2025 it reached <b>'+now.aptHouseholdPct+'%</b> of private households.'),
        L('그해 전국 주택의 <b>'+now.aptHomePct+'%</b>가 아파트였다. 집이 모자라던 시절, 서울은 왜 아파트를 택했을까.','That year, apartments made up <b>'+now.aptHomePct+'%</b> of all homes in the country. Why did Seoul turn to apartments to ease its housing shortage?'),
        L('인구주택총조사 · 통계개발원 · 연합뉴스 · 국가기록원','Census · Statistics Research Institute · Yonhap · National Archives'),
        L('01　탄생 ↓','01　The birth ↓')],

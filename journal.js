@@ -34,8 +34,8 @@ window.Journal=(()=>{
       const north=(recent.y-prior.y).toFixed(1),d0=prior.d.toFixed(1),d1=recent.d.toFixed(1)
       find('.kicker').textContent=L('02　 /　 팽창　　수도권','02　 /　 EXPANSION　　CAPITAL REGION')
       find('h2').innerHTML=L('서울시청에서 <br>멀어지는 새집','Farther from <br>Seoul City Hall')
-      find('.geo-lede').textContent=L('수도권 새 아파트에서 서울시청까지 평균 거리는 2010년대 '+d0+'km에서 2020년 이후 '+d1+'km로 늘었다. 새 아파트 분포의 중심은 북쪽으로 '+north+'km 옮겨갔다.',
-        'Apartments built in the 2010s averaged '+d0+' km from Seoul City Hall. For those built since 2020 the average is '+d1+' km. The centre of the newer group lies '+north+' km farther north.')
+      find('.geo-lede').textContent=L('위치가 확인된 단지에서 서울시청까지 평균 거리는 2010년대 '+d0+'km, 2020년 이후 '+d1+'km다. 2020년 이후 단지의 중심이 '+north+'km 더 북쪽에 있다.',
+        'Among mapped sites, the average distance to Seoul City Hall was '+d0+' km for the 2010s and '+d1+' km for approvals since 2020. The newer group’s centre lies '+north+' km farther north.')
       b.forEach((v,j)=>{v.textContent=L(['단지 기준','가구 기준'][j],['Per complex','Per home'][j]);v.setAttribute('aria-pressed',String(j===weighted))})
       years.forEach((v,j)=>{v.textContent=eralabel(j+1,en);v.setAttribute('aria-pressed',String(i===j+1))})
       find('.geo-distance').innerHTML='<strong>'+m.d.toFixed(1)+' <span>km</span></strong> '+L('시청까지 평균 거리','Mean distance to City Hall')

@@ -50,8 +50,8 @@ window.BirthStory=function(english=false){
       'By 1970, Seoul had '+fmt(city[1][1]/1e6,2)+' million people, more than twice the '+fmt(city[0][1]/1e6,2)+' million of a decade earlier. Industry drew people to the capital. In 1963 the city also expanded its boundaries.')+'</p>'+
     '<p>'+L('그사이 가구는 <strong>'+num(hh)+'가구</strong>, 집은 <strong>'+num(homes)+'채</strong> 늘었다. 1966년 서울의 주택보급률은 당시 기준으로 '+supply[1]+'%였다.',
       'Over that decade Seoul gained <strong>'+num(hh)+' households</strong> and <strong>'+num(homes)+' homes</strong>. In 1966 the city had '+supply[1]+' homes per 100 households by the measure of the day.')+'</p>'+
-    '<p>'+L('1963년 '+link(4,'경향신문 좌담','Kyunghyang Shinmun')+'에서 장덕용 대한주택공사 이사는 고층 아파트를 제안했다. 좁은 땅에 더 많은 집을 짓자는 구상이었다.',
-      'In a 1963 '+link(4,'경향신문 좌담','newspaper discussion')+', Jang Deok-yong, a director of the Korea National Housing Corporation, proposed high-rise apartments to fit more homes on scarce land.')+'</p></div>'+
+    '<p>'+L('도시계획 연구에서 인용한 1963년 '+link(4,'경향신문 좌담','Kyunghyang Shinmun')+'에서 장덕용 대한주택공사 이사는 고층 아파트를 제안했다. 좁은 땅에 더 많은 집을 짓자는 구상이었다.',
+      'In a 1963 '+link(4,'경향신문 좌담','newspaper discussion')+' cited in a planning study, Jang Deok-yong, a director of the Korea National Housing Corporation, proposed high-rise apartments to fit more homes on scarce land.')+'</p></div>'+
     '<figure class="br-gap-chart"><figcaption>'+L('서울의 가구와 주택 증가분','Net growth in Seoul')+'</figcaption>'+paired+
     table(L('연도별 인구·가구·주택 수','Seoul census figures'),L(['서울','인구','가구','주택'],['Seoul','People','Households','Dwellings']),city,L('1966년 주택보급률은 1인 가구를 제외한 수치다.','The 1966 housing supply ratio excluded people living alone.'))+'</figure>'+
     '<aside class="br-foot"><span>'+link(0,'서울연구원 표 1','Seoul Institute, table 1')+'　'+link(1,'주택보급률 산정 기준','Historical supply ratio')+'</span>'+
@@ -61,8 +61,8 @@ window.BirthStory=function(english=false){
     '<article class="br-record"><div class="br-archive" role="img" aria-label="'+L('1971년 10월 여의도. 한강 제방 뒤로 시범아파트가 한 줄로 늘어서 있다.','Yeouido Sibum apartment blocks line the bank of the Han River in Seoul, October 1971.')+'"></div>'+
     '<div class="br-copy">'+label('선분양','SELLING BEFORE COMPLETION')+
     heading('평면도를 보고 집을 샀다','Buying from a floor plan')+
-    '<p>'+L('1970년 8월 20일, 서울시는 '+link(5,'조선일보 광고','')+'에 여의도 시범아파트 평면도를 실었다. 분양안내서 속 거실엔 벌써 소파가 놓여 있었다. 12층짜리 24개 동의 준공식은 이듬해 10월 29일이었다.',
-    'On 20 August 1970, Seoul published floor plans for the Yeouido Sibum apartments in a '+link(5,'','newspaper ad')+'. The sales brochure already showed a sofa in the living room. The opening ceremony for the 24 twelve-storey blocks came on 29 October 1971.')+'</p>'+
+    '<p>'+L('서울기록원에 따르면 1970년 8월 20일 서울시는 '+link(5,'조선일보 광고','')+'에 여의도 시범아파트 평면도를 실었다. 분양안내서 속 거실엔 벌써 소파가 놓여 있었다. 12층짜리 24개 동의 준공식은 이듬해 10월 29일이었다.',
+    'According to the Seoul Metropolitan Archives, on 20 August 1970 Seoul published floor plans for the Yeouido Sibum apartments in a '+link(5,'','newspaper ad')+'. The sales brochure already showed a sofa in the living room. The opening ceremony for the 24 twelve-storey blocks came on 29 October 1971.')+'</p>'+
     '<p>'+L('집을 다 짓기 전에 팔아 공사비를 마련했다. 민간 건설사는 계약금으로 공사를 시작하고 분양계약을 담보로 돈을 빌렸다. 입주 전부터 집값이 오르내렸다.',
     'Selling homes in advance helped finance construction. Private builders used buyers’ deposits to start work and borrowed against sales contracts. Prices could change before anyone moved in.')+'</p></div>'+
     '<aside class="br-foot"><span>'+L('1971　여의도 시범아파트','Yeouido Sibum · 1971')+'</span><span>'+

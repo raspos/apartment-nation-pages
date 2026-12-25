@@ -18,10 +18,10 @@ window.RenewalStory=(function(){
     const money=v=>en?'₩'+(v/100000)+'bn':+(v/10000).toFixed(3)+'억'
     const source=(id,label)=>'<a target="_blank" rel="noopener" href="'+RENEWAL_SOURCES[id][1]+'">'+label+' ↗</a>'
     const net=g.current-g.old
-    const birth=L('첫 장면의 헬리오시티 자리엔 가락시영아파트 6,600채가 있었다. 1982년 서울시가 철거로 집을 잃은 사람들을 위해 지은 집이다.',
-      'Helio City, the complex in the opening scene, replaced 6,600 apartments in Garak. Seoul built them in 1982 for families who had lost their homes to demolition.')
-    const now=L('2000년 재건축 안전진단을 통과한 뒤 착공까지 15년이 걸렸다. 2018년 12월 헬리오시티가 들어서면서 용적률은 약 80%에서 285.98%로 올랐다.',
-      'Fifteen years passed between the safety review in 2000 and the start of construction. When Helio City opened in December 2018, the floor area ratio had risen from about 80% to 285.98%.')
+    const birth=L('헬리오시티 자리엔 가락시영아파트 6,600채가 있었다. 1982년 서울시가 철거로 집을 잃은 사람들을 위해 지은 집이다.',
+      'Helio City replaced 6,600 apartments in Garak. Seoul built them in 1982 for families who had lost their homes to demolition.')
+    const now=L('2000년 재건축 안전진단을 통과한 뒤 착공까지 15년이 걸렸다. 2006년 경향신문은 가락시영의 용적률을 약 80%로 보도했다. 2018년 12월 준공된 헬리오시티는 285.98%다.',
+      'Fifteen years passed between the safety review in 2000 and the start of construction. In 2006, Kyunghyang put Garak’s floor area ratio at about 80%. Helio City opened in December 2018 at 285.98%.')
     const links=L(['인천연구원 2022 · 표 3-3','인천연구원','경향신문','서울시','정비사업 원표','국토부 실거래가','© OpenStreetMap 기여자'],['Incheon Institute, 2022, table 3-3','Incheon Institute','Kyunghyang','Seoul','Project records','MOLIT','© OpenStreetMap contributors'])
     const foot=ids=>ids.map(i=>source(i,links[i])).join('　')
     const regionNote=L('인천 연수구의 두 동네. 2000년 전에 지은 아파트의 평균 용적률은 선학동이 동춘동의 두 배를 넘는다. 상한이 같다면 선학동에선 집을 더 지을 여지가 작다.',

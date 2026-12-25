@@ -286,6 +286,8 @@
     fitTrack()
   }
   function renderMethod(){
+    const mapped=CITY.filter(r=>r[6]!=null&&r[7]!=null), columns=mapped.filter(r=>r[4]>0).length
+    const fmt=n=>n.toLocaleString('en-US'), mapCount=fmt(mapped.length), heightCount=fmt(columns), dotCount=fmt(mapped.length-columns)
     const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>'
     const sources=[
       link('https://www.data.go.kr/data/15073271/fileData.do','K-apt'),
@@ -295,17 +297,18 @@
       link('https://www.data.go.kr/data/3073746/fileData.do',L('국토부 공시자료','MOLIT')),
       link('https://ccej.or.kr/posts/Vnt9p3',L('경실련 자료집 17쪽','CCEJ, p. 17')),
       link('https://aptchu.com/apt/11710-6249',L('리센츠','Ricenz')),
-      link('https://buildinfo.kr/b/5338a543bc42',L('헬리오시티','Helio City'))
+      link('https://buildinfo.kr/b/5338a543bc42',L('헬리오시티','Helio City')),
+      link('Price-Methods.html#locations',L('위치 확인 방법과 출처','Map methods and sources'))
     ]
     const sections=[
-      [L('어떤 아파트를 셌나','Who is counted?'),L('2026년 12월 11일 K-apt 명단의 서울·경기·인천 아파트 8,905개와 주상복합 729개를 합쳤다. 원표 6,058,708가구에 databrew 건설삼국지의 단지별 검수 결과를 반영하면 6,060,758가구다. 규모를 확인하지 못한 4곳은 단지 수에만 포함했다. 실제 거주 인구나 전국 총계로 볼 수 없다.',
-      'The 11 December 2026 K-apt register covers 8,905 apartment and 729 mixed-use complexes in Seoul, Gyeonggi and Incheon. The original 6,058,708 registered homes become 6,060,758 after databrew corrections. Four complexes lack unit counts. Registered homes do not measure occupancy.'),[0]],
-      [L('지도에 표시한 단지','Locations'),L('같은 시군구에서 도로명주소·지번·가구 수·날짜 중 세 가지 이상이 일치하고 K-apt와 APT-Rank에서 서로 한 곳으로만 연결되는 8,362개 단지를 표시했다. 공개 지도는 단지 대표점을 약 100m 격자에 맞춰 표시한다. 거리와 중심은 격자에 맞추기 전 좌표로 계산했다.',
-      'The map covers 8,362 complexes with unique matches in both registers within a district. K-apt and APT-Rank had to agree on at least three fields out of street address, lot number, number of homes and date. Public map points are snapped to a grid of about 100 m. Distance and centre calculations use unrounded coordinates.'),[1,2]],
-      [L('한 점에 몇 가구일까','How many homes are in a dot?'),L('가구 수가 확인된 K-apt 명단의 9,630개 단지를 비교했다. 좌표가 없는 단지도 포함한다. 1,000가구 이상인 단지는 1,559곳이며 등록 가구 수는 2,484,759가구다. 단지 비율은 9,630곳, 가구 비율은 6,060,758가구를 분모로 계산했다. 헬리오시티의 동서 폭은 OSM 주거동 외곽선의 동쪽 끝과 서쪽 끝의 좌표 차이다. 보행 거리는 이와 다르다.',
-      'Of the 9,630 K-apt complexes with known unit counts, including sites without coordinates, 1,559 have at least 1,000 homes. These account for 2,484,759 of 6,060,758 registered homes. Helio City’s east–west span is the difference between the outermost OSM footprint coordinates.'),[0,3]],
-      [L('연도별 지도','Timeline map'),L('2026년 12월 11일 기준 K-apt 9,634개 단지를 사용승인 연도 순으로 누적했다. 숫자는 등록 단지 전체, 지도는 위치를 확인한 8,362곳 기준이다. 지도에는 최고층이 확인된 8,093곳을 기둥으로, 나머지 269곳을 점으로 그렸다. 1976년은 그해까지 승인된 단지를 포함한다. 철거된 단지와 미등록 단지는 빠질 수 있다.',
-      'Figures count the 9,634 complexes on the 11 December 2026 K-apt register by year of approval. The map shows the 8,362 with locations. Columns indicate maximum floors at 8,093 sites and dots mark the other 269. The first year includes earlier approvals. Demolished and unregistered sites may be absent.'),[0]],
+      [L('어떤 아파트를 셌나','Who is counted?'),L('2026년 12월 11일 K-apt 명단의 서울·경기·인천 아파트 8,905개와 주상복합 729개를 합쳤다. 원표 6,058,708가구에 databrew 건설삼국지의 단지별 검수 결과를 반영하면 6,060,758가구다. 수정한 66곳 중 59곳은 2026년 1월 공시자료와 일치했다. 나머지 7곳은 K-apt 관리비 자료와 일치하지만 공시자료로 확인하지 못했다. 규모를 확인하지 못한 4곳은 단지 수에만 포함했다. 실제 거주 인구나 전국 총계로 볼 수 없다.',
+      'The 11 December 2026 K-apt register covers 8,905 apartment and 729 mixed-use complexes in Seoul, Gyeonggi and Incheon. The original 6,058,708 registered homes become 6,060,758 after databrew corrections. January 2026 assessment data corroborate 59 of 66 changes. The other seven agree with K-apt maintenance records but lack independent confirmation. Four complexes lack unit counts. Registered homes do not measure occupancy.'),[0]],
+      [L('지도에 표시한 단지','Locations'),L(`K-apt 명단 중 ${mapCount}곳의 위치를 확인했다. 단지코드와 주소, 건물 경계 등을 대조했다. 같은 주소에 여러 단지가 있으면 점이 겹칠 수 있다. 공개 지도는 단지 대표점을 약 100m 격자에 맞춰 표시한다. 거리와 중심은 격자에 맞추기 전 좌표로 계산했다.`,
+      `We located ${mapCount} registered complexes using site IDs, addresses and building outlines. Markers at shared addresses may overlap. Public map points are snapped to a grid of about 100 m. Distance and centre calculations use unrounded coordinates.`),[0,1,2,3,8]],
+      [L('한 점에 몇 가구일까','How many homes are in a dot?'),L('가구 수가 확인된 K-apt 명단의 9,630개 단지를 비교했다. 1,000가구 이상인 단지는 1,559곳이며 등록 가구 수는 2,484,759가구다. 단지 비율은 9,630곳, 가구 비율은 6,060,758가구를 분모로 계산했다. 헬리오시티의 동서 폭은 OSM 주거동 외곽선의 동쪽 끝과 서쪽 끝의 좌표 차이다. 보행 거리는 이와 다르다.',
+      'Of the 9,630 K-apt complexes with known unit counts, 1,559 have at least 1,000 homes. These account for 2,484,759 of 6,060,758 registered homes. Helio City’s east–west span is the difference between the outermost OSM footprint coordinates.'),[0,3]],
+      [L('연도별 지도','Timeline map'),L(`2026년 12월 11일 기준 K-apt ${mapCount}개 단지를 사용승인 연도 순으로 누적했다. 지도에는 최고층이 확인된 ${heightCount}곳을 기둥으로, 나머지 ${dotCount}곳을 점으로 그렸다. 1976년은 그해까지 승인된 단지를 포함한다. 철거된 단지와 미등록 단지는 빠질 수 있다.`,
+      `Figures count the 9,634 complexes on the 11 December 2026 K-apt register by year of approval. Columns indicate maximum floors at ${heightCount} sites and dots mark the other ${dotCount}. The first year includes earlier approvals. Demolished and unregistered sites may be absent.`),[0]],
       [L('영상과 건물 모형','Film and models'),L('오프닝은 Runway로 만든 AI 영상이다. 헬리오시티부터 OpenStreetMap 주거동 외곽선을 사용했다. 세 단지 178개 동의 번호와 가구 수는 2026년 1월 공동주택 공시자료로 대조했다. 동별 평균층은 층수가 있는 29개 동, 65개 동, 83개 동의 평균이다. 헬리오시티 316동은 층수 기록이 없어 윤곽만 그렸다.',
       'The Runway opening is an AI reconstruction. Models from Helio City onward use OpenStreetMap building outlines. Building numbers and unit counts for 178 blocks were checked against January 2026 records. Floor counts cover 29, 65 and 83 blocks. Helio City building 316 appears in outline only.'),[3,4]],
       [L('대지와 동 간격','Land and spacing'),L('가구당 대지는 단지 면적을 가구 수로 나눈 평균이다. 등기상 대지지분과는 다르다. 동 간격은 각 동에서 가장 가까운 주거동까지 외곽선 사이의 최단거리를 구해 중앙값으로 표시했다. 건물이 덮지 않은 땅에는 녹지와 도로, 지상 주차장이 함께 들어간다.',
@@ -314,10 +317,10 @@
       'Each complex counts once. The median uses verified maximum floor counts, grouped by approval decade from 1980 through November 2026. Demolitions can affect the comparison. Only floor counts are to scale. Façades and lights are illustrative.'),[0]],
       [L('시청에서 얼마나 멀어졌나','Distance from City Hall'),L('서울시청 부근(동경 126.978°, 북위 37.5665°)을 기준으로 각 단지 대표점까지 구면 거리를 구했다. 방향과 거리를 동서·남북 두 축에 옮긴 다음 두 좌표를 각각 평균한 곳이 시기별 중심이다. 각 단지에 같은 무게를 주거나 등록 가구 수만큼 가중했다. 평균거리는 단지별 직선거리의 평균이다. 위치가 있는 단지만 포함했다.',
       'Great-circle distances from a reference point at Seoul City Hall (126.978° E, 37.5665° N). We averaged the east and north components of distance and bearing, with one vote per site or per registered home. The mean distance is computed separately. Only matched sites count.'),[0,1]],
-      [L('서른 살이 된 집','Aging in place'),L('각 해 12월 11일에서 선택한 20·30·40년을 뺀 날까지 사용승인을 받은 단지의 가구 수를 6,060,758로 나눴다. 지도에서 위치를 확인한 8,362곳, 수치에는 9,634곳을 썼다. 가구 수 미상 4곳은 단지 수만 센다. 미래의 공급과 멸실, 정비사업은 가정에 넣지 않았다. 에필로그의 야경은 AI로 재구성했다.',
-      'We divide homes in complexes approved at least 20, 30 or 40 years before each 11 December by 6,060,758. All 9,634 complexes count, including four without unit totals. The map shows 8,362 matched sites. The exercise assumes no construction, demolition or redevelopment. The closing nightscape is AI-generated.'),[0,1]],
-      [L('같은 땅에 놓는 법','Putting sites on equal ground'),L('시범현대는 경실련이 정리한 수치를, 두 송파 단지는 건축물대장 재게시 수치를 사용했다. 대지면적으로 건축면적을 나누면 건폐율, 용적률 산정용 연면적을 나누면 용적률이다. 각각에 100을 곱해 %로 표시한다. 경실련 표의 일부 동 수와 가구 수가 공시자료와 달라 이 항목은 K-apt와 공시자료가 일치하는 값을 썼다. 1만 ㎡당 가구 수는 단지 가구 수에 10,000을 곱하고 대지면적으로 나눈 값이다.',
-      'The older case uses CCEJ figures, the two Seoul cases use published building register extracts. Coverage divides footprint area by site area. FAR divides qualifying floor area by site area. Homes per hectare equal registered units × 10,000 / land area in m².'),[5,6,7]]
+      [L('서른 살이 된 집','Aging in place'),L(`각 해 12월 11일에서 선택한 20·30·40년을 뺀 날까지 사용승인을 받은 단지의 가구 수를 6,060,758로 나눴다. 지도에서 위치를 확인한 ${mapCount}곳, 수치에는 9,634곳을 썼다. 가구 수 미상 4곳은 단지 수만 센다. 미래의 공급과 멸실, 정비사업은 가정에 넣지 않았다. 보정 전 명단을 쓰면 2036년 12월 11일에 30년 이상인 집의 비율은 50.4%, 보정 후에는 50.5%다. 에필로그의 야경은 AI로 재구성했다.`,
+      `We divide homes in complexes approved at least 20, 30 or 40 years before each 11 December by 6,060,758. All 9,634 complexes count, including four without unit totals. The map shows ${mapCount} matched sites. The exercise assumes no construction, demolition or redevelopment. At the December 2036 cut-off the 30+ share is 50.4% before unit corrections and 50.5% after them. The closing nightscape is AI-generated.`),[0,1]],
+      [L('같은 땅에 놓는 법','Putting sites on equal ground'),L('시범현대 대지면적은 경실련 연구표를 따랐다. 대장 원본과는 대조하지 못했다. 두 송파 단지는 건축물대장 재게시 수치를 사용했다. 대지면적으로 건축면적을 나누면 건폐율, 용적률 산정용 연면적을 나누면 용적률이다. 각각에 100을 곱해 %로 표시한다. 경실련 표의 일부 동 수와 가구 수가 공시자료와 달라 이 항목은 K-apt와 공시자료가 일치하는 값을 썼다. 1만 ㎡당 가구 수는 단지 가구 수에 10,000을 곱하고 대지면적으로 나눈 값이다.',
+      'Sibeom Hyundai’s site area comes from CCEJ. We could not check it against the original register. The two Seoul cases use published building register extracts. Coverage divides footprint area by site area. FAR divides qualifying floor area by site area. Homes per hectare equal registered units × 10,000 / land area in m².'),[5,6,7]]
     ]
     el('methods').innerHTML=sections.map(([heading,copy,ids])=>'<details><summary>'+heading+'</summary><p>'+copy+'</p><p>'+ids.map(i=>sources[i]).join(' · ')+'</p></details>').join('')+
       seoul.sources(link)+
