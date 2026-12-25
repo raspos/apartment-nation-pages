@@ -44,44 +44,53 @@ window.GuidedReading=function(options){
       plan.push({id,y:Math.round(Math.min(max,Math.max(0,y))),hold,travel,linear,at})
     }
     const scene=(id,hold,travel,straight)=>mark(id,seek(id),hold,travel,straight)
-    function page(id,selector,hold,travel=1){
+    function page(id,selector,seconds,travel=1){
       const node=$(selector)
       if(!node)return
-      const start=cssTop(node)
-      mark(id,start,hold,travel)
-      // Keep long text and the bottom of the comparison table on screen.
-      const tail=node.offsetHeight-h
-      if(tail>h*.075){
-        const count=Math.ceil(tail/(h*.88))
-        for(let i=1;i<=count;i++)mark(id+'-'+i,start+tail*i/count,Math.min(hold,3.2+tail/count/h*6),id==='living'?2.35:1.15)
-      }
+      const start=cssTop(node),tail=node.offsetHeight-h
+      if(tail<=h*.075){mark(id,start,seconds,travel);return}
+      // One reading budget per spread. Share it with the lower chart on a
+      // short screen instead of repeating the whole pause for each fold.
+      const count=Math.ceil(tail/(h*.88))
+      const heightPerStep=tail/count/h
+      const pan=.72+.65*heightPerStep
+      const lower=Math.min(seconds*.5,3.5+heightPerStep*6)
+      const first=Math.max(seconds*.54,seconds-(lower+pan)*count)
+      mark(id,start,first,travel)
+      for(let i=1;i<=count;i++)mark(id+'-'+i,start+tail*i/count,lower,pan)
     }
     mark('home',0,0)
     if(!still())mark('title',title*h,3.3,1.1)
-    scene('site',4.8,2.6);scene('outline',6.3,2.1)
-    scene('scale',4.7,1.6);scene('homes',5.7,1.45);scene('choice',8.8)
-    page('birth','.br-gap',9.2);page('record','.br-record',7.6);page('supply','.br-rise',9.4)
-    page('stock','#stock',10)
-    scene('rewind',3.4,1.65);scene('time',2.5,1.65)
+    // One building, one dot, then a change in the unit being counted.
+    scene('site',9,2.7);scene('outline',11,2.4)
+    scene('scale',7,1.35);scene('homes',9,1.35);scene('choice',16)
+    page('birth','.br-gap',23);page('record','.br-record',19);page('supply','.br-rise',23)
+    page('stock','#stock',23)
+    scene('rewind',6,1.35);scene('time',4,1.3)
     const time=seek('time')
-    mark('expansion',time+3.65*h,3.9,13.5,true)
-    scene('centers',3.6,1.3);scene('radius',5.7,7.2,true)
-    mark('land',seek('land')+.30*h,3.7,2.55)
-    page('compare','#comparison',8.8,1.55)
-    page('estates','#estates',10)
-    scene('alley',6,1.4);mark('lane',seek('alley')+h,6.8,2.1)
-    mark('clearance',seek('alley')+1.44*h,2.3,1.3)
-    scene('streets',7.5,2);scene('blocks',7.5,3.5,true)
-    scene('height-cut',3.3);scene('rise',6.6,2.35)
-    page('living','#living .lv-stage',6.4);page('parking','.lv-parking',8.7);page('sale','.lv-sale',8.9)
-    scene('price',5.7,1.3);scene('today',5,3.85);scene('seoul',3.4,1.8);scene('gangnam',4.2,1.85)
-    page('regional','#regional-pay',9.4);page('income','#race-page',10.2);page('outrun','#outrun-page',9.5)
-    scene('divide',5.5);scene('finishline',6.3,3.4);page('twins','#report .chapter-spread',9.6)
-    scene('budget',9.7);page('wealth','#wealth-page',9.1);page('old-price','#age-price',8.9)
-    scene('age',5.8);scene('half',6.2,3.45,true);scene('future',4.3,3.45,true)
-    page('renewal','.rn-garak',9.7);page('incheon','.rn-incheon',9.3)
-    page('plans','#plans',11)
-    scene('people',8.6);scene('overlap',9.2,2.5)
+    // The first complex outside Seoul is visible for only two of 50 years.
+    // Hold that caption once during playback, without adding a scroll step.
+    if(!still())mark('suwon',time+3.65*h*2/50,3.6,1.36,true)
+    mark('expansion',time+3.65*h,4,32.64,true)
+    scene('centers',6,1.15);scene('radius',7,11,true)
+    mark('land',seek('land')+.30*h,5,1.9)
+    page('compare','#comparison',22,1.35)
+    page('estates','#estates',19)
+    // Let the street photograph disappear before the split view moves.
+    scene('alley',11,1.2);mark('lane',seek('alley')+h,16,1.85)
+    mark('clearance',seek('alley')+1.44*h,4,1.6)
+    scene('streets',15,2.5);scene('blocks',17,4.2,true)
+    scene('height-cut',6);scene('rise',13,1.95)
+    page('living','#living .lv-stage',19);page('parking','.lv-parking',17);page('sale','.lv-sale',21)
+    scene('price',10,1.25);scene('today',9,6);scene('seoul',5,1.75);scene('gangnam',5,1.75)
+    page('regional','#regional-pay',17);page('income','#race-page',24);page('outrun','#outrun-page',19)
+    scene('divide',11);scene('finishline',11,7);page('twins','#report .chapter-spread',24)
+    scene('budget',21);page('wealth','#wealth-page',18);page('old-price','#age-price',18)
+    // Read the 2036 crossing before continuing to 2046.
+    scene('age',12);scene('half',14,6,true);scene('future',9,5,true)
+    page('renewal','.rn-garak',23);page('incheon','.rn-incheon',23)
+    page('plans','#plans',23)
+    scene('people',16);scene('overlap',19,2)
     finale.stops(mark,max)
     return score.align(plan.sort((a,b)=>a.y-b.y).filter((s,i,v)=>!i||s.y>v[i-1].y+4))
   }
@@ -265,7 +274,7 @@ window.GuidedReading=function(options){
   // One intentional gesture crosses one visual beat. Native scrolling stays
   // available in overflowing copy, scrolling charts and all dialogs.
   function step(dir,origin=scrollY){
-    const plan=sequence(),eps=Math.max(6,Math.min(96,fixed()*.105))
+    const plan=sequence().filter(m=>m.id!=='suwon'),eps=Math.max(6,Math.min(96,fixed()*.105))
     // Under reduced motion a half-completed dissolve already displays its nearer line.
     if(still()&&origin>=finale.start()){
       const nearest=plan.reduce((a,b)=>Math.abs(b.y-origin)<Math.abs(a.y-origin)?b:a)

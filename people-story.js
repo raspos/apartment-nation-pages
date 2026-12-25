@@ -42,21 +42,21 @@ window.PeopleStory=function(){
     const [d0,d1]=groups.map(g=>pct(100*share(g)))
     const copy=[
       [L('프롤로그　 /　 전국','PROLOGUE　 /　 KOREA'),
-       L('절반이 넘는 가구가 <br>아파트에 산다','A nation moves <br>into apartments'),
-       L('1970년 아파트에 사는 가구는 전국의 0.7%였다. 2020년엔 51.5%로 절반을 넘었다.','In 1970 fewer than one in a hundred households in Korea lived in an apartment. By 2020 more than half did.'),
-       L('2025년엔 전국 일반가구의 <b>'+now.aptHouseholdPct+'%</b>가 아파트에 살았다. 전국 주택 중 아파트 비중은 <b>'+now.aptHomePct+'%</b>였다.','In 2025 apartments accounted for <b>'+now.aptHomePct+'%</b> of Korea’s homes. They housed <b>'+now.aptHouseholdPct+'%</b> of private households.'),
+       L('절반이 넘는 가구가 <br>아파트에 산다','Most households <br>live in apartments'),
+       L('1970년 전국 가구의 0.7%만 아파트에 살았다. 2020년엔 51.5%, 2025년엔 일반가구의 <b>'+now.aptHouseholdPct+'%</b>로 늘었다.','In 1970, just 0.7% of households in South Korea lived in apartments. By 2020 the share was 51.5%. In 2025 it reached <b>'+now.aptHouseholdPct+'%</b> of private households.'),
+       L('그해 전국 주택의 <b>'+now.aptHomePct+'%</b>가 아파트였다. 집이 모자라던 시절, 서울은 왜 아파트를 택했을까.','That year, apartments made up <b>'+now.aptHomePct+'%</b> of all homes in the country. Why did Seoul turn to apartments to ease its housing shortage?'),
        L('인구주택총조사 · 통계개발원 · 연합뉴스 · 국가기록원','Census · Statistics Research Institute · Yonhap · National Archives'),
        L('01　탄생 ↓','01　The birth ↓')],
       [L('에필로그　 /　 가구와 주택','EPILOGUE　 /　 HOUSEHOLDS'),
        L('사람은 줄고 <br>가구는 늘었다','Fewer people, <br>more households'),
-       L('2020년부터 5년간 전국 인구는 <b>'+fmt(-n)+'명</b> 줄었다. 같은 기간 가구 수는 <b>'+fmt(m)+'가구</b> 늘었다.','From 2020 to 2025 Korea lost <b>'+fmt(-n)+' residents</b> and gained <b>'+fmt(m)+' households</b>. One-person households alone grew by '+fmt(o)+'.'),
+       L('집이 얼마나 더 필요할지는 인구만 봐서는 알 수 없다. 2020년부터 5년간 전국 인구는 <b>'+fmt(-n)+'명</b> 줄고 가구 수는 <b>'+fmt(m)+'가구</b> 늘었다.','How many homes does a country need? From 2020 to 2025, South Korea lost <b>'+fmt(-n)+' residents</b> and gained <b>'+fmt(m)+' households</b>. One-person households alone grew by '+fmt(o)+'.'),
        L('혼자 사는 가구만 '+fmt(o)+'가구 늘었다. 아파트는 '+fmt(a)+'채 늘었다.','Over those five years Korea gained '+fmt(a)+' apartments.'),
        L('인구주택총조사','Population and Housing Census'),
        L('인구와 노화 ↓','Aging ↓')],
       [L('에필로그　 /　 수도권','EPILOGUE　 /　 CAPITAL REGION'),
        L('인구가 줄어든 <br>37곳의 2036년','Older homes in <br>shrinking areas'),
-       L('2020~2025년 수도권 65곳 중 37곳에서 인구가 줄었다. 지금 단지가 그대로 남으면 2036년, 이곳에서 준공 30년 이상 아파트 비중은 가구 수 기준 <b>'+d0+'</b>다. 인구가 늘어난 28곳은 <b>'+d1+'</b>다.','From 2020 to 2025 the population fell in 37 of 65 areas around Seoul. If today’s apartments stay in place, <b>'+d0+'</b> in those areas will be at least 30 years old in 2036, compared with <b>'+d1+'</b> in growing areas.'),
-       L('인천 부평구는 인구가 늘었어도 이 비율이 69.1%에 이른다.','In Bupyeong, Incheon, the population grew, yet the share reaches 69.1%.'),
+       L('수도권 65곳 중 37곳에서 2020~2025년 인구가 줄었다. 지금 단지가 그대로 남으면 2036년 이곳 아파트의 <b>'+d0+'</b>가 준공 30년 이상이다. 인구가 늘어난 28곳은 <b>'+d1+'</b>다.','From 2020 to 2025 the population fell in 37 of 65 areas around Seoul. If today’s apartments stay in place, <b>'+d0+'</b> in those areas will be at least 30 years old in 2036, compared with <b>'+d1+'</b> in growing areas.'),
+       L('인천 부평구에선 인구가 늘었어도 이 비율이 69.1%에 이른다. 한꺼번에 지은 집들을 어떻게 고쳐 쓰고 다시 지을까.','Even in Bupyeong, Incheon, where the population grew, the figure is 69.1%. How will we repair or replace so many homes built at once?'),
        L('인구주택총조사 · K-apt','Census · K-apt'),
        L('다음 세대의 도시 ↓','The next city ↓')]
     ][index]

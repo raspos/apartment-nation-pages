@@ -71,15 +71,15 @@ window.AhyeonStory=function(root,jump){
   const osm='https://www.openstreetmap.org/copyright'
   function wording(i){
     const chapters=L([
-      ['2005　 /　 서울 아현동','사라지는 골목','신촌로 남쪽 언덕. 골목에서 갈라진 샛길마다 단독주택과 다세대주택이 붙어 있었다.',''],
-      ['2010　 /　 아현 일대','골목에 살던 사람들','아현3구역에 살던 4,645가구 중 3,760가구. 다섯 집에 네 집꼴로 세를 살았다.','구역 안에 있던 건물은 1,912동. 2009년 11월, 재개발 공사가 시작됐다.'],
-      ['2005 → 2014　 /　 아현3구역 북쪽','골목 자리에 난 산책로','2005년엔 작은 지붕 사이로 골목이 뻗었다. 지금은 마포래미안푸르지오 1단지 여덟 동 사이로 산책로가 지난다.',''],
-      ['2014　 /　 마포래미안푸르지오','골목에서 단지로','아현3구역에 최고 30층짜리 아파트 51개 동이 들어섰다. 공원과 주민 시설도 생겼다.','새로 지은 3,885채 중 임대주택은 661채. 이 골목에 세 들던 사람 중 몇 가구가 돌아왔을까.']
+      ['2005　 /　 서울 아현동','사라지는 골목','신촌로 남쪽 언덕. 아파트 3,885채가 들어설 자리에 단독주택과 다세대주택이 골목을 따라 붙어 있었다.',''],
+      ['2010　 /　 아현 일대','골목에 살던 사람들','재개발 전 아현3구역에 살던 4,645가구 중 3,760가구가 세입자였다. 다섯 집에 네 집꼴이다.','건물 1,912동이 있던 이곳에서 2009년 11월 재개발 공사가 시작됐다.'],
+      ['2005 → 2014　 /　 아현3구역 북쪽','골목 자리에 난 산책로','작은 지붕들 사이로 골목이 뻗어 있던 자리다. 지금은 마포래미안푸르지오 1단지 여덟 동 사이로 산책로가 지난다.',''],
+      ['2014　 /　 마포래미안푸르지오','골목에서 단지로','아현3구역에 아파트 51개 동이 들어섰다. 가장 높은 동은 30층. 공원과 주민 시설도 생겼다.','새집 3,885채 중 661채는 임대주택이었다. 이 동네에 세 들어 살던 사람들 중 몇 가구가 돌아왔을까.']
     ],[
-      ['2005　 /　 AHYEON, SEOUL','Vanishing alleys','South of Sinchon-ro, one narrow lane led to another. Houses and small apartment buildings stood almost eave to eave on the hillside.',''],
-      ['2010　 /　 AHYEON','Who lived here?','Of the 4,645 households in Ahyeon District 3, 3,760 rented their homes. That was four in five.','Officials counted 1,912 structures. Construction began in November 2009.'],
-      ['2005 → 2014　 /　 NORTH AHYEON 3','The same hillside','A web of lanes ran between small roofs. Today, paths wind between the eight buildings of the first complex.',''],
-      ['2014　 /　 MAPO RAEMIAN PRUGIO','A new neighbourhood','The 51 apartment buildings rise as high as 30 storeys. Of the 3,885 homes, 661 were rental units.','Residents gained parks and shared facilities. How many former neighbours would meet again?']
+      ['2005　 /　 AHYEON, SEOUL','Vanishing alleys','On a hillside south of Sinchon-ro, houses and small blocks of flats lined narrow alleys. The site would hold 3,885 apartments.',''],
+      ['2010　 /　 AHYEON','Who lived here?','Before redevelopment, 3,760 of the 4,645 households in Ahyeon District 3 rented their homes. That was four in five.','Work began in November 2009 on a site that had held 1,912 buildings.'],
+      ['2005 → 2014　 /　 NORTH AHYEON 3','Where the alleys ran','Follow the lanes between the rooftops. Today, footpaths wind between eight apartment blocks on this part of the hillside.',''],
+      ['2014　 /　 MAPO RAEMIAN PRUGIO','A new neighbourhood','The 51 apartment blocks rise as high as 30 storeys. The neighbourhood gained parks and shared facilities.','Of the 3,885 new homes, 661 were for rent. How many of the tenants who lived here came back?']
     ])
     const [k,h,a,b]=chapters[i]
     text.innerHTML='<p class="kicker">03　 /　 '+k+'</p><h2 id="alley-title">'+h+'</h2><p>'+a+'</p>'+(b?'<p class="su-insight">'+b+'</p>':'')

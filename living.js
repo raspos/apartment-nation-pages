@@ -139,8 +139,8 @@
         <div class="lv-copy">
           <p class="kicker">${C('04　 /　 변화','04　 /　 THE WAY WE LIVE')}</p>
           <h2>${C('거실 옆으로 <br>방 세 개가 나란히','Three bedrooms <br>along the front')}</h2>
-          <p>${C('두 집의 전용면적 차이는 1㎡. 1980년대 평면도에선 거실과 방 하나가 앞을 향했다. 2018년 입주 예정이던 집에선 방 세 개가 모두 거실과 나란히 놓였다.', 'In the 1980s plan, one bedroom faces front alongside the living room. In the later plan all three do. The homes differ by just 1 m².')}</p>
-          <p class="lv-note">${C('서울 85㎡급 아파트 평면도 1,713개를 보면 앞쪽에 놓인 방과 거실은 2000년 평균 2칸에서 2020년 3.4칸으로 늘었다.', 'Among 1,713 floor plans for 85 m² homes in Seoul, the average number of front bays rose from 2 in 2000 to 3.4 in 2020.')}</p>
+          <p>${C('1980년대 83㎡ 평면도에선 방 두 개가 집 뒤쪽에 있다. 2018년 입주 예정이던 84㎡ 집에선 방 세 개가 모두 거실과 나란히 앞을 향한다.', 'In the 83 m² plan from the 1980s, two bedrooms face the back. In the 84 m² home slated for 2018, all three face the front alongside the living room.')}</p>
+          <p class="lv-note">${C('서울의 85㎡급 아파트 평면도 1,713개를 보면, 앞쪽에 놓인 방과 거실은 2000년 평균 2칸에서 2020년 3.4칸으로 늘었다.', 'Across 1,713 plans for Seoul apartments of about 85 m², the average number of rooms facing the front rose from 2 in 2000 to 3.4 in 2020.')}</p>
         </div>
         <div class="lv-homes">
           <div class="lv-toolbar"><span>${C('전면의 방과 거실','Front rooms')}</span><div><button type="button">${C('평면','Plan')}</button><button type="button">${C('입체','Cutaway')}</button></div></div>
@@ -157,8 +157,8 @@
       <div class="lv-copy">
         <p class="kicker">${C('04　 /　 현관 밖','04　 /　 OUTSIDE THE DOOR')}</p>
         <h2>${C('주차장이 <br>지하로 내려갔다','Parking went <br>underground')}</h2>
-        <p>${C('수도권에서 1980년대에 지은 단지는 주차 공간의 4.9%가 지하에 있다. 2020년 이후 지은 단지는 94.8%다. 가구당 주차 공간도 0.64대에서 1.24대로 늘었다.', 'Underground parking accounts for 4.9% of spaces at sites built in the 1980s around Seoul and 94.8% at those built since 2020. Spaces per home rose from 0.64 to 1.24.')}</p>
-        <p class="lv-note">${C('계단이나 승강기에서 곧바로 집으로 들어가는 계단식 단지의 비중도 42.5%에서 69.9%로 커졌다.', 'The share of sites where homes open onto a stair or lift landing rose from 42.5% to 69.9%.')}</p>
+        <p>${C('수도권에서 1980년대에 지은 아파트는 주차 공간의 4.9%가 지하다. 2020년 이후 단지는 94.8%다. 가구당 주차 공간은 0.64대에서 1.24대로 늘었다.', 'In complexes built in the Seoul region in the 1980s, 4.9% of parking spaces are underground. In those built since 2020, the share is 94.8%. Spaces per home rose from 0.64 to 1.24.')}</p>
+        <p class="lv-note">${C('현관문을 열면 곧바로 계단이나 승강기와 마주하는 계단식 단지의 비중도 42.5%에서 69.9%로 늘었다.', 'The share of complexes where front doors open directly onto a stair or lift landing rose from 42.5% to 69.9%.')}</p>
       </div>
       <div class="lv-chart">
         <p class="lv-key">${C('가구당 주차 공간 · 사용승인 시기별','Parking spaces per home by approval period')}</p>
@@ -175,15 +175,15 @@
       <div class="lv-copy">
         <p class="kicker">${C('04　 /　 가족과 집의 크기','04　 /　 HOUSEHOLD AND HOME')}</p>
         <h2>${C('식구가 줄면 <br>집도 작아질까','Smaller households, <br>smaller homes?')}</h2>
-        <p>${C('전국의 가구당 평균 인원은 1985년 4.16명에서 2010년 2.69명, 2025년 2.16명으로 줄었다.', 'The average private household in Korea shrank from 4.16 people in 1985 to 2.69 in 2010 and 2.16 in 2025.')}</p>
-        <p>${C('수도권에서 팔린 아파트의 전용면적 중앙값은 2016년 83.85㎡에서 2026년 78.12㎡로 줄었다. 60㎡ 이하의 거래 비중은 40% 안팎에 머물렀다.', 'The median size of apartments sold in the capital region fell over ten years. Homes of 60 m² or less held near 40% of sales. Those over 60 m² and up to 85 m² gained ground.')}</p>
-        <p class="lv-note">${C('10년 전과 같은 단지, 같은 면적의 집을 사려면 얼마가 더 필요할까.', 'How much did prices change for the same size of home at the same address?')}</p>
+        <p>${C('1985년 전국의 가구당 평균 인원은 4.16명이었다. 2010년엔 2.69명, 2025년엔 2.16명으로 줄었다.', 'Across Korea, the average household shrank from 4.16 people in 1985 to 2.69 in 2010 and 2.16 in 2025.')}</p>
+        <p>${C('수도권에서 팔린 아파트의 전용면적 중앙값은 2016년 83.85㎡에서 2026년 78.12㎡로 줄었다.', 'In the Seoul region, the median floor area of apartments sold fell from 83.85 m² in 2016 to 78.12 m² in 2026.')}</p>
+        <p class="lv-note">${C('전용 60㎡ 이하의 거래 비중은 두 해 모두 40% 안팎이었다.', 'Homes of 60 m² or less accounted for about 40% of sales in both years.')}</p>
       </div>
       <div class="lv-chart">
         <p class="lv-key">${C('수도권 아파트 매매 · 전용면적별 계약 비중','Share of capital-region sales by net floor area')}</p>
         <div class="lv-area-legend"><span>≤ 60㎡</span><span>${C('60㎡ 초과~85㎡ 이하','>60 to 85 m²')}</span><span>&gt; 85㎡</span></div>
         ${sales.map(areaBar).join('')}
-        <p class="lv-bridge">${C('거래 세 건 중 한 건은 전용 84㎡대였다. 비중은 <b>32.1%에서 34.1%</b>로 늘었다.', 'The 84 to under 85 m² band alone rose from <b>32.1% to 34.1%</b> of all sales.')}</p>
+        <p class="lv-bridge">${C('거래 세 건 중 한 건은 전용 84㎡대였다. 비중은 <b>32.1%에서 34.1%</b>로 늘었다. 같은 단지, 같은 면적의 집값은 10년 새 얼마나 달라졌을까.', 'About one sale in three was for an 84 m² home, up from <b>32.1% to 34.1%</b>. What did the same floor area cost in the same complex a decade later?')}</p>
         <button type="button" class="lv-next">${C('05　같은 집, 다른 세상 ↓','05　The price of a home ↓')}</button>
       </div>
       <p class="lv-source">${citation(0,C('인구주택총조사 1985·2010','1985 and 2010 census'))}　${citation(1,'2025')}　${citation(5,C('국토부 실거래가','MOLIT sales'))}<span>${C('각 해 1~10월','Jan–Oct each year')}</span></p>

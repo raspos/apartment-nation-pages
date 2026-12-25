@@ -54,10 +54,10 @@ window.ComplexSizes=function(root,registry){
       state=key
       const L=(ko,eng)=>en?eng:ko
       title.innerHTML=homes?L('열 가구 중 <br>네 가구','Four homes <br>in ten'):L('한 점에 <br>천 가구 이상','A thousand <br>homes or more')
-      story.textContent=homes?L('단지 수로는 '+pct(siteShare)+'. 가구 수로 세면 수도권 '+fmt(total)+'가구 중 '+fmt(large)+'가구가 대단지에 모여 있다.',
-        'Large complexes account for '+fmt(large)+' of the region’s '+fmt(total)+' homes.'):
-        L('1,000가구 이상인 대단지는 수도권 '+fmt(all.length)+'곳 중 '+fmt(groups[0].length)+'곳이다.',
-        fmt(groups[0].length)+' of the region’s '+fmt(all.length)+' complexes have at least 1,000 homes.')
+      story.textContent=homes?L('1,000가구 이상 단지는 전체의 '+pct(siteShare)+'. 이곳에 수도권 아파트 '+fmt(total)+'가구 중 '+fmt(large)+'가구가 모여 있다.',
+        'Just '+pct(siteShare)+' of the complexes account for '+fmt(large)+' of the region’s '+fmt(total)+' homes.'):
+        L('한 칸이 한 단지다. 가구 수가 확인된 '+fmt(all.length)+'곳 중 '+fmt(groups[0].length)+'곳이 1,000가구 이상이다.',
+        'Each square is one complex. Of the '+fmt(all.length)+' with a known size, '+fmt(groups[0].length)+' have at least 1,000 homes.')
       note.textContent=homes?L('가구 수에 비례한 칸 넓이','Area reflects the number of homes'):
         L('한 칸에 한 단지','One complex per square')
       number.textContent=pct(homes?unitShare:siteShare)

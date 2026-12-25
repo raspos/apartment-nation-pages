@@ -129,12 +129,12 @@
     el('year').textContent=y
     scrub.value=y
     el('sums').textContent=L(n(record.count)+'개 단지 · '+n(record.homes)+'가구',n(record.count)+' sites · '+n(record.homes)+' homes')
-    const text=y<1978?L('여의도와 이촌동에 아파트가 한강을 따라 늘어섰다.','Apartments lined the Han River in Yeouido and Ichon-dong.'):
-      y<1980?L('1978년, 수원 파장동에 삼익아파트가 들어섰다.','In 1978, Samik Apartments opened in Pajang-dong, Suwon.'):
-      y<1990?L('서울 남쪽 개포동에서 서쪽 목동, 북쪽 상계동까지 대단지가 들어섰다.','Large apartment complexes spread across Gaepo, Mokdong and Sanggye.'):
-      y<2000?L('분당과 일산에 입주가 시작됐다. 새로 지은 수도권 아파트 가구 중 경기·인천의 비중이 1980년대 35.8%에서 1990년대 70.2%로 뛰었다.','As new towns such as Bundang and Ilsan took shape, the share of homes built outside Seoul rose from 35.8% in the 1980s to 70.2% in the 1990s.'):
-      y<2010?L('2000년대에 지은 단지는 3,043곳. 2004년 한 해에만 415곳이 들어섰다.','The 2000s brought 3,043 complexes, including 415 in 2004 alone.'):
-      y<2020?L('2010년대에 지은 수도권 아파트는 가구 수로 따져 78.9%가 경기·인천에 몰렸다.','Nearly four in five homes built in the 2010s are in Gyeonggi or Incheon.'):
+    const text=y<1978?L('한강변 여의도와 이촌동. 분양 광고 속 시범아파트도 여기 있다.','The Sibum apartments from the newspaper ad stand by the Han in Yeouido.'):
+      y<1980?L('서울 밖 등록 단지 중 가장 오래된 곳은 수원 파장삼익(1978년)이다.','The oldest listed complex outside Seoul is Pajang Samik in Suwon, built in 1978.'):
+      y<1990?L('서울 남쪽 개포동, 서쪽 목동, 북쪽 상계동에 대단지가 들어섰다.','Large complexes rose across Seoul, from Gaepo in the south to Mokdong in the west and Sanggye in the north.'):
+      y<2000?L('분당·일산 입주가 시작됐다. 수도권 새 아파트 가구 중 경기·인천의 몫은 1980년대 35.8%에서 1990년대 70.2%로 뛰었다.','Residents moved into Bundang and Ilsan. Gyeonggi and Incheon’s share of new apartments rose from 35.8% in the 1980s to 70.2% in the 1990s.'):
+      y<2010?L('지금 남은 수도권 단지 중 3,043곳이 2000년대에 들어섰다. 2004년 한 해에만 415곳이다.','Of the complexes still standing, 3,043 date to the 2000s, including 415 from 2004 alone.'):
+      y<2020?L('2010년대에 지은 수도권 아파트는 가구 수로 78.9%가 경기·인천에 있다.','Gyeonggi and Incheon account for 78.9% of the capital region’s apartments built in the 2010s.'):
       L('2020년, 수도권 인구가 전국 인구의 절반을 넘었다.','By 2020, more than half of South Korea’s population lived in the capital region.')
     el('insight').textContent=text
     bars.forEach((b,i)=>b.classList.toggle('elapsed',i<=y-1976))

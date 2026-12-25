@@ -33,9 +33,9 @@ window.Journal=(()=>{
       const m=all[i].by[weighted],prior=all[4].by[weighted],recent=all[5].by[weighted]
       const north=(recent.y-prior.y).toFixed(1),d0=prior.d.toFixed(1),d1=recent.d.toFixed(1)
       find('.kicker').textContent=L('02　 /　 팽창　　수도권','02　 /　 EXPANSION　　CAPITAL REGION')
-      find('h2').innerHTML=L('서울시청에서 <br>멀어지는 새집','The centre moved north. <br>Homes spread farther.')
-      find('.geo-lede').textContent=L('2020년 이후 지은 아파트는 서울시청에서 평균 '+d1+'km 떨어져 있다. 2010년대엔 '+d0+'km였다. 두 시기의 아파트 분포를 비교하면 중심은 북쪽으로 '+north+'km 옮겨갔다.',
-        'The centre of apartments built since 2020 lies '+north+' km north of the 2010s centre. Their average distance from Seoul City Hall grew from '+d0+' to '+d1+' km.')
+      find('h2').innerHTML=L('서울시청에서 <br>멀어지는 새집','Farther from <br>Seoul City Hall')
+      find('.geo-lede').textContent=L('수도권 새 아파트에서 서울시청까지 평균 거리는 2010년대 '+d0+'km에서 2020년 이후 '+d1+'km로 늘었다. 새 아파트 분포의 중심은 북쪽으로 '+north+'km 옮겨갔다.',
+        'Apartments built in the 2010s averaged '+d0+' km from Seoul City Hall. For those built since 2020 the average is '+d1+' km. The centre of the newer group lies '+north+' km farther north.')
       b.forEach((v,j)=>{v.textContent=L(['단지 기준','가구 기준'][j],['Per complex','Per home'][j]);v.setAttribute('aria-pressed',String(j===weighted))})
       years.forEach((v,j)=>{v.textContent=eralabel(j+1,en);v.setAttribute('aria-pressed',String(i===j+1))})
       find('.geo-distance').innerHTML='<strong>'+m.d.toFixed(1)+' <span>km</span></strong> '+L('시청까지 평균 거리','Mean distance to City Hall')
@@ -103,7 +103,7 @@ window.Journal=(()=>{
     const money=x=>en?'₩'+n(+(x/100).toFixed(2))+'m':n(Math.round(x))+'만 원'
     const seoul=areas.find(r=>r.k==='서울'),incheon=areas.find(r=>r.k==='인천')
     const ratio=year=>(seoul[year]/incheon[year]).toFixed(1)
-    $('region-gain').textContent=L('전용면적 1㎡당 집값은 2016년 서울이 인천의 '+ratio('a16')+'배였다. 2026년엔 '+ratio('a26')+'배로 벌어졌다.',
+    $('region-gain').textContent=L('2016년 서울의 전용 1㎡당 거래가 중앙값은 인천의 '+ratio('a16')+'배였다. 2026년엔 그 차이가 '+ratio('a26')+'배로 벌어졌다.',
       'In 2016, the median price per square metre in Seoul was '+ratio('a16')+' times that in Incheon. A decade later, it was '+ratio('a26')+' times as high.')
     const old=root.querySelector('select')?.selectedIndex||0
     root.innerHTML='<div class="unit-title"><p>'+L('전용 1㎡당 거래 중앙값','Median price per m²')+'</p><select aria-label="'+L('지역별 가격','Regional prices')+'"></select></div><div class="unit-key"><span>2016</span><span>2026</span></div><div class="unit-rows"></div><p class="fine unit-note"></p>'

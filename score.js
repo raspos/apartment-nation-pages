@@ -1,6 +1,6 @@
 // The recording runs at its original speed, independent of the visual guide.
-// Layout and cue times are used only to find the right spot on entry or a jump.
-window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
+// Use the visual clock to place the edit, never to stretch the recording.
+window.DocumentaryScore=function({L,film,still,active,frame,rate=()=>1,resume,sequence}){
   const audio=document.getElementById('documentary-music')
   const video=document.getElementById('flight')
   const button=document.getElementById('score-toggle')
@@ -9,6 +9,16 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
     alley:191.4,living:244.65,price:280.7,divide:339.6,age:397.1,people:454.3,end:476.3
   }
   const chapters=new Set(['home','birth','stock','compare','living','price','divide','age','people','end'])
+  // [next movement, outgoing point, lengths that can be revisited in seconds].
+  // Four-second overlaps selected by matching the level and spectrum of the
+  // existing master, inside each movement and outside its recorded dissolves.
+  const reprises=[
+    ['time',100.5,[9.5,16,31.5,35.75,41,54.25,59,67.25,72]],
+    ['alley',178.5,[9.25,20.25,24,37.5,43.5,49.5,59.75]],
+    ['price',268,[15,23,27.75,38.75,43,50.5,63,67]],
+    ['age',387.25,[8,23.5,24,39.5,40,50.5,63,64,77,85.5,89.5,101.75]],
+    ['end',467,[10.25,23.75,24,39.75,40,55.25,63.75]]
+  ]
   let marks,sections
   function align(plan){
     let anchor=0
@@ -37,7 +47,6 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
   audio.after(other)
   let lead=audio,spare=other,enabled=true,chapter=null
   let token=0,pending=null,settle=0,fade=0,mixing=false
-  const duration=2
   let extended=false
   let context
   const gains=new Map()
@@ -90,7 +99,15 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
   function position(){
     if(film.playing()&&(!video.paused||film.pinned()))return video.currentTime
     const f=active()&&!still()&&frame()
-    if(f&&f.to.cueScale)return f.to.music-(f.hold+f.travel-f.elapsed)*f.to.cueScale
+    if(f&&f.to.cueScale){
+      const left=f.hold+f.travel-f.elapsed
+      const last=marks.at(-1)
+      // At slower guide speeds, lead into the final piano from one passage
+      // earlier. At faster speeds, preserve the closing notes and credits.
+      if(f.to.music>=edit.end&&last.at!=null&&rate()!==1)
+        return last.music-(last.clock-f.to.clock+left)/rate()
+      return f.to.music-left*f.to.cueScale
+    }
     const nearest=marks.reduce((a,b)=>Math.abs(a.y-scrollY)<Math.abs(b.y-scrollY)?a:b)
     return nearest.music
   }
@@ -114,7 +131,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
   }
   // Equal-power curves on the audio clock keep playing through expensive map
   // frames. Only retire the outgoing stream once its replacement is audible.
-  function dissolve(){
+  function dissolve(duration){
     const native=gains.size!==2
     const now=()=>native?performance.now()/1000:context.currentTime
     const begin=now()
@@ -138,7 +155,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
     }
     advance()
   }
-  async function transition(reason='navigation'){
+  async function transition(reason='navigation',cue){
     pending=null
     if(mixing||!enabled||document.hidden||!chapter)return
     const here=section(),{id}=here
@@ -147,7 +164,7 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
     // ride, crossing a boundary must not start a second copy of the music.
     const guided=active()&&reason==='navigation'
     if(guided&&id!=='end'&&!lead.paused){chapter=id;return}
-    const time=reason==='extend'?here.music:position()
+    const time=cue??(reason==='extend'?here.music:position())
     if(!Number.isFinite(time))return
     // The closing shot has its own recorded cadence. Keep small drift, but
     // crossfade into the intended ending after a much longer or faster tour.
@@ -164,13 +181,31 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
       return
     }
     if(request!==token)return
-    if(section().id!==id){
+    if(section().id!==id&&reason!=='reprise'){
       spare.pause();mixing=false;observe();return
     }
     const old=lead
     lead=spare;spare=old;chapter=id
     if(reason==='extend')extended=true
-    dissolve()
+    dissolve(reason==='reprise'?4:2)
+  }
+  function sustain(time){
+    const passage=reprises.find(([,out])=>time>=out&&time<out+1.5)
+    if(!passage)return
+    const [next,,lengths]=passage
+    const cue=marks.find(mark=>mark.id===next)
+    const f=frame()
+    if(!cue||!f)return
+    // At this point, how much more music will the current pictures need?
+    // Re-evaluate at each pass so a pause, resize or rate change cannot queue
+    // unnecessary repetitions. The next movement still opens on the master.
+    const clock=f.to.clock-f.hold-f.travel+f.elapsed
+    const ahead=(cue.clock-clock)/rate()-(cue.music-time)
+    if(!(ahead>=9))return
+    const max=lengths.at(-1)
+    const desired=ahead>max+8?Math.min(max,ahead*.6):ahead
+    const length=lengths.reduce((a,b)=>Math.abs(a-desired)<Math.abs(b-desired)?a:b)
+    transition('reprise',time-length)
   }
   function observe(){
     if(!chapter||mixing||document.hidden)return
@@ -203,10 +238,12 @@ window.DocumentaryScore=function({L,film,still,active,frame,resume,sequence}){
       if(deck!==lead||deck.paused||!chapter||mixing||pending)return
       const here=section()
       if(here.id!==chapter){observe();return}
-      // Only a very long layout can exhaust the recording before the finale.
-      // Re-enter the current movement once, without rewinding the live deck.
       if(active()){
-        if(!extended&&chapter!=='end'&&deck.duration-deck.currentTime<7)transition('extend')
+        if(chapter!=='end'){
+          // A delayed stream can miss a splice. Protect against running out.
+          if(!extended&&deck.duration-deck.currentTime<7)transition('extend')
+          else sustain(deck.currentTime)
+        }
         return
       }
       // A long inspection must not run into the next movement or the credits.

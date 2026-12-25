@@ -181,10 +181,10 @@ window.LaterChapters=function(rows,_builders,jumpTo,cut){
     const pass=Number(median.slice(0,4))+threshold
     const date=pass+L('년 '+Number(median.slice(5,7))+'월 '+Number(median.slice(8))+'일','')
     el('age-narrative').textContent=stamp<pass?
-      L('준공 '+threshold+'년 이상 단지의 가구 수는 언제 수도권 아파트 전체 가구의 절반을 넘을까.',
-        'When will more than half the apartments in the Seoul region be at least '+threshold+' years old?'):
-      L(date+', 준공 '+threshold+'년 이상 단지의 가구 수가 수도권 아파트 전체 가구의 절반을 넘는다.',
-        'In '+date+', the share of apartments at least '+threshold+' years old in the Seoul region passes 50%.')
+      L('집을 더 짓지도 헐지도 않는다면, 수도권 아파트의 절반이 지은 지 '+threshold+'년이 되는 건 언제일까.',
+        'With no new construction or demolition, when would half the apartments in the Seoul region be at least '+threshold+' years old?'):
+      L('신축과 철거가 없다면 '+date+'에 수도권 아파트 중 준공 '+threshold+'년 이상인 집이 절반을 넘는다.',
+        'Without new construction or demolition, the share of apartments aged '+threshold+' years or more in the Seoul region would pass 50% in '+date+'.')
     el('age-stamp').textContent=stamp+L('년','')
     el('age-share').textContent=share
     el('age-total').textContent=L(threshold+'년 이상 '+n(cohort.sites)+'개 단지 · '+n(cohort.homes)+'가구',

@@ -18,18 +18,18 @@ window.RenewalStory=(function(){
     const money=v=>en?'₩'+(v/100000)+'bn':+(v/10000).toFixed(3)+'억'
     const source=(id,label)=>'<a target="_blank" rel="noopener" href="'+RENEWAL_SOURCES[id][1]+'">'+label+' ↗</a>'
     const net=g.current-g.old
-    const birth=L('첫 장면의 헬리오시티 자리엔 가락시영아파트 6,600가구가 있었다. 1982년 서울시가 철거로 집을 잃은 사람들을 위해 지었다.',
-      'In 1982 Seoul built 6,600 homes in Garak for families displaced by demolition. The estate cleared a safety review for rebuilding in 2000. Work began 15 years later.')
-    const now=L('2000년 재건축 안전진단을 통과하고 15년 뒤에야 공사를 시작했다. 2018년 12월 헬리오시티가 들어섰다. 용적률은 약 80%에서 285.98%로 올랐다.',
-      'Helio City opened on the same site in December 2018. The floor area ratio rose from about 80% to 285.98%.')
+    const birth=L('첫 장면의 헬리오시티 자리엔 가락시영아파트 6,600채가 있었다. 1982년 서울시가 철거로 집을 잃은 사람들을 위해 지은 집이다.',
+      'Helio City, the complex in the opening scene, replaced 6,600 apartments in Garak. Seoul built them in 1982 for families who had lost their homes to demolition.')
+    const now=L('2000년 재건축 안전진단을 통과한 뒤 착공까지 15년이 걸렸다. 2018년 12월 헬리오시티가 들어서면서 용적률은 약 80%에서 285.98%로 올랐다.',
+      'Fifteen years passed between the safety review in 2000 and the start of construction. When Helio City opened in December 2018, the floor area ratio had risen from about 80% to 285.98%.')
     const links=L(['인천연구원 2022 · 표 3-3','인천연구원','경향신문','서울시','정비사업 원표','국토부 실거래가','© OpenStreetMap 기여자'],['Incheon Institute, 2022, table 3-3','Incheon Institute','Kyunghyang','Seoul','Project records','MOLIT','© OpenStreetMap contributors'])
     const foot=ids=>ids.map(i=>source(i,links[i])).join('　')
-    const regionNote=L('인천 연수구에서 2000년 전에 지은 아파트의 평균 용적률은 선학동이 동춘동의 두 배가 넘는다. 상한이 같다면 선학동에 집을 더 지을 여지가 작다.',
-      'In Yeonsu, Incheon, the average floor area ratio for pre-2000 estates was 140.0% in Dongchun and 310.6% in Seonhak. Under the same limit, Seonhak would have less room to build.')
-    const additional=L('집을 얼마나 더 지어 얼마에 팔 수 있을까. 주민 분담금은 분양 수입과 공사비, 용적률 상한에 따라 달라진다.',
-      'How much residents pay depends on local building limits, construction costs and sales of new homes.')
-    const phase=L('서울 목동 3단지와 6단지는 1986년 가을 한 달 차이로 사용승인을 받았다. 2026년 6월, 3단지는 재건축 추진위원회 단계였고 6단지는 건축심의까지 갔다.',
-      'Seoul approved Mokdong 3 and 6 for occupancy a month apart in 1986. By June 2026, No. 3 had a steering committee for rebuilding and No. 6 had reached architectural review.')
+    const regionNote=L('인천 연수구의 두 동네. 2000년 전에 지은 아파트의 평균 용적률은 선학동이 동춘동의 두 배를 넘는다. 상한이 같다면 선학동에선 집을 더 지을 여지가 작다.',
+      'In Yeonsu, Incheon, the average floor area ratio for pre-2000 complexes in Seonhak is more than twice that in Dongchun. The same cap would leave less room to build in Seonhak.')
+    const additional=L('집을 더 지어 분양하면 그 수입으로 공사비 일부를 댄다. 몇 채를 더 지어 얼마에 팔 수 있느냐에 따라 주민 분담금도 달라진다.',
+      'Selling the extra apartments helps pay for construction. How much owners contribute depends in part on how many extra homes can be built and what they sell for.')
+    const phase=L('서울 목동 3단지와 6단지는 1986년 가을 한 달 차이로 사용승인을 받았다. 2026년 6월, 3단지는 재건축 추진위원회 단계에, 6단지는 건축심의 단계에 있었다.',
+      'Seoul cleared Mokdong 3 and 6 for occupancy a month apart in autumn 1986. By June 2026, No. 3 had a rebuilding committee and No. 6 had reached architectural review.')
     const hist=points.map(([y,n,v,f])=>'<tr><th scope="row">'+y+'</th><td>'+n+'</td><td>'+money(v)+'</td><td>'+f+'</td></tr>').join('')
     target.innerHTML=`
     <article class="rn-garak">
@@ -57,7 +57,7 @@ window.RenewalStory=(function(){
     <article class="rn-incheon">
       <div class="rn-copy">
         <p class="kicker">${L('07　 /　 같은 나이, 다른 조건','07　 /　 THE STARTING POINT')}</p>
-        <h2>${L('동춘동 140% <br>선학동 310.6%','A floor area ratio <br>more than twice as high')}</h2>
+        <h2>${L('동춘동 140% <br>선학동 310.6%','Dongchun 140% <br>Seonhak 310.6%')}</h2>
         <p>${regionNote}</p><p>${additional}</p>
         <p class="rn-meta">${foot([0])}</p>
       </div>
