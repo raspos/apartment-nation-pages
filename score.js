@@ -15,7 +15,9 @@ window.DocumentaryScore=function({L,film,still,active,frame,rate=()=>1,resume,se
   const reprises=[
     ['time',100.5,[9.5,16,31.5,35.75,41,54.25,59,67.25,72]],
     ['alley',178.5,[9.25,20.25,24,37.5,43.5,49.5,59.75]],
-    ['price',268,[15,23,27.75,38.75,43,50.5,63,67]],
+    // Avoid the quiet breaks around 218s and 241s just as the fade ends.
+    // 45 + 33.25 or 56 + 33.25 preserve the two usual combined lengths.
+    ['price',268,[15,23,33.25,38.75,45,56,63,67]],
     ['age',387.25,[8,23.5,24,39.5,40,50.5,63,64,77,85.5,89.5,101.75]],
     ['end',467,[10.25,23.75,24,39.75,40,55.25,63.75]]
   ]
